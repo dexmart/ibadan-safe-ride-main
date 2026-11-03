@@ -6,8 +6,11 @@ import { Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import ServicePage from "./pages/ServicePage";
 import AreasWeServe from "./pages/AreasWeServe";
+import BlogIndex from "./pages/BlogIndex";
+import BlogPostPage from "./pages/BlogPostPage";
 import NotFound from "./pages/NotFound";
 import { LANDING_PAGES } from "./seo/pages";
+import { BLOG_POSTS } from "./seo/blog";
 import { useScrollToHash } from "./hooks/useScrollToHash";
 
 const queryClient = new QueryClient();
@@ -30,6 +33,10 @@ const App = () => (
         <Route path="/areas-we-serve" element={<AreasWeServe />} />
         {LANDING_PAGES.map((page) => (
           <Route key={page.path} path={page.path} element={<ServicePage page={page} />} />
+        ))}
+        <Route path="/blog" element={<BlogIndex />} />
+        {BLOG_POSTS.map((post) => (
+          <Route key={post.slug} path={`/blog/${post.slug}`} element={<BlogPostPage post={post} />} />
         ))}
         {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
         <Route path="*" element={<NotFound />} />

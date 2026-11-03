@@ -1,13 +1,13 @@
 import { Phone, Mail, MapPin, MessageCircle, Shield } from "lucide-react";
 import { Link } from "react-router-dom";
 import logo from "@/assets/logo.png";
-import { LANDING_PAGES } from "@/seo/pages";
+import { CITY_PAGES, SERVICE_PAGES } from "@/seo/pages";
 
 const Footer = () => {
   return (
     <footer className="bg-primary text-primary-foreground py-12">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-8 mb-8">
+        <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 mb-8">
           {/* Brand */}
           <div>
             <div className="flex items-center gap-3 mb-4">
@@ -19,7 +19,7 @@ const Footer = () => {
               />
             </div>
             <p className="text-primary-foreground/80 text-sm">
-              Your trusted partner for safe and reliable car hire, chauffeur service and airport transfers in Ibadan, Lagos and across Nigeria.
+              Your trusted partner for safe and reliable car hire, chauffeur service and airport transfers in Lagos, Ibadan, Abeokuta, Osogbo, Ilorin, Akure, Ekiti and across Nigeria.
             </p>
           </div>
 
@@ -43,7 +43,7 @@ const Footer = () => {
               </a>
               <div className="flex items-center gap-2 text-primary-foreground/80">
                 <MapPin className="w-4 h-4" />
-                Ibadan, Oyo State, Nigeria
+                Lagos &middot; Ibadan &middot; South-West Nigeria
               </div>
             </div>
           </div>
@@ -64,17 +64,20 @@ const Footer = () => {
               <a href="/#faq" className="block text-primary-foreground/80 hover:text-accent transition-colors">
                 FAQ
               </a>
+              <Link to="/blog" className="block text-primary-foreground/80 hover:text-accent transition-colors">
+                Blog &amp; Travel Guides
+              </Link>
               <a href="/#booking" className="block text-primary-foreground/80 hover:text-accent transition-colors">
                 Book Now
               </a>
             </div>
           </div>
 
-          {/* Areas & Services */}
+          {/* Cities */}
           <div>
-            <h4 className="font-semibold mb-4">Areas &amp; Services</h4>
+            <h4 className="font-semibold mb-4">Cities We Serve</h4>
             <div className="space-y-2 text-sm">
-              {LANDING_PAGES.map((page) => (
+              {CITY_PAGES.map((page) => (
                 <Link
                   key={page.path}
                   to={page.path}
@@ -86,6 +89,22 @@ const Footer = () => {
               <Link to="/areas-we-serve" className="block text-primary-foreground/80 hover:text-accent transition-colors">
                 All Areas We Serve
               </Link>
+            </div>
+          </div>
+
+          {/* Services */}
+          <div>
+            <h4 className="font-semibold mb-4">Services</h4>
+            <div className="space-y-2 text-sm">
+              {SERVICE_PAGES.map((page) => (
+                <Link
+                  key={page.path}
+                  to={page.path}
+                  className="block text-primary-foreground/80 hover:text-accent transition-colors"
+                >
+                  {page.navLabel}
+                </Link>
+              ))}
             </div>
           </div>
 

@@ -5,6 +5,7 @@
 export type Faq = { question: string; answer: string };
 
 export type LandingPage = {
+  kind: "city" | "service";
   path: string;
   navLabel: string;
   title: string;
@@ -44,57 +45,10 @@ export const INTERSTATE_DESTINATIONS = [
 
 export const LANDING_PAGES: LandingPage[] = [
   {
-    path: "/car-hire-ibadan",
-    navLabel: "Car Hire in Ibadan",
-    title: "Car Hire in Ibadan with Driver | 24/7 | Safety Plus",
-    description:
-      "Hire a clean, air-conditioned car with a professional driver anywhere in Ibadan: Bodija, Ring Road, UI, Jericho, Oluyole and more. Available 24/7. Call or WhatsApp +234 816 588 4235.",
-    h1: "Car Hire in Ibadan, With a Professional Driver",
-    eyebrow: "Ibadan, Oyo State",
-    intro: [
-      "Safety Plus Car Hire is based in Ibadan. We move people around the city safely, every day. Whether you need a car for a few hours, a full day or a whole week, we send a clean, air-conditioned vehicle and a courteous, background-checked driver to wherever you are.",
-      "We cover every part of Ibadan, from Bodija and Agodi GRA to Ring Road, Challenge, Akobo and the University of Ibadan, and we are available 24 hours a day, 7 days a week. Book by phone, WhatsApp or the form below and we confirm within minutes.",
-    ],
-    image: "camry",
-    imageAlt: "Toyota Camry available for car hire in Ibadan",
-    serviceType: "Car hire with driver",
-    areaServed: ["Ibadan", "Oyo State"],
-    highlights: [
-      { title: "Hourly, daily or weekly hire", text: "Pay only for the time you need, from a short errand to a multi-day booking." },
-      { title: "Driver included", text: "Experienced, licensed drivers who know Ibadan's roads, traffic and shortcuts." },
-      { title: "Sedans, SUVs and buses", text: "Toyota Corolla and Camry sedans, Toyota Prado SUVs, minibuses and buses." },
-      { title: "24/7 availability", text: "Early flights, late events and same-day bookings, subject to availability." },
-    ],
-    areasHeading: "Areas we cover in Ibadan",
-    areas: IBADAN_AREAS,
-    faqs: [
-      {
-        question: "How much does it cost to hire a car with a driver in Ibadan?",
-        answer:
-          "Our estimated rates start from ₦200 per km or ₦2,500 per hour for a sedan, and ₦300 per km or ₦3,500 per hour for an SUV. Use the price calculator on our home page for an instant estimate, or message us on WhatsApp for an exact quote.",
-      },
-      {
-        question: "Can I hire a car in Ibadan for a full day?",
-        answer:
-          "Yes. We offer full-day and multi-day car hire in Ibadan with a driver. Contact us for special rates on extended bookings.",
-      },
-      {
-        question: "Do you pick up from the University of Ibadan and Bodija?",
-        answer:
-          "Yes. We pick up from anywhere in Ibadan, including UI, Bodija, Agodi GRA, Jericho, Ring Road, Challenge, Akobo, Oluyole and Iwo Road.",
-      },
-      {
-        question: "Can I book a car in Ibadan on the same day?",
-        answer:
-          "Often, yes. We recommend booking 24 hours ahead for guaranteed availability, but we regularly accommodate same-day requests. Call or WhatsApp +234 816 588 4235.",
-      },
-    ],
-    related: ["/ibadan-airport-transfer", "/lagos-to-ibadan-car-hire", "/chauffeur-service", "/wedding-car-hire"],
-  },
-  {
+    kind: "city",
     path: "/car-hire-lagos",
     navLabel: "Car Hire in Lagos",
-    title: "Car Hire in Lagos with Driver | Ikeja, Lekki, VI | Safety Plus",
+    title: "Car Hire & Car Rental in Lagos with Driver | Ikeja, Lekki, VI | Safety Plus",
     description:
       "Reliable car hire with a professional driver in Lagos: Ikeja, Lekki, Victoria Island, Ikoyi, Ajah and more. Airport pickups, daily hire and trips to Ibadan. Call +234 816 588 4235.",
     h1: "Car Hire in Lagos, With a Driver You Can Trust",
@@ -140,6 +94,56 @@ export const LANDING_PAGES: LandingPage[] = [
     related: ["/lagos-airport-transfer", "/lagos-to-ibadan-car-hire", "/corporate-car-hire", "/interstate-car-hire-nigeria"],
   },
   {
+    kind: "city",
+    path: "/car-hire-ibadan",
+    navLabel: "Car Hire in Ibadan",
+    title: "Car Hire & Car Rental in Ibadan with Driver | 24/7 | Safety Plus",
+    description:
+      "Hire a clean, air-conditioned car with a professional driver anywhere in Ibadan: Bodija, Ring Road, UI, Jericho, Oluyole and more. Available 24/7. Call or WhatsApp +234 816 588 4235.",
+    h1: "Car Hire in Ibadan, With a Professional Driver",
+    eyebrow: "Ibadan, Oyo State",
+    intro: [
+      "Safety Plus Car Hire is based in Ibadan. We move people around the city safely, every day. Whether you need a car for a few hours, a full day or a whole week, we send a clean, air-conditioned vehicle and a courteous, background-checked driver to wherever you are.",
+      "We cover every part of Ibadan, from Bodija and Agodi GRA to Ring Road, Challenge, Akobo and the University of Ibadan, and we are available 24 hours a day, 7 days a week. Book by phone, WhatsApp or the form below and we confirm within minutes.",
+    ],
+    image: "camry",
+    imageAlt: "Toyota Camry available for car hire in Ibadan",
+    serviceType: "Car hire with driver",
+    areaServed: ["Ibadan", "Oyo State"],
+    highlights: [
+      { title: "Hourly, daily or weekly hire", text: "Pay only for the time you need, from a short errand to a multi-day booking." },
+      { title: "Driver included", text: "Experienced, licensed drivers who know Ibadan's roads, traffic and shortcuts." },
+      { title: "Sedans, SUVs and buses", text: "Toyota Corolla and Camry sedans, Toyota Prado SUVs, minibuses and buses." },
+      { title: "24/7 availability", text: "Early flights, late events and same-day bookings, subject to availability." },
+    ],
+    areasHeading: "Areas we cover in Ibadan",
+    areas: IBADAN_AREAS,
+    faqs: [
+      {
+        question: "How much does it cost to hire a car with a driver in Ibadan?",
+        answer:
+          "Our estimated rates start from ₦200 per km or ₦2,500 per hour for a sedan, and ₦300 per km or ₦3,500 per hour for an SUV. Use the price calculator on our home page for an instant estimate, or message us on WhatsApp for an exact quote.",
+      },
+      {
+        question: "Can I hire a car in Ibadan for a full day?",
+        answer:
+          "Yes. We offer full-day and multi-day car hire in Ibadan with a driver. Contact us for special rates on extended bookings.",
+      },
+      {
+        question: "Do you pick up from the University of Ibadan and Bodija?",
+        answer:
+          "Yes. We pick up from anywhere in Ibadan, including UI, Bodija, Agodi GRA, Jericho, Ring Road, Challenge, Akobo, Oluyole and Iwo Road.",
+      },
+      {
+        question: "Can I book a car in Ibadan on the same day?",
+        answer:
+          "Often, yes. We recommend booking 24 hours ahead for guaranteed availability, but we regularly accommodate same-day requests. Call or WhatsApp +234 816 588 4235.",
+      },
+    ],
+    related: ["/ibadan-airport-transfer", "/lagos-to-ibadan-car-hire", "/chauffeur-service", "/wedding-car-hire"],
+  },
+  {
+    kind: "service",
     path: "/lagos-airport-transfer",
     navLabel: "Lagos Airport Transfer",
     title: "Lagos Airport Transfer (MMIA) to Ibadan & Lagos | Safety Plus",
@@ -192,6 +196,7 @@ export const LANDING_PAGES: LandingPage[] = [
     related: ["/lagos-to-ibadan-car-hire", "/ibadan-airport-transfer", "/car-hire-lagos", "/corporate-car-hire"],
   },
   {
+    kind: "service",
     path: "/ibadan-airport-transfer",
     navLabel: "Ibadan Airport Transfer",
     title: "Ibadan Airport Transfer | Pickup & Drop-off 24/7 | Safety Plus",
@@ -235,6 +240,7 @@ export const LANDING_PAGES: LandingPage[] = [
     related: ["/car-hire-ibadan", "/lagos-airport-transfer", "/chauffeur-service", "/lagos-to-ibadan-car-hire"],
   },
   {
+    kind: "service",
     path: "/lagos-to-ibadan-car-hire",
     navLabel: "Lagos to Ibadan Trips",
     title: "Lagos to Ibadan Car Hire | Private Car With Driver | Safety Plus",
@@ -282,6 +288,7 @@ export const LANDING_PAGES: LandingPage[] = [
     related: ["/lagos-airport-transfer", "/car-hire-lagos", "/car-hire-ibadan", "/interstate-car-hire-nigeria"],
   },
   {
+    kind: "service",
     path: "/chauffeur-service",
     navLabel: "Chauffeur Service",
     title: "Chauffeur Service in Ibadan & Lagos | Executive Drivers | Safety Plus",
@@ -320,6 +327,7 @@ export const LANDING_PAGES: LandingPage[] = [
     related: ["/corporate-car-hire", "/car-hire-ibadan", "/car-hire-lagos", "/wedding-car-hire"],
   },
   {
+    kind: "service",
     path: "/corporate-car-hire",
     navLabel: "Corporate Car Hire",
     title: "Corporate Car Hire in Ibadan & Lagos | Business Travel | Safety Plus",
@@ -358,6 +366,7 @@ export const LANDING_PAGES: LandingPage[] = [
     related: ["/chauffeur-service", "/lagos-airport-transfer", "/car-hire-lagos", "/car-hire-ibadan"],
   },
   {
+    kind: "service",
     path: "/wedding-car-hire",
     navLabel: "Wedding & Event Cars",
     title: "Wedding Car Hire in Ibadan & Lagos | Events & Occasions | Safety Plus",
@@ -396,6 +405,7 @@ export const LANDING_PAGES: LandingPage[] = [
     related: ["/car-hire-ibadan", "/car-hire-lagos", "/chauffeur-service", "/interstate-car-hire-nigeria"],
   },
   {
+    kind: "service",
     path: "/interstate-car-hire-nigeria",
     navLabel: "Interstate Trips",
     title: "Interstate Car Hire in Nigeria from Ibadan & Lagos | Safety Plus",
@@ -433,7 +443,250 @@ export const LANDING_PAGES: LandingPage[] = [
     ],
     related: ["/lagos-to-ibadan-car-hire", "/car-hire-ibadan", "/car-hire-lagos", "/corporate-car-hire"],
   },
+  {
+    kind: "city",
+    path: "/car-hire-abeokuta",
+    navLabel: "Car Hire in Abeokuta",
+    title: "Car Hire & Car Rental in Abeokuta with Driver | Safety Plus",
+    description:
+      "Car hire with a professional driver in Abeokuta, Ogun State: Kuto, Oke-Ilewo, Ibara, Adatan, FUNAAB and more. Trips to Lagos, Ibadan and Lagos airport. 24/7. Call +234 816 588 4235.",
+    h1: "Car Hire in Abeokuta, With a Professional Driver",
+    eyebrow: "Abeokuta, Ogun State",
+    intro: [
+      "Safety Plus Car Hire serves Abeokuta and the rest of Ogun State. Hire a clean, air-conditioned car with a courteous, background-checked driver for errands, meetings, events or a full day around the city.",
+      "Abeokuta sits between Lagos and Ibadan, so many customers use us for Abeokuta to Lagos trips, Lagos airport (MMIA) pickups and drop-offs, and Abeokuta to Ibadan journeys. We are available 24 hours a day, 7 days a week.",
+    ],
+    image: "camry",
+    imageAlt: "Toyota Camry for car hire in Abeokuta",
+    serviceType: "Car hire with driver",
+    areaServed: ["Abeokuta", "Ogun State"],
+    highlights: [
+      { title: "Anywhere in Abeokuta", text: "Pickups from Kuto, Oke-Ilewo, Ibara, Adatan, Panseke, Lafenwa and more." },
+      { title: "Abeokuta to Lagos", text: "Door-to-door trips to Lagos, including MMIA airport in Ikeja." },
+      { title: "Abeokuta to Ibadan", text: "Private one-way or return trips between Abeokuta and Ibadan." },
+      { title: "Events and occasions", text: "Cars and buses for weddings, burials and family events in Ogun State." },
+    ],
+    areasHeading: "Areas we cover in Abeokuta and Ogun State",
+    areas: [
+      "Kuto", "Oke-Ilewo", "Ibara", "Ibara GRA", "Adatan", "Panseke", "Lafenwa", "Oke-Mosan",
+      "Asero", "Obantoko", "Isale-Igbein", "Camp", "Sapon", "Ita-Eko", "FUNAAB (Alabata)",
+      "Olumo Rock", "Sagamu", "Ijebu-Ode", "Ota", "Ifo",
+    ],
+    faqs: [
+      {
+        question: "Do you offer car hire in Abeokuta?",
+        answer:
+          "Yes. Safety Plus Car Hire provides car hire with a driver anywhere in Abeokuta, including Kuto, Oke-Ilewo, Ibara, Adatan and FUNAAB, and across Ogun State.",
+      },
+      {
+        question: "Can I book a car from Abeokuta to Lagos airport?",
+        answer:
+          "Yes. We drive you from your address in Abeokuta to Murtala Muhammed International Airport (MMIA), Ikeja, and we pick up from MMIA to Abeokuta. We plan the departure time around your flight and the traffic.",
+      },
+      {
+        question: "How do I book car hire in Abeokuta?",
+        answer:
+          "Call or WhatsApp +234 816 588 4235, or fill in the booking form on this page with your pickup point, destination, date and time. We confirm within minutes.",
+      },
+    ],
+    related: ["/car-hire-lagos", "/car-hire-ibadan", "/lagos-airport-transfer", "/interstate-car-hire-nigeria"],
+  },
+  {
+    kind: "city",
+    path: "/car-hire-osogbo",
+    navLabel: "Car Hire in Osogbo",
+    title: "Car Hire & Car Rental in Osogbo with Driver | Safety Plus",
+    description:
+      "Car hire with a professional driver in Osogbo and Osun State: Oke-Fia, Alekuwodo, Old Garage, Ile-Ife, Ilesa, Ede and more. Trips to Ibadan and Lagos. 24/7. Call +234 816 588 4235.",
+    h1: "Car Hire in Osogbo and Across Osun State",
+    eyebrow: "Osogbo, Osun State",
+    intro: [
+      "Safety Plus Car Hire serves Osogbo and the main towns of Osun State, including Ile-Ife, Ilesa, Ede and Ikirun. Hire a clean, air-conditioned car with a professional driver by the hour, by the day or for a longer trip.",
+      "We also run private trips between Osogbo and Ibadan, Lagos and other South-West cities, with pickups at your door. Our drivers are licensed, background-checked and experienced on the Ibadan–Osogbo road.",
+    ],
+    image: "prado-blue",
+    imageAlt: "Toyota Prado SUV for car hire in Osogbo",
+    serviceType: "Car hire with driver",
+    areaServed: ["Osogbo", "Osun State"],
+    highlights: [
+      { title: "Osogbo and Osun towns", text: "Osogbo, Ile-Ife, Ilesa, Ede, Ikirun, Iwo and Ikire." },
+      { title: "Osogbo to Ibadan and Lagos", text: "Door-to-door intercity trips, one-way or return." },
+      { title: "Airport runs", text: "Transfers to Ibadan Airport and Lagos airport (MMIA)." },
+      { title: "Official and corporate travel", text: "Executive cars for government, business and NGO visits." },
+    ],
+    areasHeading: "Areas we cover in Osogbo and Osun State",
+    areas: [
+      "Oke-Fia", "Ota-Efun", "Alekuwodo", "Old Garage", "Oja-Oba", "Ogo-Oluwa", "Ayetoro",
+      "Fakunle", "Igbona", "Oke-Baale", "Dada Estate", "Abere", "Ile-Ife", "Ilesa", "Ede",
+      "Ikirun", "Iwo", "Ikire",
+    ],
+    faqs: [
+      {
+        question: "Do you offer car hire in Osogbo?",
+        answer:
+          "Yes. We provide car hire with a driver in Osogbo and across Osun State, including Ile-Ife, Ilesa, Ede and Ikirun.",
+      },
+      {
+        question: "Can I hire a car from Osogbo to Lagos?",
+        answer:
+          "Yes. We run private one-way and return trips from Osogbo to Lagos, including Lagos airport (MMIA). Contact us for a quote.",
+      },
+      {
+        question: "Can I keep the car and driver for several days in Osun State?",
+        answer:
+          "Yes. You can book the car and driver for several days. Ask us about multi-day rates.",
+      },
+    ],
+    related: ["/car-hire-ibadan", "/car-hire-lagos", "/car-hire-ilorin", "/interstate-car-hire-nigeria"],
+  },
+  {
+    kind: "city",
+    path: "/car-hire-ilorin",
+    navLabel: "Car Hire in Ilorin",
+    title: "Car Hire & Car Rental in Ilorin with Driver | Safety Plus",
+    description:
+      "Car hire with a professional driver in Ilorin, Kwara State: GRA, Tanke, Fate, Taiwo, Unilorin and Ilorin airport. Trips to Ibadan, Lagos and Abuja. 24/7. Call +234 816 588 4235.",
+    h1: "Car Hire in Ilorin, With a Professional Driver",
+    eyebrow: "Ilorin, Kwara State",
+    intro: [
+      "Safety Plus Car Hire serves Ilorin and Kwara State. Hire a clean, air-conditioned car with a courteous driver for meetings, errands, events or travel, from a few hours to several days.",
+      "We pick up and drop off at Ilorin International Airport, and we run private trips from Ilorin to Ibadan, Lagos, Osogbo and Abuja. Book by phone, WhatsApp or the form below.",
+    ],
+    image: "prado-black",
+    imageAlt: "Black Toyota Prado for car hire in Ilorin",
+    serviceType: "Car hire with driver",
+    areaServed: ["Ilorin", "Kwara State"],
+    highlights: [
+      { title: "Anywhere in Ilorin", text: "GRA, Tanke, Fate, Taiwo, Adewole, Gaa-Akanbi and more." },
+      { title: "Ilorin airport transfers", text: "Pickups and drop-offs at Ilorin International Airport." },
+      { title: "Intercity trips", text: "Ilorin to Ibadan, Lagos, Osogbo, Abuja and other cities." },
+      { title: "Students and families", text: "Safe rides to and from the University of Ilorin and other campuses." },
+    ],
+    areasHeading: "Areas we cover in Ilorin and Kwara State",
+    areas: [
+      "GRA", "Tanke", "Fate", "Taiwo", "Challenge", "Adewole", "Gaa-Akanbi", "Sango",
+      "Post Office", "Offa Garage", "Basin", "Pipeline", "Oja-Oba", "Airport Road",
+      "University of Ilorin (Unilorin)", "Offa", "Omu-Aran",
+    ],
+    faqs: [
+      {
+        question: "Do you offer car hire in Ilorin?",
+        answer:
+          "Yes. Safety Plus Car Hire provides car hire with a driver anywhere in Ilorin and across Kwara State.",
+      },
+      {
+        question: "Do you pick up from Ilorin International Airport?",
+        answer:
+          "Yes. We pick up and drop off at Ilorin International Airport, and we monitor your flight time.",
+      },
+      {
+        question: "Can I book a car from Ilorin to Lagos or Ibadan?",
+        answer:
+          "Yes. We run private one-way and return trips from Ilorin to Ibadan and Lagos. Contact us for a quote.",
+      },
+    ],
+    related: ["/car-hire-ibadan", "/car-hire-osogbo", "/car-hire-lagos", "/interstate-car-hire-nigeria"],
+  },
+  {
+    kind: "city",
+    path: "/car-hire-akure",
+    navLabel: "Car Hire in Akure",
+    title: "Car Hire & Car Rental in Akure with Driver | Safety Plus",
+    description:
+      "Car hire with a professional driver in Akure, Ondo State: Alagbaka, Oba-Ile, Ijapo Estate, FUTA and more. Akure airport runs and trips to Ibadan and Lagos. 24/7. Call +234 816 588 4235.",
+    h1: "Car Hire in Akure and Ondo State",
+    eyebrow: "Akure, Ondo State",
+    intro: [
+      "Safety Plus Car Hire serves Akure and Ondo State. Hire a clean, air-conditioned car with a professional driver for business, family events, errands or a full day around the city.",
+      "We pick up and drop off at Akure Airport, and we run private trips from Akure to Ibadan, Lagos, Ado-Ekiti, Osogbo and other cities. Our drivers are licensed, background-checked and experienced on long routes.",
+    ],
+    image: "prado-side",
+    imageAlt: "Toyota Prado for car hire in Akure",
+    serviceType: "Car hire with driver",
+    areaServed: ["Akure", "Ondo State"],
+    highlights: [
+      { title: "Anywhere in Akure", text: "Alagbaka, Oba-Ile, Ijapo Estate, Oke-Aro, Oyemekun and more." },
+      { title: "Akure Airport transfers", text: "Pickups and drop-offs at Akure Airport." },
+      { title: "Akure to Lagos and Ibadan", text: "Door-to-door intercity trips, one-way or return." },
+      { title: "Ondo State towns", text: "Trips to Ondo, Owo, Ikare and other towns." },
+    ],
+    areasHeading: "Areas we cover in Akure and Ondo State",
+    areas: [
+      "Alagbaka", "Oba-Ile", "Ijapo Estate", "Oke-Aro", "Oyemekun", "Arakale", "Oja-Oba",
+      "Isikan", "Shagari Village", "Ilesa Garage", "FUTA", "Akure Airport", "Ondo", "Owo",
+      "Ikare", "Idanre",
+    ],
+    faqs: [
+      {
+        question: "Do you offer car hire in Akure?",
+        answer:
+          "Yes. We provide car hire with a driver anywhere in Akure and across Ondo State.",
+      },
+      {
+        question: "Can I book a car from Akure to Lagos?",
+        answer:
+          "Yes. We run private one-way and return trips from Akure to Lagos and Ibadan, with pickup at your door. Contact us for a quote.",
+      },
+      {
+        question: "Do you pick up from Akure Airport?",
+        answer:
+          "Yes. We pick up and drop off at Akure Airport. Send us your flight details when you book.",
+      },
+    ],
+    related: ["/car-hire-ekiti", "/car-hire-ibadan", "/car-hire-lagos", "/interstate-car-hire-nigeria"],
+  },
+  {
+    kind: "city",
+    path: "/car-hire-ekiti",
+    navLabel: "Car Hire in Ekiti",
+    title: "Car Hire & Car Rental in Ado-Ekiti with Driver | Safety Plus",
+    description:
+      "Car hire with a professional driver in Ado-Ekiti and across Ekiti State: Ikere, Ijero, Oye, Ikole and more. Trips to Akure, Ibadan and Lagos. 24/7. Call +234 816 588 4235.",
+    h1: "Car Hire in Ado-Ekiti and Across Ekiti State",
+    eyebrow: "Ado-Ekiti, Ekiti State",
+    intro: [
+      "Safety Plus Car Hire serves Ado-Ekiti and the towns of Ekiti State. Hire a clean, air-conditioned car with a professional driver for visits home, family events, business or travel.",
+      "We run private trips from Ekiti to Akure, Osogbo, Ibadan and Lagos, including Lagos airport (MMIA). Book by the hour, by the day or for several days.",
+    ],
+    image: "corolla",
+    imageAlt: "Toyota Corolla for car hire in Ado-Ekiti",
+    serviceType: "Car hire with driver",
+    areaServed: ["Ado-Ekiti", "Ekiti State"],
+    highlights: [
+      { title: "Ado-Ekiti and Ekiti towns", text: "Ado-Ekiti, Ikere, Ijero, Ido, Efon, Ikole, Oye and Ise." },
+      { title: "Visits home and events", text: "Cars and buses for weddings, burials and festivals." },
+      { title: "Ekiti to Lagos and Ibadan", text: "Door-to-door intercity trips, one-way or return." },
+      { title: "Campus runs", text: "Safe rides for EKSU and FUOYE students and parents." },
+    ],
+    areasHeading: "Areas we cover in Ekiti State",
+    areas: [
+      "Ado-Ekiti", "Ajilosun", "Oke-Ila", "Adebayo", "Fajuyi", "Okesa", "Basiri", "Oke-Bola",
+      "Odo-Ado", "EKSU", "Ikere-Ekiti", "Ijero-Ekiti", "Ido-Ekiti", "Efon-Alaaye", "Ikole-Ekiti",
+      "Oye-Ekiti (FUOYE)", "Ise-Ekiti", "Iyin-Ekiti",
+    ],
+    faqs: [
+      {
+        question: "Do you offer car hire in Ado-Ekiti?",
+        answer:
+          "Yes. Safety Plus Car Hire provides car hire with a driver in Ado-Ekiti and other towns in Ekiti State.",
+      },
+      {
+        question: "Can I hire a car from Lagos or Ibadan to Ekiti?",
+        answer:
+          "Yes. We run private trips from Lagos and Ibadan to Ado-Ekiti and other Ekiti towns, one-way or return. Contact us for a quote.",
+      },
+      {
+        question: "Do you provide cars for events in Ekiti?",
+        answer:
+          "Yes. We supply cars, minibuses and buses with drivers for weddings, burials and other family events in Ekiti State.",
+      },
+    ],
+    related: ["/car-hire-akure", "/car-hire-osogbo", "/car-hire-ibadan", "/interstate-car-hire-nigeria"],
+  },
 ];
+
+export const CITY_PAGES = LANDING_PAGES.filter((page) => page.kind === "city");
+export const SERVICE_PAGES = LANDING_PAGES.filter((page) => page.kind === "service");
 
 export const findLandingPage = (path: string) =>
   LANDING_PAGES.find((page) => page.path === path);

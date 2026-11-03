@@ -1,0 +1,276 @@
+// Blog posts. Each post becomes a prerendered page at /blog/<slug>, an entry
+// in sitemap.xml and a line in llms.txt. In paragraphs and list items,
+// [link text](/path) becomes an internal link.
+
+export type BlogBlock =
+  | { type: "p"; text: string }
+  | { type: "h2"; text: string }
+  | { type: "ul"; items: string[] };
+
+export type BlogPost = {
+  slug: string;
+  title: string;
+  description: string;
+  h1: string;
+  datePublished: string;
+  dateModified: string;
+  readingMinutes: number;
+  keywords: string[];
+  image: "prado-black" | "prado-blue" | "prado-side" | "camry" | "corolla" | "bus" | "interior";
+  imageAlt: string;
+  body: BlogBlock[];
+  related: string[];
+};
+
+export const BLOG_POSTS: BlogPost[] = [
+  {
+    slug: "lagos-to-ibadan-by-private-car",
+    title: "Lagos to Ibadan by Private Car: Travel Time, Cost and Tips (2026)",
+    description:
+      "How long Lagos to Ibadan takes, how a private car compares with the bus and train, what car hire costs, and tips for a smooth trip on the Lagos–Ibadan Expressway.",
+    h1: "Lagos to Ibadan by Private Car: Travel Time, Cost and Tips",
+    datePublished: "2026-11-03",
+    dateModified: "2026-11-03",
+    readingMinutes: 5,
+    keywords: ["Lagos to Ibadan car hire", "Lagos to Ibadan transport", "private car Lagos to Ibadan"],
+    image: "prado-side",
+    imageAlt: "Toyota Prado on the road for a Lagos to Ibadan trip",
+    body: [
+      { type: "p", text: "Lagos to Ibadan is one of the busiest intercity routes in Nigeria. Students, business people, families and visitors make the trip every day. This guide explains your travel options, how long the journey takes, and when a private car with a driver is the best choice." },
+      { type: "h2", text: "How long does Lagos to Ibadan take?" },
+      { type: "p", text: "The distance is about 130 km on the Lagos–Ibadan Expressway. The drive usually takes 2 to 3 hours. It takes longer at rush hour, on Friday evenings and during festive periods, mostly because of traffic at the Lagos end of the expressway." },
+      { type: "p", text: "Leave early in the morning or after the evening rush for the fastest trip." },
+      { type: "h2", text: "Your options compared" },
+      { type: "ul", items: [
+        "Bus from a motor park: the cheapest option. You must get to the park, wait for the bus to fill, and find transport at the other end.",
+        "Train: comfortable, but it runs on a fixed timetable between Ebute-Metta in Lagos and Moniya in Ibadan, so you still need a ride to and from the stations.",
+        "Ride-hailing apps: convenient in the city, but not every driver accepts long intercity trips.",
+        "Private car hire with a driver: door-to-door at the time you choose, with room for luggage and stops on request. This is the most comfortable and flexible option.",
+      ] },
+      { type: "h2", text: "What does private car hire from Lagos to Ibadan cost?" },
+      { type: "p", text: "The price depends on the vehicle, your exact pickup and drop-off points, and whether you need a one-way or return trip. Our estimated rates start from ₦200 per km for a sedan and ₦300 per km for an SUV. You can get an instant estimate with the [price calculator](/#pricing), or send us your route on WhatsApp for an exact quote." },
+      { type: "h2", text: "Tips for a smooth trip" },
+      { type: "ul", items: [
+        "Book at least 24 hours ahead, especially for weekends and holidays.",
+        "Share your exact pickup and drop-off addresses when you book.",
+        "Tell us about large luggage so we send the right vehicle.",
+        "Plan a return trip with the same driver if you are coming back the same day.",
+        "Keep your phone charged so your driver can reach you at pickup.",
+      ] },
+      { type: "p", text: "Safety Plus Car Hire runs private [Lagos to Ibadan trips](/lagos-to-ibadan-car-hire) 24/7, including pickups at [Lagos airport (MMIA)](/lagos-airport-transfer)." },
+    ],
+    related: ["/lagos-to-ibadan-car-hire", "/lagos-airport-transfer", "/car-hire-lagos", "/car-hire-ibadan"],
+  },
+  {
+    slug: "lagos-airport-to-ibadan-abeokuta-and-beyond",
+    title: "How to Get from Lagos Airport (MMIA) to Ibadan, Abeokuta and Other Cities",
+    description:
+      "A simple guide for travellers landing at Murtala Muhammed International Airport, Lagos: your transport options, how a pre-booked transfer works, and travel times to Ibadan, Abeokuta and beyond.",
+    h1: "How to Get from Lagos Airport (MMIA) to Ibadan, Abeokuta and Other Cities",
+    datePublished: "2026-11-03",
+    dateModified: "2026-11-03",
+    readingMinutes: 5,
+    keywords: ["Lagos airport to Ibadan", "MMIA airport pickup", "Lagos airport transfer to Abeokuta"],
+    image: "corolla",
+    imageAlt: "Toyota Corolla for a Lagos airport pickup",
+    body: [
+      { type: "p", text: "Murtala Muhammed International Airport (MMIA) in Ikeja is the main airport for Lagos and the South-West. Many travellers who land there are not staying in Lagos. They are going on to Ibadan, Abeokuta, Osogbo, Ilorin, Akure or Ekiti. This guide explains how to make that trip safely and without stress." },
+      { type: "h2", text: "Your transport options from MMIA" },
+      { type: "ul", items: [
+        "Airport taxis: available at arrivals, but you must agree the fare on the spot, and long intercity trips can be expensive.",
+        "Ride-hailing apps: good for trips inside Lagos, but drivers may not accept long trips out of the city.",
+        "Bus from a motor park: cheap, but you must first get from the airport to the park with your luggage.",
+        "Pre-booked private transfer: a driver meets you at arrivals and takes you straight to your address in any city.",
+      ] },
+      { type: "h2", text: "How a pre-booked airport transfer works" },
+      { type: "ul", items: [
+        "Send us your flight number, arrival time, number of passengers and number of bags.",
+        "Give us your destination address in Lagos, Ibadan, Abeokuta or another city.",
+        "We monitor your flight, so your driver adjusts if you land early or late.",
+        "Your driver meets you at arrivals, helps with your luggage and drives you to your door.",
+      ] },
+      { type: "h2", text: "Typical driving times from Lagos airport" },
+      { type: "ul", items: [
+        "Ikeja GRA, Maryland and the mainland: under 1 hour, depending on traffic.",
+        "Lekki, Victoria Island and Ikoyi: about 1 to 2 hours, depending on traffic.",
+        "Abeokuta: about 2 hours.",
+        "Ibadan: about 2 to 3 hours.",
+        "Osogbo, Ilorin, Akure and Ado-Ekiti: longer trips of 4 hours or more. We plan rest stops on the way.",
+      ] },
+      { type: "h2", text: "Tips for arriving travellers" },
+      { type: "ul", items: [
+        "Keep WhatsApp working on airport Wi-Fi or a local SIM so your driver can reach you.",
+        "Have some naira in cash for small purchases on the road.",
+        "If you land at night, a pre-booked driver is the safest way to travel. We run 24/7.",
+      ] },
+      { type: "p", text: "Book your [Lagos airport transfer](/lagos-airport-transfer) with Safety Plus Car Hire, or read about [car hire in Abeokuta](/car-hire-abeokuta) and [car hire in Ibadan](/car-hire-ibadan)." },
+    ],
+    related: ["/lagos-airport-transfer", "/car-hire-abeokuta", "/car-hire-ibadan", "/lagos-to-ibadan-car-hire"],
+  },
+  {
+    slug: "car-hire-prices-lagos-ibadan",
+    title: "Car Hire Prices in Lagos and Ibadan: What Affects the Cost (2026 Guide)",
+    description:
+      "What decides the price of car hire with a driver in Lagos, Ibadan and South-West Nigeria: vehicle type, distance, time, tolls and out-of-town trips. With estimated rates and money-saving tips.",
+    h1: "Car Hire Prices in Lagos and Ibadan: What Affects the Cost",
+    datePublished: "2026-11-03",
+    dateModified: "2026-11-03",
+    readingMinutes: 4,
+    keywords: ["car hire price Lagos", "car rental price Ibadan", "cost of hiring a car with driver in Nigeria"],
+    image: "camry",
+    imageAlt: "Toyota Camry sedan for car hire in Lagos and Ibadan",
+    body: [
+      { type: "p", text: "\"How much does it cost to hire a car with a driver?\" is the first question most customers ask. The honest answer is that it depends on a few clear factors. This guide explains them, so you know what to expect before you book." },
+      { type: "h2", text: "What affects the price" },
+      { type: "ul", items: [
+        "Vehicle type: a sedan costs less than an SUV, and a minibus or bus costs more again.",
+        "Distance: longer trips cost more, so intercity trips are usually priced by distance.",
+        "Time: city bookings for errands and meetings are often priced by the hour.",
+        "Waiting time: a driver who waits for you at a venue adds to the time.",
+        "Tolls and route: some Lagos routes have toll gates.",
+        "Out-of-town and multi-day trips: ask how the driver's overnight stay is handled before you book.",
+      ] },
+      { type: "h2", text: "Our estimated rates" },
+      { type: "ul", items: [
+        "Sedan (Toyota Corolla or Camry): ₦200 per km or ₦2,500 per hour.",
+        "SUV (Toyota Prado): ₦300 per km or ₦3,500 per hour.",
+        "Minibus: ₦400 per km or ₦5,000 per hour.",
+        "Bus: ₦500 per km or ₦6,500 per hour.",
+      ] },
+      { type: "p", text: "For example, a 50 km trip in a sedan is estimated at ₦10,000 on the per-km rate. A 3-hour booking in an SUV is estimated at ₦10,500 on the hourly rate. Final prices can change with traffic, route and fuel costs, so we always confirm the price before your trip. Try the [price calculator](/#pricing) for your own route." },
+      { type: "h2", text: "How to save money" },
+      { type: "ul", items: [
+        "Book early, especially in December and around public holidays.",
+        "Choose the right vehicle size. A sedan is enough for most trips with up to 4 people.",
+        "Combine errands into one booking instead of several short ones.",
+        "Ask for a return-trip price if you are coming back the same day.",
+      ] },
+      { type: "p", text: "We serve [Lagos](/car-hire-lagos), [Ibadan](/car-hire-ibadan), [Abeokuta](/car-hire-abeokuta), [Osogbo](/car-hire-osogbo), [Ilorin](/car-hire-ilorin), [Akure](/car-hire-akure) and [Ekiti](/car-hire-ekiti). Message us on WhatsApp for an exact quote." },
+    ],
+    related: ["/car-hire-lagos", "/car-hire-ibadan", "/lagos-to-ibadan-car-hire", "/interstate-car-hire-nigeria"],
+  },
+  {
+    slug: "wedding-car-hire-checklist",
+    title: "Wedding Car Hire in Lagos and Ibadan: A Simple Planning Checklist",
+    description:
+      "Plan wedding transport in Lagos, Ibadan and across the South-West: how many cars and buses you need, timings, booking early for the wedding season, and questions to ask your car hire company.",
+    h1: "Wedding Car Hire in Lagos and Ibadan: A Simple Planning Checklist",
+    datePublished: "2026-11-03",
+    dateModified: "2026-11-03",
+    readingMinutes: 4,
+    keywords: ["wedding car hire Lagos", "wedding car hire Ibadan", "owambe car hire", "bus hire for wedding guests"],
+    image: "prado-black",
+    imageAlt: "Black Toyota Prado for wedding car hire",
+    body: [
+      { type: "p", text: "Transport is one of the easiest parts of a wedding to forget, and one of the most stressful when it goes wrong. Use this checklist to plan cars for the couple, the family and the guests in Lagos, Ibadan or anywhere in the South-West." },
+      { type: "h2", text: "1. Count the cars and seats you need" },
+      { type: "ul", items: [
+        "One clean, elegant car for the bride and one for the groom.",
+        "Cars for parents and close family.",
+        "Minibuses (7 to 14 passengers) or buses for guests who travel between venues.",
+      ] },
+      { type: "h2", text: "2. Write down the programme" },
+      { type: "p", text: "List every movement with a time and an address: home, church, mosque or registry, the reception venue and the after-party. Share this list with your car hire company so each driver knows the plan." },
+      { type: "h2", text: "3. Book early" },
+      { type: "p", text: "Weekends in December and around Easter are busy wedding seasons. Book your cars several weeks ahead so the vehicles you want are available." },
+      { type: "h2", text: "4. Questions to ask before you pay" },
+      { type: "ul", items: [
+        "Can we decorate the car with ribbons or flowers?",
+        "How will the drivers be dressed?",
+        "Is there a backup car if one breaks down?",
+        "How long will the drivers stay, and is waiting time included?",
+        "When is payment due?",
+      ] },
+      { type: "h2", text: "5. Out-of-town weddings" },
+      { type: "p", text: "Many families travel from Lagos or Ibadan to weddings in Abeokuta, Osogbo, Akure, Ekiti or Ilorin. A bus with a driver keeps the family together and avoids several cars on the highway." },
+      { type: "p", text: "See our [wedding and event car hire](/wedding-car-hire) or [interstate trips](/interstate-car-hire-nigeria), then send us your programme on WhatsApp." },
+    ],
+    related: ["/wedding-car-hire", "/interstate-car-hire-nigeria", "/car-hire-lagos", "/car-hire-ibadan"],
+  },
+  {
+    slug: "corporate-car-hire-guide",
+    title: "Corporate Car Hire in Lagos and Ibadan: How to Choose a Reliable Provider",
+    description:
+      "A checklist for businesses, NGOs and event organisers choosing a car hire company in Lagos, Ibadan and South-West Nigeria: drivers, vehicles, coverage, insurance and invoicing.",
+    h1: "Corporate Car Hire in Lagos and Ibadan: How to Choose a Reliable Provider",
+    datePublished: "2026-11-03",
+    dateModified: "2026-11-03",
+    readingMinutes: 4,
+    keywords: ["corporate car hire Lagos", "executive car hire Ibadan", "chauffeur service for companies Nigeria"],
+    image: "prado-blue",
+    imageAlt: "Executive Toyota Prado for corporate car hire",
+    body: [
+      { type: "p", text: "Businesses use car hire to collect visitors from the airport, move executives between meetings, transport staff and support conferences. A good provider makes your organisation look professional. A bad one makes you late. Use this checklist to choose well." },
+      { type: "h2", text: "What to check" },
+      { type: "ul", items: [
+        "Drivers: are they licensed, background-checked and trained in customer service?",
+        "Vehicles: are the cars clean, air-conditioned and regularly maintained?",
+        "Availability: can you reach someone 24 hours a day, 7 days a week?",
+        "Coverage: can they serve all the cities you work in, such as Lagos, Ibadan, Abeokuta, Osogbo, Ilorin, Akure and Ekiti?",
+        "Insurance: are the vehicles insured?",
+        "Pricing and invoices: do they agree the price before the trip and give clear invoices?",
+      ] },
+      { type: "h2", text: "Questions to ask" },
+      { type: "ul", items: [
+        "Can you meet our visitors at Lagos airport (MMIA) and take them to another city?",
+        "Can you supply several cars and a bus for one event?",
+        "Who is our single point of contact for bookings?",
+        "What happens if a flight is delayed or a meeting runs late?",
+      ] },
+      { type: "h2", text: "How Safety Plus works with businesses" },
+      { type: "p", text: "We provide sedans, SUVs, minibuses and buses with professional drivers, agree prices before each trip, and give one point of contact for all bookings. Read more about [corporate car hire](/corporate-car-hire) and our [chauffeur service](/chauffeur-service)." },
+    ],
+    related: ["/corporate-car-hire", "/chauffeur-service", "/lagos-airport-transfer", "/car-hire-lagos"],
+  },
+  {
+    slug: "south-west-nigeria-road-travel-guide",
+    title: "Travelling Between Lagos, Ibadan, Abeokuta, Osogbo, Ilorin, Akure and Ekiti",
+    description:
+      "Typical driving times between Lagos, Ibadan, Abeokuta, Osogbo, Ilorin, Akure and Ado-Ekiti, with safety tips for road travel in South-West Nigeria and how private car hire helps.",
+    h1: "Road Travel in South-West Nigeria: Lagos, Ibadan, Abeokuta, Osogbo, Ilorin, Akure and Ekiti",
+    datePublished: "2026-11-03",
+    dateModified: "2026-11-03",
+    readingMinutes: 5,
+    keywords: ["interstate car hire South-West Nigeria", "car hire Abeokuta", "car hire Osogbo", "car hire Ilorin", "car hire Akure", "car hire Ekiti"],
+    image: "bus",
+    imageAlt: "Executive bus for interstate trips in South-West Nigeria",
+    body: [
+      { type: "p", text: "Lagos, Ibadan, Abeokuta, Osogbo, Ilorin, Akure and Ado-Ekiti are linked by busy highways. People travel between them every day for work, school, family events and visits home. This guide gives typical driving times and tips for a safe trip." },
+      { type: "h2", text: "Typical driving times" },
+      { type: "p", text: "These times are a guide only. Traffic, road works and the weather can make a trip longer." },
+      { type: "ul", items: [
+        "Lagos to Ibadan: about 2 to 3 hours.",
+        "Lagos to Abeokuta: about 2 hours.",
+        "Ibadan to Abeokuta: about 1.5 to 2 hours.",
+        "Ibadan to Osogbo: about 2 hours.",
+        "Ibadan to Ilorin: about 3 hours.",
+        "Ibadan to Akure: about 3.5 to 4 hours.",
+        "Akure to Ado-Ekiti: about 1 hour.",
+      ] },
+      { type: "h2", text: "Safety tips for road travel" },
+      { type: "ul", items: [
+        "Travel in daylight when you can.",
+        "Use an experienced driver who knows the route.",
+        "Make sure the vehicle is checked before a long trip.",
+        "Plan rest stops on trips of more than 3 hours.",
+        "Share your trip details with family or colleagues.",
+        "Keep your ID and phone with you, and keep the phone charged.",
+      ] },
+      { type: "h2", text: "Why private car hire helps" },
+      { type: "p", text: "A private car with a professional driver picks you up at your door and takes you straight to your destination. You travel at the time you choose, with space for luggage and no waiting at a motor park." },
+      { type: "h2", text: "Cities we serve" },
+      { type: "ul", items: [
+        "[Car hire in Lagos](/car-hire-lagos)",
+        "[Car hire in Ibadan](/car-hire-ibadan)",
+        "[Car hire in Abeokuta](/car-hire-abeokuta)",
+        "[Car hire in Osogbo](/car-hire-osogbo)",
+        "[Car hire in Ilorin](/car-hire-ilorin)",
+        "[Car hire in Akure](/car-hire-akure)",
+        "[Car hire in Ekiti](/car-hire-ekiti)",
+      ] },
+    ],
+    related: ["/interstate-car-hire-nigeria", "/car-hire-abeokuta", "/car-hire-osogbo", "/car-hire-akure"],
+  },
+];
+
+export const findBlogPost = (slug: string) => BLOG_POSTS.find((post) => post.slug === slug);

@@ -6,6 +6,7 @@ import App from "./App";
 export { SITE } from "./seo/site";
 export { LANDING_PAGES } from "./seo/pages";
 export { HOME_FAQS } from "./seo/faqs";
+export { BLOG_POSTS } from "./seo/blog";
 
 // Used by scripts/prerender.mjs to turn each route into static HTML.
 export const render = (url: string) => {

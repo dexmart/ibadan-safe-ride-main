@@ -31,7 +31,9 @@ export const businessSchema = () => ({
     addressCountry: SITE.country,
   },
   areaServed: [
-    "Ibadan", "Lagos", "Oyo State", "Lagos State", "Ogun State", "Osun State", "Nigeria",
+    "Lagos", "Ibadan", "Abeokuta", "Osogbo", "Ilorin", "Akure", "Ado-Ekiti",
+    "Lagos State", "Oyo State", "Ogun State", "Osun State", "Kwara State", "Ondo State",
+    "Ekiti State", "Nigeria",
   ].map(place),
   openingHoursSpecification: {
     "@type": "OpeningHoursSpecification",
@@ -52,7 +54,8 @@ export const businessSchema = () => ({
   hasMap: SITE.googleMapsUrl,
   sameAs: [SITE.googleMapsUrl, SITE.whatsapp],
   knowsAbout: [
-    "Car hire in Ibadan", "Car hire in Lagos", "Airport transfers",
+    "Car hire in Lagos", "Car hire in Ibadan", "Car hire in Abeokuta", "Car hire in Osogbo",
+    "Car hire in Ilorin", "Car hire in Akure", "Car hire in Ado-Ekiti", "Airport transfers",
     "Lagos to Ibadan transport", "Chauffeur service", "Corporate car hire",
     "Wedding car hire", "Interstate travel in Nigeria",
   ],
@@ -111,4 +114,42 @@ export const breadcrumbSchema = (items: { name: string; path: string }[]) => ({
 export const graph = (...nodes: object[]) => ({
   "@context": "https://schema.org",
   "@graph": nodes,
+});
+
+export const blogSchema = (posts: { slug: string; title: string; datePublished: string }[]) => ({
+  "@type": "Blog",
+  "@id": `${absoluteUrl("/blog")}#blog`,
+  url: absoluteUrl("/blog"),
+  name: `${SITE.name} Blog`,
+  inLanguage: "en-NG",
+  publisher: { "@id": BUSINESS_ID },
+  blogPost: posts.map((post) => ({
+    "@type": "BlogPosting",
+    headline: post.title,
+    url: absoluteUrl(`/blog/${post.slug}`),
+    datePublished: post.datePublished,
+  })),
+});
+
+export const blogPostingSchema = (post: {
+  slug: string;
+  title: string;
+  description: string;
+  datePublished: string;
+  dateModified: string;
+  keywords: string[];
+}) => ({
+  "@type": "BlogPosting",
+  "@id": `${absoluteUrl(`/blog/${post.slug}`)}#article`,
+  headline: post.title,
+  description: post.description,
+  url: absoluteUrl(`/blog/${post.slug}`),
+  mainEntityOfPage: absoluteUrl(`/blog/${post.slug}`),
+  datePublished: post.datePublished,
+  dateModified: post.dateModified,
+  inLanguage: "en-NG",
+  keywords: post.keywords.join(", "),
+  image: absoluteUrl(SITE.ogImage),
+  author: { "@id": BUSINESS_ID },
+  publisher: { "@id": BUSINESS_ID },
 });

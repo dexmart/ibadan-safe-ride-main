@@ -1,5 +1,7 @@
 import { Button } from "@/components/ui/button";
-import { Clock, Car, Shield, Plane } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Clock, Car, Shield, Plane, MapPin } from "lucide-react";
+import { CITY_PAGES } from "@/seo/pages";
 import heroImage from "@/assets/fleet-prado-black.png";
 
 const Hero = () => {
@@ -27,20 +29,35 @@ const Hero = () => {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="max-w-3xl">
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-primary-foreground mb-6 leading-tight">
-            Car Hire in Ibadan &amp; Lagos: Your Safe Ride, Anytime
+            Car Hire in Lagos, Ibadan &amp; South-West Nigeria
           </h1>
           <p className="text-lg sm:text-xl text-primary-foreground/90 mb-8 leading-relaxed">
-            Affordable, reliable and comfortable car hire with professional drivers in Ibadan and Lagos. Airport transfers at Lagos (MMIA) and Ibadan airports, Lagos to Ibadan trips and interstate travel across Nigeria, 24/7.
+            Your safe ride, anytime. Affordable, reliable car hire with professional drivers in Lagos, Ibadan, Abeokuta, Osogbo, Ilorin, Akure and Ekiti. Airport transfers, intercity trips and travel across Nigeria, 24/7.
           </p>
           
           <Button
             variant="hero"
             size="lg"
             onClick={scrollToBooking}
-            className="mb-12"
+            className="mb-6"
           >
             Book a Ride Now
           </Button>
+
+          {/* Cities served */}
+          <ul className="flex flex-wrap gap-2 mb-10" aria-label="Cities we serve">
+            {CITY_PAGES.map((city) => (
+              <li key={city.path}>
+                <Link
+                  to={city.path}
+                  className="inline-flex items-center gap-1 rounded-full bg-primary-foreground/10 px-3 py-1 text-sm text-primary-foreground hover:bg-accent hover:text-accent-foreground transition-colors"
+                >
+                  <MapPin className="w-3.5 h-3.5" />
+                  {city.navLabel.replace("Car Hire in ", "")}
+                </Link>
+              </li>
+            ))}
+          </ul>
 
           {/* Highlights */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">

@@ -25,7 +25,7 @@ const About = () => {
                 At Safety Plus Car Hire, we make every trip safe, smooth, and stress-free. Our drivers are courteous and professional, our cars are clean and air-conditioned, and our prices are transparent.
               </p>
               <p>
-                Based in Ibadan, Oyo State, we serve Ibadan and Lagos every day. Whether it's an airport transfer at Lagos or Ibadan airport, a business trip, a Lagos to Ibadan journey or a weekend getaway, we'll get you there on time with comfort and care.
+                We serve Lagos, Ibadan, Abeokuta, Osogbo, Ilorin, Akure and Ekiti every day. Whether it's an airport transfer, a business trip, a Lagos to Ibadan journey or a weekend getaway, we'll get you there on time with comfort and care.
               </p>
               <p className="font-medium text-foreground">
                 Your safety and satisfaction are our top priorities.

@@ -10,7 +10,7 @@ export const HOME_FAQS: Faq[] = [
   {
     question: "What areas do you service?",
     answer:
-      "We are based in Ibadan and serve Ibadan, Lagos and the surrounding cities in Oyo, Ogun and Osun States. We also offer long-distance trips to other major cities in Nigeria, including Abuja. Contact us to confirm if we cover your desired route.",
+      "We serve Lagos, Ibadan, Abeokuta, Osogbo, Ilorin, Akure and Ekiti, and the towns around them in Lagos, Oyo, Ogun, Osun, Kwara, Ondo and Ekiti States. We also offer long-distance trips to other major cities in Nigeria, including Abuja. Contact us to confirm if we cover your desired route.",
   },
   {
     question: "Do you offer car hire in Lagos?",

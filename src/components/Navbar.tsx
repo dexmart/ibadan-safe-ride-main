@@ -34,13 +34,22 @@ const Navbar = () => {
     scrollToSection(id);
   };
 
-  const navLinks = [
+  // Links with an href open their own page; the others scroll to a home section.
+  const handleNavClick = (event: React.MouseEvent, link: { id: string; href?: string }) => {
+    if (!link.href) return handleSectionClick(event, link.id);
+    event.preventDefault();
+    setIsMobileMenuOpen(false);
+    navigate(link.href);
+  };
+
+  const navLinks: { label: string; id: string; href?: string }[] = [
     { label: "Home", id: "hero" },
     { label: "About Us", id: "about" },
     { label: "Our Fleet", id: "fleet" },
     { label: "Areas", id: "areas" },
     { label: "Pricing", id: "pricing" },
     { label: "FAQ", id: "faq" },
+    { label: "Blog", id: "blog", href: "/blog" },
     { label: "Contact Us", id: "contact" },
   ];
 
@@ -69,12 +78,12 @@ const Navbar = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden lg:flex items-center gap-6">
             {navLinks.map((link) => (
               <a
                 key={link.id}
-                href={`/#${link.id}`}
-                onClick={(event) => handleSectionClick(event, link.id)}
+                href={link.href ?? `/#${link.id}`}
+                onClick={(event) => handleNavClick(event, link)}
                 className="text-primary-foreground/90 hover:text-accent transition-colors font-medium"
               >
                 {link.label}
@@ -91,7 +100,7 @@ const Navbar = () => {
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden text-primary-foreground"
+            className="lg:hidden text-primary-foreground"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label="Toggle menu"
           >
@@ -101,13 +110,13 @@ const Navbar = () => {
 
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
-          <div className="md:hidden py-4 border-t border-primary-foreground/20">
+          <div className="lg:hidden py-4 border-t border-primary-foreground/20">
             <div className="flex flex-col gap-4">
               {navLinks.map((link) => (
                 <a
                   key={link.id}
-                  href={`/#${link.id}`}
-                  onClick={(event) => handleSectionClick(event, link.id)}
+                  href={link.href ?? `/#${link.id}`}
+                  onClick={(event) => handleNavClick(event, link)}
                   className="text-primary-foreground/90 hover:text-accent transition-colors font-medium text-left py-2"
                 >
                   {link.label}

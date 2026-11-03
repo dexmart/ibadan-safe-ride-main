@@ -6,17 +6,11 @@ import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import Seo from "@/components/Seo";
 import { Card, CardContent } from "@/components/ui/card";
-import {
-  IBADAN_AREAS,
-  INTERSTATE_DESTINATIONS,
-  LAGOS_AREAS,
-  LANDING_PAGES,
-} from "@/seo/pages";
+import { CITY_PAGES, INTERSTATE_DESTINATIONS, SERVICE_PAGES } from "@/seo/pages";
 import { breadcrumbSchema, businessSchema, graph } from "@/seo/schema";
 
 const GROUPS = [
-  { heading: "Ibadan, Oyo State", link: "/car-hire-ibadan", areas: IBADAN_AREAS },
-  { heading: "Lagos State", link: "/car-hire-lagos", areas: LAGOS_AREAS },
+  ...CITY_PAGES.map((page) => ({ heading: page.eyebrow, link: page.path, areas: page.areas })),
   { heading: "Interstate destinations", link: "/interstate-car-hire-nigeria", areas: INTERSTATE_DESTINATIONS },
 ];
 
@@ -24,8 +18,8 @@ const AreasWeServe = () => {
   return (
     <main className="min-h-screen">
       <Seo
-        title="Areas We Serve | Car Hire in Ibadan, Lagos & Nigeria | Safety Plus"
-        description="Every area Safety Plus Car Hire serves: Ibadan neighbourhoods, Lagos (Ikeja, Lekki, VI, Ikoyi), Lagos and Ibadan airports, and interstate trips across Nigeria."
+        title="Areas We Serve | Car Hire in Lagos, Ibadan & South-West Nigeria | Safety Plus"
+        description="Every area Safety Plus Car Hire serves: Lagos, Ibadan, Abeokuta, Osogbo, Ilorin, Akure and Ekiti, their neighbourhoods and airports, plus interstate trips across Nigeria."
         path="/areas-we-serve"
         jsonLd={graph(
           businessSchema(),
@@ -47,11 +41,11 @@ const AreasWeServe = () => {
             </ol>
           </nav>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
-            Areas We Serve in Ibadan, Lagos and Across Nigeria
+            Areas We Serve in Lagos, Ibadan and Across Nigeria
           </h1>
           <p className="text-lg text-primary-foreground/90 max-w-3xl">
-            Safety Plus Car Hire is based in Ibadan and serves Ibadan and Lagos every day, with
-            airport transfers at Lagos (MMIA) and Ibadan airports and private trips to cities across Nigeria.
+            Safety Plus Car Hire serves Lagos, Ibadan, Abeokuta, Osogbo, Ilorin, Akure and Ekiti
+            every day, with airport transfers and private trips to cities across Nigeria.
           </p>
         </div>
       </section>
@@ -79,7 +73,7 @@ const AreasWeServe = () => {
           <div>
             <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-4">Our services</h2>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {LANDING_PAGES.map((page) => (
+              {SERVICE_PAGES.map((page) => (
                 <Link key={page.path} to={page.path}>
                   <Card className="h-full hover:shadow-lg hover:border-accent transition-all">
                     <CardContent className="pt-6">

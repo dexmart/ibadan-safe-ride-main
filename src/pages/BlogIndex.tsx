@@ -1,0 +1,91 @@
+import { Link } from "react-router-dom";
+import { ChevronRight, Clock } from "lucide-react";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import FloatingWhatsApp from "@/components/FloatingWhatsApp";
+import Seo from "@/components/Seo";
+import { Card, CardContent } from "@/components/ui/card";
+import { BLOG_POSTS } from "@/seo/blog";
+import { PAGE_IMAGES } from "@/lib/pageImages";
+import { formatDate } from "@/lib/formatDate";
+import { blogSchema, breadcrumbSchema, businessSchema, graph } from "@/seo/schema";
+
+const BlogIndex = () => {
+  return (
+    <main className="min-h-screen">
+      <Seo
+        title="Car Hire Blog & Travel Guides | Safety Plus Car Hire"
+        description="Travel guides and car hire tips for Lagos, Ibadan, Abeokuta, Osogbo, Ilorin, Akure and Ekiti: airport transfers, intercity trips, prices, weddings and corporate travel."
+        path="/blog"
+        jsonLd={graph(
+          businessSchema(),
+          blogSchema(BLOG_POSTS),
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Blog", path: "/blog" },
+          ]),
+        )}
+      />
+      <Navbar />
+
+      <section className="bg-primary text-primary-foreground pt-28 sm:pt-32 pb-14">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <nav aria-label="Breadcrumb" className="mb-6 text-sm text-primary-foreground/70">
+            <ol className="flex items-center gap-1">
+              <li><Link to="/" className="hover:text-accent">Home</Link></li>
+              <li aria-hidden="true"><ChevronRight className="w-4 h-4" /></li>
+              <li aria-current="page" className="text-primary-foreground">Blog</li>
+            </ol>
+          </nav>
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
+            Car Hire Tips and Travel Guides
+          </h1>
+          <p className="text-lg text-primary-foreground/90 max-w-3xl">
+            Practical guides for travelling in Lagos, Ibadan, Abeokuta, Osogbo, Ilorin, Akure, Ekiti
+            and across Nigeria.
+          </p>
+        </div>
+      </section>
+
+      <section className="py-16 bg-background">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {BLOG_POSTS.map((post) => (
+              <Link key={post.slug} to={`/blog/${post.slug}`} className="group">
+                <Card className="h-full overflow-hidden hover:shadow-lg hover:border-accent transition-all">
+                  <div className="aspect-[16/9] overflow-hidden bg-muted">
+                    <img
+                      src={PAGE_IMAGES[post.image]}
+                      alt={post.imageAlt}
+                      loading="lazy"
+                      width={640}
+                      height={360}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  </div>
+                  <CardContent className="pt-5">
+                    <p className="flex items-center gap-2 text-xs text-muted-foreground mb-2">
+                      <time dateTime={post.datePublished}>{formatDate(post.datePublished)}</time>
+                      <span aria-hidden="true">·</span>
+                      <Clock className="w-3.5 h-3.5" />
+                      {post.readingMinutes} min read
+                    </p>
+                    <h2 className="font-semibold text-lg text-foreground group-hover:text-primary transition-colors mb-2">
+                      {post.title}
+                    </h2>
+                    <p className="text-sm text-muted-foreground">{post.description}</p>
+                  </CardContent>
+                </Card>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <Footer />
+      <FloatingWhatsApp />
+    </main>
+  );
+};
+
+export default BlogIndex;

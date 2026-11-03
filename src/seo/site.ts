@@ -5,9 +5,11 @@ export const SITE = {
   url: "https://www.safetypluscarhire.com",
   name: "Safety Plus Car Hire",
   alternateName: "Safety Plus Car Hire Services",
-  tagline: "Your Safe Ride, Anytime in Ibadan & Lagos",
+  tagline: "Your Safe Ride, Anytime in Lagos, Ibadan & South-West Nigeria",
   description:
-    "Safety Plus Car Hire is a 24/7 car hire and chauffeur service based in Ibadan, Oyo State, Nigeria. We provide airport transfers (Lagos MMIA and Ibadan Airport), daily car hire with a driver, Lagos to Ibadan trips, corporate rides, wedding cars and interstate travel across Nigeria.",
+    "Safety Plus Car Hire is a 24/7 car hire and chauffeur service in Lagos, Ibadan, Abeokuta, Osogbo, Ilorin, Akure and Ekiti, Nigeria. We provide car hire with a professional driver, airport transfers (Lagos MMIA, Ibadan, Ilorin and Akure airports), Lagos to Ibadan trips, corporate rides, wedding cars and interstate travel across Nigeria.",
+  // Cities where customers can book pickups, in display order.
+  cities: ["Lagos", "Ibadan", "Abeokuta", "Osogbo", "Ilorin", "Akure", "Ekiti"],
   phone: "+2348165884235",
   phoneDisplay: "+234 816 588 4235",
   whatsapp: "https://wa.me/2348165884235",

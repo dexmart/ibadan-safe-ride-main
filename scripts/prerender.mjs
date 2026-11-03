@@ -10,7 +10,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
 const ssrDir = join(root, "dist-ssr");
 
-const { render, SITE, LANDING_PAGES, HOME_FAQS } = await import(
+const { render, SITE, LANDING_PAGES, HOME_FAQS, BLOG_POSTS } = await import(
   pathToFileURL(join(ssrDir, "entry-server.js")).href
 );
 
@@ -37,6 +37,12 @@ const routes = [
   { path: "/", priority: "1.0" },
   { path: "/areas-we-serve", priority: "0.8" },
   ...LANDING_PAGES.map((page) => ({ path: page.path, priority: "0.9" })),
+  { path: "/blog", priority: "0.7" },
+  ...BLOG_POSTS.map((post) => ({
+    path: `/blog/${post.slug}`,
+    priority: "0.7",
+    lastmod: post.dateModified,
+  })),
 ];
 
 console.log("Prerendering pages:");
@@ -52,7 +58,7 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 ${routes
   .map(
     (route) =>
-      `  <url><loc>${SITE.url}${route.path}</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>${route.priority}</priority></url>`,
+      `  <url><loc>${SITE.url}${route.path}</loc><lastmod>${route.lastmod ?? today}</lastmod><changefreq>monthly</changefreq><priority>${route.priority}</priority></url>`,
   )
   .join("\n")}
 </urlset>
@@ -87,9 +93,9 @@ const llms = `# ${SITE.name}
 
 - **Business name**: ${SITE.name} (also known as ${SITE.alternateName})
 - **What we do**: Car hire with professional drivers (chauffeur service), airport transfers, Lagos to Ibadan trips, corporate car hire, wedding and event cars, and interstate trips across Nigeria.
-- **Based in**: ${SITE.locality}, ${SITE.region}, ${SITE.countryName}
-- **Service area**: Ibadan and all of Oyo State; Lagos (Ikeja, Lekki, Victoria Island, Ikoyi, Ajah, Surulere, Yaba and more); Ogun and Osun States; interstate trips to cities across Nigeria including Abuja.
-- **Airports**: Murtala Muhammed International Airport (MMIA), Lagos; Ibadan Airport (IBA).
+- **Cities served**: ${SITE.cities.join(", ")}, ${SITE.countryName}.
+- **Service area**: Lagos State (Ikeja, Lekki, Victoria Island, Ikoyi, Ajah, Surulere, Yaba and more); Ibadan and Oyo State; Abeokuta and Ogun State; Osogbo and Osun State; Ilorin and Kwara State; Akure and Ondo State; Ado-Ekiti and Ekiti State; interstate trips to cities across Nigeria including Abuja.
+- **Airports**: Murtala Muhammed International Airport (MMIA), Lagos; Ibadan Airport; Ilorin International Airport; Akure Airport.
 - **Opening hours**: 24 hours a day, 7 days a week.
 - **Vehicles**: Toyota Corolla and Camry sedans, Toyota Prado SUVs, minibuses (7–14 passengers) and buses. All air-conditioned, insured and regularly maintained.
 - **Drivers**: Licensed, background-checked and trained in safe driving and customer service.
@@ -112,9 +118,14 @@ Final prices may vary with route, traffic and duration. Exact quotes are given o
 
 ## Main pages
 
-- [Home](${SITE.url}/): Car hire and chauffeur service in Ibadan and Lagos, price calculator, booking form and FAQs.
+- [Home](${SITE.url}/): Car hire and chauffeur service in Lagos, Ibadan and South-West Nigeria, price calculator, booking form and FAQs.
 - [Areas We Serve](${SITE.url}/areas-we-serve): Every neighbourhood, city and route we cover.
 ${LANDING_PAGES.map((page) => `- [${page.navLabel}](${SITE.url}${page.path}): ${page.description}`).join("\n")}
+
+## Blog and travel guides
+
+- [Blog](${SITE.url}/blog): Car hire tips and travel guides for South-West Nigeria.
+${BLOG_POSTS.map((post) => `- [${post.title}](${SITE.url}/blog/${post.slug}): ${post.description}`).join("\n")}
 
 ## Frequently asked questions
 

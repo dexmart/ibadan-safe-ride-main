@@ -19,9 +19,9 @@ import { SITE } from "@/seo/site";
 import { HOME_FAQS } from "@/seo/faqs";
 import { businessSchema, faqSchema, graph, serviceSchema, websiteSchema } from "@/seo/schema";
 
-const HOME_TITLE = "Car Hire in Ibadan & Lagos | Airport Transfers 24/7 | Safety Plus";
+const HOME_TITLE = "Car Hire in Lagos, Ibadan & South-West Nigeria | Safety Plus";
 const HOME_DESCRIPTION =
-  "Safety Plus Car Hire: 24/7 car hire with professional drivers in Ibadan and Lagos. Lagos (MMIA) and Ibadan airport transfers, Lagos to Ibadan trips, corporate and wedding cars. Call +234 816 588 4235.";
+  "24/7 car hire with professional drivers in Lagos, Ibadan, Abeokuta, Osogbo, Ilorin, Akure and Ekiti. Airport transfers, Lagos to Ibadan trips, corporate and wedding cars. Call +234 816 588 4235.";
 
 const AnimatedSection = ({ children }: { children: React.ReactNode }) => {
   const { ref, isVisible } = useScrollAnimation();
@@ -51,11 +51,11 @@ const Index = () => {
           businessSchema(),
           websiteSchema(),
           serviceSchema({
-            name: "Car hire and chauffeur service in Ibadan and Lagos",
+            name: "Car hire and chauffeur service in Lagos, Ibadan and South-West Nigeria",
             serviceType: "Car hire with driver",
             description: SITE.description,
             path: "/",
-            areaServed: ["Ibadan", "Lagos", "Oyo State", "Lagos State", "Nigeria"],
+            areaServed: [...SITE.cities.map((city) => (city === "Ekiti" ? "Ekiti State" : city)), "Nigeria"],
           }),
           faqSchema(HOME_FAQS),
         )}

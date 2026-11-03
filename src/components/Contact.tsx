@@ -83,7 +83,7 @@ const Contact = () => {
         <div className="mt-12 text-center space-y-6">
           <div className="flex items-center justify-center gap-2 text-muted-foreground">
             <MapPin className="w-5 h-5 text-accent" />
-            <span>Ibadan, Oyo State &middot; Serving Ibadan, Lagos &amp; across Nigeria</span>
+            <span>Serving Lagos, Ibadan, Abeokuta, Osogbo, Ilorin, Akure, Ekiti &amp; across Nigeria</span>
           </div>
           
           <div className="flex items-center justify-center gap-2 text-muted-foreground">

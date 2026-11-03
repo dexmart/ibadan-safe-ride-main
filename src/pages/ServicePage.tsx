@@ -18,23 +18,8 @@ import {
 import { SITE } from "@/seo/site";
 import { findLandingPage, type LandingPage } from "@/seo/pages";
 import { breadcrumbSchema, businessSchema, faqSchema, graph, serviceSchema } from "@/seo/schema";
-import pradoBlack from "@/assets/fleet-prado-black.png";
-import pradoBlue from "@/assets/fleet-prado-blue.png";
-import pradoSide from "@/assets/fleet-prado-side.png";
-import camry from "@/assets/fleet-camry.png";
-import corolla from "@/assets/fleet-corolla.png";
-import bus from "@/assets/fleet-bus.png";
-import interior from "@/assets/fleet-interior.png";
-
-const IMAGES: Record<LandingPage["image"], string> = {
-  "prado-black": pradoBlack,
-  "prado-blue": pradoBlue,
-  "prado-side": pradoSide,
-  camry,
-  corolla,
-  bus,
-  interior,
-};
+import { PAGE_IMAGES } from "@/lib/pageImages";
+import { BLOG_POSTS } from "@/seo/blog";
 
 const ServicePage = ({ page }: { page: LandingPage }) => {
   const whatsappUrl = `${SITE.whatsapp}?text=${encodeURIComponent(
@@ -43,6 +28,7 @@ const ServicePage = ({ page }: { page: LandingPage }) => {
   const related = page.related
     .map(findLandingPage)
     .filter((item): item is LandingPage => Boolean(item));
+  const guides = BLOG_POSTS.filter((post) => post.related.includes(page.path)).slice(0, 3);
 
   return (
     <main className="min-h-screen">
@@ -107,7 +93,7 @@ const ServicePage = ({ page }: { page: LandingPage }) => {
               </div>
             </div>
             <img
-              src={IMAGES[page.image]}
+              src={PAGE_IMAGES[page.image]}
               alt={page.imageAlt}
               width={800}
               height={600}
@@ -192,6 +178,22 @@ const ServicePage = ({ page }: { page: LandingPage }) => {
               </Link>
             ))}
           </div>
+          {guides.length > 0 && (
+            <>
+              <h2 className="text-2xl sm:text-3xl font-bold text-foreground mt-12 mb-6">Travel guides</h2>
+              <div className="grid sm:grid-cols-3 gap-4">
+                {guides.map((post) => (
+                  <Link
+                    key={post.slug}
+                    to={`/blog/${post.slug}`}
+                    className="block p-5 rounded-xl bg-card border border-border hover:border-accent hover:shadow-md transition-all"
+                  >
+                    <span className="font-semibold text-foreground">{post.title}</span>
+                  </Link>
+                ))}
+              </div>
+            </>
+          )}
         </div>
       </section>
 
