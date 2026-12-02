@@ -50,7 +50,7 @@ export const LANDING_PAGES: LandingPage[] = [
     navLabel: "Car Hire in Lagos",
     title: "Car Rental in Lagos With Driver | Safety Plus Car Hire",
     description:
-      "Reliable car hire with a professional driver in Lagos: Ikeja, Lekki, Victoria Island, Ikoyi, Ajah and more. Airport pickups, daily hire and trips to Ibadan. Call +234 816 588 4235.",
+      "Car rental with a driver in Lagos: Ikeja, Lekki, VI, Ikoyi, Ajah and more. Airport pickups, daily hire and trips to Ibadan, 24/7. Call 0816 588 4235.",
     h1: "Car Rental in Lagos, With a Driver You Can Trust",
     eyebrow: "Lagos State",
     intro: [
@@ -104,7 +104,7 @@ export const LANDING_PAGES: LandingPage[] = [
     navLabel: "Car Hire in Ibadan",
     title: "Car Rental in Ibadan With Driver, 24/7 | Safety Plus",
     description:
-      "Hire a clean, air-conditioned car with a professional driver anywhere in Ibadan: Bodija, Ring Road, UI, Jericho, Oluyole and more. Available 24/7. Call or WhatsApp +234 816 588 4235.",
+      "Car rental with a driver anywhere in Ibadan: Bodija, Ring Road, UI, Jericho, Oluyole and more. Clean, air-conditioned cars, 24/7. Call 0816 588 4235.",
     h1: "Car Rental in Ibadan, With a Professional Driver",
     eyebrow: "Ibadan, Oyo State",
     intro: [
@@ -153,7 +153,7 @@ export const LANDING_PAGES: LandingPage[] = [
     navLabel: "Lagos Airport Transfer",
     title: "Lagos Airport Transfer (MMIA) to Ibadan & Lagos | Safety Plus",
     description:
-      "Airport pickup and drop-off at Murtala Muhammed International Airport (MMIA), Ikeja. Transfers to Ibadan, Abeokuta and anywhere in Lagos. Flight tracking, 24/7. Book on +234 816 588 4235.",
+      "Lagos airport (MMIA) pickups and drop-offs, with transfers to Ibadan, Abeokuta and anywhere in Lagos. Flight tracking, 24/7. Call 0816 588 4235.",
     h1: "Lagos Airport Transfers to Ibadan and Across Lagos",
     eyebrow: "Murtala Muhammed International Airport, Ikeja",
     intro: [
@@ -206,7 +206,7 @@ export const LANDING_PAGES: LandingPage[] = [
     navLabel: "Ibadan Airport Transfer",
     title: "Ibadan Airport Transfer | Pickup & Drop-off 24/7 | Safety Plus",
     description:
-      "Reliable pickups and drop-offs at Ibadan Airport (IBA), Alakia, to and from anywhere in Ibadan and Oyo State. Clean cars, professional drivers, 24/7. Call +234 816 588 4235.",
+      "Ibadan Airport (IBA) pickups and drop-offs to anywhere in Ibadan and Oyo State. Clean cars, professional drivers, 24/7. Call 0816 588 4235.",
     h1: "Ibadan Airport Transfers, Pickup and Drop-off",
     eyebrow: "Ibadan Airport (IBA), Alakia",
     intro: [
@@ -250,7 +250,7 @@ export const LANDING_PAGES: LandingPage[] = [
     navLabel: "Lagos to Ibadan Trips",
     title: "Lagos to Ibadan Car Hire | Private Car With Driver | Safety Plus",
     description:
-      "Private car hire between Lagos and Ibadan, one-way or return. Door-to-door pickup, professional driver, clean air-conditioned car. 24/7. Book on +234 816 588 4235.",
+      "Private car hire between Lagos and Ibadan, one-way or return. Door-to-door pickup, professional driver, clean air-conditioned car, 24/7.",
     h1: "Lagos to Ibadan Car Hire, Door to Door",
     eyebrow: "Lagos ⇄ Ibadan",
     intro: [
@@ -298,7 +298,7 @@ export const LANDING_PAGES: LandingPage[] = [
     navLabel: "Chauffeur Service",
     title: "Chauffeur Service in Ibadan & Lagos | Safety Plus",
     description:
-      "Professional chauffeur-driven cars in Ibadan and Lagos for executives, visitors and families. Courteous, background-checked drivers, clean vehicles, 24/7. Call +234 816 588 4235.",
+      "Chauffeur-driven cars in Ibadan and Lagos for executives, visitors and families. Background-checked drivers, clean cars, 24/7. Call 0816 588 4235.",
     h1: "Chauffeur Service in Ibadan and Lagos",
     eyebrow: "Chauffeur-driven cars",
     intro: [
@@ -337,7 +337,7 @@ export const LANDING_PAGES: LandingPage[] = [
     navLabel: "Corporate Car Hire",
     title: "Corporate Car Hire in Ibadan & Lagos | Safety Plus",
     description:
-      "Corporate car hire for meetings, conferences, staff movement and visiting executives in Ibadan and Lagos. Professional drivers, clean cars and clear pricing. Call +234 816 588 4235.",
+      "Corporate car hire in Ibadan and Lagos for meetings, conferences, staff and visiting executives. Professional drivers and clear pricing.",
     h1: "Corporate Car Hire for Businesses in Ibadan and Lagos",
     eyebrow: "Business travel",
     intro: [
@@ -415,7 +415,7 @@ export const LANDING_PAGES: LandingPage[] = [
     navLabel: "Interstate Trips",
     title: "Interstate Car Hire in Nigeria from Ibadan & Lagos | Safety Plus",
     description:
-      "Private interstate car hire from Ibadan and Lagos to Abeokuta, Ogbomoso, Osogbo, Ile-Ife, Ilorin, Akure, Benin, Abuja and more. Professional drivers, 24/7. Call +234 816 588 4235.",
+      "Interstate car hire from Ibadan and Lagos to Abeokuta, Osogbo, Ile-Ife, Ilorin, Akure, Benin, Abuja and more. Professional drivers, 24/7.",
     h1: "Interstate Car Hire Across Nigeria",
     eyebrow: "Long-distance trips from Ibadan and Lagos",
     intro: [
@@ -454,7 +454,7 @@ export const LANDING_PAGES: LandingPage[] = [
     navLabel: "Car Hire in Abeokuta",
     title: "Car Hire & Car Rental in Abeokuta with Driver | Safety Plus",
     description:
-      "Car hire with a professional driver in Abeokuta, Ogun State: Kuto, Oke-Ilewo, Ibara, Adatan, FUNAAB and more. Trips to Lagos, Ibadan and Lagos airport. 24/7. Call +234 816 588 4235.",
+      "Car rental with a driver in Abeokuta: Kuto, Oke-Ilewo, Ibara, Adatan, FUNAAB and more. Trips to Lagos, Ibadan and Lagos airport, 24/7.",
     h1: "Car Hire in Abeokuta, With a Professional Driver",
     eyebrow: "Abeokuta, Ogun State",
     intro: [
@@ -502,7 +502,7 @@ export const LANDING_PAGES: LandingPage[] = [
     navLabel: "Car Hire in Osogbo",
     title: "Car Hire & Car Rental in Osogbo with Driver | Safety Plus",
     description:
-      "Car hire with a professional driver in Osogbo and Osun State: Oke-Fia, Alekuwodo, Old Garage, Ile-Ife, Ilesa, Ede and more. Trips to Ibadan and Lagos. 24/7. Call +234 816 588 4235.",
+      "Car rental with a driver in Osogbo and Osun State: Oke-Fia, Old Garage, Ile-Ife, Ilesa, Ede and more. Trips to Ibadan and Lagos, 24/7.",
     h1: "Car Hire in Osogbo and Across Osun State",
     eyebrow: "Osogbo, Osun State",
     intro: [
@@ -550,7 +550,7 @@ export const LANDING_PAGES: LandingPage[] = [
     navLabel: "Car Hire in Ilorin",
     title: "Car Hire & Car Rental in Ilorin with Driver | Safety Plus",
     description:
-      "Car hire with a professional driver in Ilorin, Kwara State: GRA, Tanke, Fate, Taiwo, Unilorin and Ilorin airport. Trips to Ibadan, Lagos and Abuja. 24/7. Call +234 816 588 4235.",
+      "Car rental with a driver in Ilorin: GRA, Tanke, Fate, Unilorin and Ilorin airport. Trips to Ibadan, Lagos and Abuja, 24/7. Call 0816 588 4235.",
     h1: "Car Hire in Ilorin, With a Professional Driver",
     eyebrow: "Ilorin, Kwara State",
     intro: [
@@ -598,7 +598,7 @@ export const LANDING_PAGES: LandingPage[] = [
     navLabel: "Car Hire in Akure",
     title: "Car Hire & Car Rental in Akure with Driver | Safety Plus",
     description:
-      "Car hire with a professional driver in Akure, Ondo State: Alagbaka, Oba-Ile, Ijapo Estate, FUTA and more. Akure airport runs and trips to Ibadan and Lagos. 24/7. Call +234 816 588 4235.",
+      "Car rental with a driver in Akure: Alagbaka, Oba-Ile, Ijapo Estate, FUTA and more. Akure airport runs and trips to Ibadan and Lagos, 24/7.",
     h1: "Car Hire in Akure and Ondo State",
     eyebrow: "Akure, Ondo State",
     intro: [
@@ -646,7 +646,7 @@ export const LANDING_PAGES: LandingPage[] = [
     navLabel: "Car Hire in Ekiti",
     title: "Car Hire & Car Rental in Ado-Ekiti with Driver | Safety Plus",
     description:
-      "Car hire with a professional driver in Ado-Ekiti and across Ekiti State: Ikere, Ijero, Oye, Ikole and more. Trips to Akure, Ibadan and Lagos. 24/7. Call +234 816 588 4235.",
+      "Car rental with a driver in Ado-Ekiti and across Ekiti State: Ikere, Ijero, Oye, Ikole and more. Trips to Akure, Ibadan and Lagos, 24/7.",
     h1: "Car Hire in Ado-Ekiti and Across Ekiti State",
     eyebrow: "Ado-Ekiti, Ekiti State",
     intro: [

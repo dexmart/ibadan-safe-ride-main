@@ -45,7 +45,7 @@ const FaqPage = () => {
     <main className="min-h-screen">
       <Seo
         title="Car Hire FAQ: Lagos, Ibadan & South-West Nigeria | Safety Plus"
-        description="Answers to common questions about Safety Plus Car Hire: prices, booking, airport transfers and car hire with a driver in Lagos, Ibadan, Abeokuta, Osogbo, Ilorin, Akure and Ekiti."
+        description="Answers about Safety Plus Car Hire: prices, booking, airport transfers and car rental with a driver in Lagos, Ibadan and the South-West."
         path="/faq"
         jsonLd={graph(
           businessSchema(),

@@ -16,7 +16,7 @@ const BlogIndex = () => {
     <main className="min-h-screen">
       <Seo
         title="Car Hire Blog & Travel Guides | Safety Plus Car Hire"
-        description="Travel guides and car hire tips for Lagos, Ibadan, Abeokuta, Osogbo, Ilorin, Akure and Ekiti: airport transfers, intercity trips, prices, weddings and corporate travel."
+        description="Car hire tips and travel guides for Lagos, Ibadan and the South-West: airport transfers, intercity trips, prices, weddings and business travel."
         path="/blog"
         jsonLd={graph(
           businessSchema(),
@@ -62,6 +62,12 @@ const BlogIndex = () => {
               Each guide is written by the Safety Plus team from trips we drive every week across Lagos, Oyo,
               Ogun, Osun, Kwara, Ondo and Ekiti States. If you have a trip coming up, send your route and dates
               on WhatsApp or call +234 816 588 4235 and we will give you a clear price before you book.
+            </p>
+            <p className="lg:col-span-2">
+              New to car rental with a driver in Nigeria? Start with the Lagos to Ibadan guide for travel times and
+              costs, then read the price guide to see how vehicle type, distance and waiting time change a quote. For
+              flights into Lagos, the airport guide explains how a pre-booked pickup works and what to expect at
+              arrivals.
             </p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">

@@ -21,7 +21,7 @@ const AreasWeServe = () => {
     <main className="min-h-screen">
       <Seo
         title="Car Hire Areas in Lagos, Ibadan & South-West | Safety Plus"
-        description="Every area Safety Plus Car Hire serves: Lagos, Ibadan, Abeokuta, Osogbo, Ilorin, Akure and Ekiti, their neighbourhoods and airports, plus interstate trips across Nigeria."
+        description="Every area we serve: Lagos, Ibadan, Abeokuta, Osogbo, Ilorin, Akure and Ekiti, their neighbourhoods and airports, plus interstate trips."
         path="/areas-we-serve"
         jsonLd={graph(
           businessSchema(),

@@ -18,7 +18,7 @@ export const INFO_PAGES: Record<"services" | "fleet" | "pricing" | "about" | "co
     navLabel: "Services",
     title: "Car Rental Services in Lagos & Ibadan | Safety Plus",
     description:
-      "Every Safety Plus service in one place: car rental with driver, airport transfers, Lagos to Ibadan trips, chauffeur, corporate, wedding and interstate cars, 24/7.",
+      "Every Safety Plus service: car rental with driver, airport transfers, Lagos to Ibadan trips, chauffeur, corporate, wedding and interstate cars.",
     h1: "Car rental services across Lagos, Ibadan and the South-West",
     intro:
       "Every booking comes with a clean, air-conditioned car and a professional driver. Pick the service that fits your trip, or send us your route on WhatsApp and we will match the right car.",
@@ -81,7 +81,7 @@ export const INFO_PAGES: Record<"services" | "fleet" | "pricing" | "about" | "co
     navLabel: "Pricing",
     title: "Car Rental Prices in Lagos & Ibadan (2026) | Safety Plus",
     description:
-      "Car rental with driver prices in Lagos and Ibadan: hourly and per-km rates for sedans, Prado SUVs, minibuses and buses, what affects the price, and a free calculator.",
+      "Car rental with driver prices in Lagos and Ibadan: hourly and per-km rates for sedans, Prado SUVs and buses, plus a free price calculator.",
     h1: "Car rental prices in Lagos and Ibadan",
     intro:
       "Clear starting rates for every vehicle, so you know roughly what a trip costs before you call. We always confirm the full price before you book.",

@@ -20,7 +20,7 @@ import { businessSchema, faqSchema, graph, serviceSchema, websiteSchema } from "
 
 const HOME_TITLE = "Car Rental in Lagos & Ibadan With Driver | Safety Plus";
 const HOME_DESCRIPTION =
-  "Car rental with a professional driver in Lagos, Ibadan, Abeokuta, Osogbo, Ilorin, Akure and Ekiti, 24/7. Airport transfers, Lagos to Ibadan trips and wedding cars. Call +234 816 588 4235.";
+  "Car rental with a driver in Lagos, Ibadan and the South-West, 24/7. Airport transfers, Lagos to Ibadan trips and wedding cars. Call 0816 588 4235.";
 
 const AnimatedSection = ({ children }: { children: React.ReactNode }) => {
   const { ref, isVisible } = useScrollAnimation();
