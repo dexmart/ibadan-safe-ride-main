@@ -78,20 +78,20 @@ const Navbar = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-7">
+          <div className="hidden lg:flex items-center gap-5 xl:gap-7">
             {navLinks.map((link) => (
               <a
                 key={link.id}
                 href={link.href ?? `/#${link.id}`}
                 onClick={(event) => handleNavClick(event, link)}
-                className="text-sm text-foreground/70 hover:text-foreground transition-colors font-medium"
+                className="whitespace-nowrap text-sm text-foreground/70 hover:text-foreground transition-colors font-medium"
               >
                 {link.label}
               </a>
             ))}
             <a
               href="tel:+2348165884235"
-              className="flex items-center gap-2 text-sm font-semibold text-foreground"
+              className="hidden xl:flex items-center gap-2 whitespace-nowrap text-sm font-semibold text-foreground"
             >
               <Phone className="w-4 h-4" />
               0816 588 4235

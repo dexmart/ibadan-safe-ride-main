@@ -36,9 +36,9 @@ const Footer = () => {
               </a>
               <a
                 href="mailto:Safetyplusventure@gmail.com"
-                className="flex items-center gap-2 text-primary-foreground/65 hover:text-accent transition-colors"
+                className="flex items-center gap-2 break-all text-primary-foreground/65 hover:text-accent transition-colors"
               >
-                <Mail className="w-4 h-4" />
+                <Mail className="w-4 h-4 shrink-0" />
                 Safetyplusventure@gmail.com
               </a>
               <div className="flex items-center gap-2 text-primary-foreground/65">
