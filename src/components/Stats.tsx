@@ -6,12 +6,12 @@ const stats = [
 ];
 
 const Stats = () => (
-  <section id="stats" className="bg-accent text-accent-foreground">
-    <div className="container mx-auto px-5 sm:px-8 py-10 grid grid-cols-2 lg:grid-cols-4 gap-y-8 gap-x-6">
+  <section id="stats" className="bg-background">
+    <div className="container mx-auto px-5 sm:px-8 py-14 grid grid-cols-2 lg:grid-cols-4 gap-y-10 gap-x-6 lg:divide-x divide-border">
       {stats.map((stat) => (
-        <div key={stat.label}>
-          <div className="font-display text-4xl sm:text-5xl font-extrabold leading-none">{stat.value}</div>
-          <p className="mt-2 text-sm sm:text-base font-medium text-accent-foreground/75">{stat.label}</p>
+        <div key={stat.label} className="lg:px-8 first:lg:pl-0">
+          <div className="font-display text-4xl sm:text-6xl font-black leading-none">{stat.value}</div>
+          <p className="mt-2 text-sm sm:text-base font-medium text-muted-foreground">{stat.label}</p>
         </div>
       ))}
     </div>

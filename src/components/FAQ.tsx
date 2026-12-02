@@ -7,7 +7,7 @@ const FAQ = () => {
     <section id="faq" className="py-20 lg:py-28 bg-background">
       <div className="container mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-10">
         <div className="lg:col-span-4">
-          <h2 className="text-4xl sm:text-5xl font-extrabold leading-[1.02] mb-6">Questions, answered</h2>
+          <h2 className="text-4xl sm:text-5xl font-black leading-[1.02] mb-6">Questions, answered</h2>
           <p className="text-muted-foreground mb-6">
             Anything else, message us on{" "}
             <a href="https://wa.me/2348165884235" target="_blank" rel="noopener noreferrer" className="font-semibold text-foreground underline underline-offset-4">

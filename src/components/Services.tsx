@@ -21,7 +21,7 @@ const Services = () => {
     <section id="services" className="py-20 lg:py-28 bg-secondary">
       <div className="container mx-auto px-5 sm:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.02] max-w-2xl">
+          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.02] max-w-2xl">
             Where are you going?
           </h2>
           <p className="text-lg text-muted-foreground max-w-md">

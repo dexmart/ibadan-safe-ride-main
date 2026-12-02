@@ -25,7 +25,7 @@ const Testimonials = () => {
                 <Star key={i} className="w-6 h-6 fill-current" />
               ))}
             </div>
-            <p className="font-display text-6xl font-extrabold leading-none">131+</p>
+            <p className="font-display text-6xl font-black leading-none">131+</p>
             <p className="text-muted-foreground mt-2 mb-4">five-star reviews on Google</p>
             <a href={GOOGLE} target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-4 hover:text-primary">
               Read them on Google

@@ -53,7 +53,7 @@ Estimated Price: ₦${estimatedPrice?.toLocaleString()}`;
     <section id="pricing" className="py-20 lg:py-28 bg-background">
       <div className="container mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-10 items-start">
         <div className="lg:col-span-5">
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.02] mb-6">
+          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.02] mb-6">
             What will it cost?
           </h2>
           <p className="text-lg text-muted-foreground max-w-md">
@@ -115,7 +115,7 @@ Estimated Price: ₦${estimatedPrice?.toLocaleString()}`;
               <div className="mt-6 p-6 bg-ink text-primary-foreground rounded-xl space-y-4">
                 <div className="text-center">
                   <p className="text-sm text-primary-foreground/60 mb-2">Estimated price</p>
-                  <p className="font-display text-5xl font-extrabold text-accent">
+                  <p className="font-display text-5xl font-black text-accent">
                     ₦{estimatedPrice.toLocaleString()}
                   </p>
                   <p className="text-xs text-primary-foreground/60 mt-2">

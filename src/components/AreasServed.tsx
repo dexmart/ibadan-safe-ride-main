@@ -6,7 +6,7 @@ const AreasServed = () => {
     <section id="areas" className="py-20 lg:py-28 bg-ink text-primary-foreground">
       <div className="container mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-12">
         <div className="lg:col-span-5">
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.02] mb-6">
+          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.02] mb-6">
             Car hire across South-West Nigeria
           </h2>
           <p className="text-lg text-primary-foreground/70 max-w-md mb-8">
@@ -22,7 +22,7 @@ const AreasServed = () => {
           {CITY_PAGES.map((page) => (
             <li key={page.path}>
               <Link to={page.path} className="group flex items-baseline justify-between gap-4 py-4 sm:py-5">
-                <span className="font-display text-3xl sm:text-5xl font-extrabold group-hover:text-accent transition-colors">
+                <span className="font-display text-3xl sm:text-5xl font-black group-hover:text-accent transition-colors">
                   {page.navLabel.replace("Car Hire in ", "")}
                 </span>
                 <span className="text-sm text-primary-foreground/55 text-right">{page.eyebrow}</span>

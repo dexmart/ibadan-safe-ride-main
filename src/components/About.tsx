@@ -13,7 +13,7 @@ const About = () => {
       <div className="container mx-auto px-5 sm:px-8">
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           <div className="lg:col-span-6">
-            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.02] mb-8">
+            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.02] mb-8">
               Built on trust, driven by safety
             </h2>
             <div className="space-y-5 text-lg text-muted-foreground leading-relaxed max-w-xl">

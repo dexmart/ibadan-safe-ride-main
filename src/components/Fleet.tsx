@@ -13,7 +13,7 @@ const Fleet = () => {
     <section id="fleet" className="py-20 lg:py-28 bg-background">
       <div className="container mx-auto px-5 sm:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.02]">Our fleet</h2>
+          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.02]">Our fleet</h2>
           <p className="text-lg text-muted-foreground max-w-md">
             Every car comes with a driver. Rates are per hour, before distance. Ask for a fixed trip price.
           </p>
@@ -40,7 +40,7 @@ const Fleet = () => {
                   </div>
                   <div className="text-right">
                     <div className="text-xs text-muted-foreground">From</div>
-                    <div className="font-display text-2xl font-extrabold">
+                    <div className="font-display text-2xl font-black">
                       {car.rate}
                       <span className="text-sm font-medium text-muted-foreground">/hr</span>
                     </div>

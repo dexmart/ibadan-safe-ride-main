@@ -11,7 +11,7 @@ const Contact = () => {
     <section id="contact" className="py-20 lg:py-24 bg-secondary">
       <div className="container mx-auto px-5 sm:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-          <h2 className="text-4xl sm:text-5xl font-extrabold leading-[1.02]">Talk to us</h2>
+          <h2 className="text-4xl sm:text-5xl font-black leading-[1.02]">Talk to us</h2>
           <p className="text-muted-foreground max-w-md">
             Serving Lagos, Ibadan, Abeokuta, Osogbo, Ilorin, Akure, Ekiti and trips across Nigeria, 24 hours a day.
           </p>

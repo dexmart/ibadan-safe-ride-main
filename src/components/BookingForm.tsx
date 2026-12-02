@@ -44,7 +44,7 @@ const BookingForm = () => {
       <div className="container mx-auto px-5 sm:px-8">
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           <div className="lg:col-span-5">
-            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.02] mb-6">
+            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.02] mb-6">
               Book your ride
             </h2>
             <p className="text-lg text-primary-foreground/75 mb-10 max-w-md">
@@ -57,7 +57,7 @@ const BookingForm = () => {
                 ["Ride", "Your driver arrives early and calls ahead."],
               ].map(([title, text], i) => (
                 <li key={title} className="flex gap-5">
-                  <span className="font-display text-4xl font-extrabold text-accent leading-none w-8">{i + 1}</span>
+                  <span className="font-display text-4xl font-black text-accent leading-none w-8">{i + 1}</span>
                   <div>
                     <div className="font-semibold text-lg">{title}</div>
                     <div className="text-primary-foreground/65">{text}</div>
