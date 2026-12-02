@@ -47,10 +47,10 @@ const BlogPostPage = ({ post }: { post: BlogPost }) => {
 
       <article>
         <header className="pt-16 sm:pt-20 bg-background">
-         <div className="bg-accent text-ink mx-2 sm:mx-4 rounded-[2rem] pt-10 pb-12">
+         <div className="bg-ink text-primary-foreground mx-2 sm:mx-4 rounded-[2rem] pt-10 pb-12">
           <div className="container mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-10 items-center">
            <div className="lg:col-span-7">
-            <nav aria-label="Breadcrumb" className="mb-6 text-sm text-ink/70">
+            <nav aria-label="Breadcrumb" className="mb-6 text-sm text-primary-foreground/60">
               <ol className="flex flex-wrap items-center gap-1">
                 <li><Link to="/" className="hover:underline">Home</Link></li>
                 <li aria-hidden="true"><ChevronRight className="w-4 h-4" /></li>
@@ -58,7 +58,7 @@ const BlogPostPage = ({ post }: { post: BlogPost }) => {
               </ol>
             </nav>
             <h1 className="text-4xl sm:text-5xl xl:text-6xl font-black leading-[1.0] mb-6">{post.h1}</h1>
-            <p className="flex flex-wrap items-center gap-2 text-sm text-ink/75">
+            <p className="flex flex-wrap items-center gap-2 text-sm text-primary-foreground/60">
               <time dateTime={post.datePublished}>{formatDate(post.datePublished)}</time>
               <span aria-hidden="true">·</span>
               <Clock className="w-4 h-4" />

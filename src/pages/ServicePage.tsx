@@ -55,37 +55,37 @@ const ServicePage = ({ page }: { page: LandingPage }) => {
       <Navbar />
 
       <section className="pt-16 sm:pt-20 bg-background">
-       <div className="bg-accent text-ink mx-2 sm:mx-4 rounded-[2rem] pt-10 pb-14 sm:pb-16">
+       <div className="bg-ink text-primary-foreground mx-2 sm:mx-4 rounded-[2rem] pt-10 pb-14 sm:pb-16">
         <div className="container mx-auto px-5 sm:px-8">
-          <nav aria-label="Breadcrumb" className="mb-8 text-sm text-ink/70">
+          <nav aria-label="Breadcrumb" className="mb-8 text-sm text-primary-foreground/60">
             <ol className="flex items-center gap-1">
               <li>
                 <Link to="/" className="hover:underline">Home</Link>
               </li>
               <li aria-hidden="true"><ChevronRight className="w-4 h-4" /></li>
-              <li aria-current="page" className="text-ink font-medium">{page.navLabel}</li>
+              <li aria-current="page" className="text-primary-foreground font-medium">{page.navLabel}</li>
             </ol>
           </nav>
           <div className="grid lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7">
-              <p className="inline-flex items-center gap-2 rounded-full bg-ink text-primary-foreground px-3.5 py-1.5 text-sm font-medium mb-6">
+              <p className="inline-flex items-center gap-2 rounded-full bg-accent text-ink px-3.5 py-1.5 text-sm font-medium mb-6">
                 <MapPin className="w-4 h-4" />
                 {page.eyebrow}
               </p>
               <h1 className="text-4xl sm:text-5xl xl:text-7xl font-black leading-[0.98] mb-6">
                 {page.h1}
               </h1>
-              <p className="text-lg sm:text-xl text-ink/80 leading-relaxed mb-8 max-w-2xl">
+              <p className="text-lg sm:text-xl text-primary-foreground/70 leading-relaxed mb-8 max-w-2xl">
                 {page.intro[0]}
               </p>
               <div className="flex flex-col sm:flex-row gap-3">
-                <Button asChild variant="cta" size="lg">
+                <Button asChild variant="hero" size="lg">
                   <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
                     <MessageCircle className="w-5 h-5" />
                     Book on WhatsApp
                   </a>
                 </Button>
-                <Button asChild variant="outline" size="lg" className="rounded-full bg-transparent text-ink border-ink/40 hover:bg-ink/10 hover:text-ink">
+                <Button asChild variant="outline" size="lg" className="rounded-full bg-transparent text-primary-foreground border-primary-foreground/30 hover:bg-primary-foreground/10 hover:text-primary-foreground">
                   <a href={`tel:${SITE.phone}`}>
                     <Phone className="w-5 h-5" />
                     Call {SITE.phoneDisplay}
