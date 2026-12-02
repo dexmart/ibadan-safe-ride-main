@@ -6,6 +6,9 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/pricing", "destination": "/car-rental-prices", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",

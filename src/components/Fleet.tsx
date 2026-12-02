@@ -22,7 +22,7 @@ const Fleet = () => {
             <Link to="/fleet" className="font-semibold underline underline-offset-4 mr-6">
               See the full fleet
             </Link>
-            <Link to="/pricing" className="font-semibold underline underline-offset-4">
+            <Link to="/car-rental-prices" className="font-semibold underline underline-offset-4">
               All prices
             </Link>
           </div>

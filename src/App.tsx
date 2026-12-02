@@ -39,7 +39,7 @@ const App = () => (
         <Route path="/areas-we-serve" element={<AreasWeServe />} />
         <Route path="/services" element={<ServicesPage />} />
         <Route path="/fleet" element={<FleetPage />} />
-        <Route path="/pricing" element={<PricingPage />} />
+        <Route path="/car-rental-prices" element={<PricingPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/contact" element={<ContactPage />} />
         {LANDING_PAGES.map((page) => (

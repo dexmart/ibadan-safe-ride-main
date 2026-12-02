@@ -55,7 +55,7 @@ const Footer = () => {
               {[
                 ["Services", "/services"],
                 ["Our Fleet", "/fleet"],
-                ["Pricing", "/pricing"],
+                ["Pricing", "/car-rental-prices"],
                 ["About Us", "/about"],
                 ["Contact Us", "/contact"],
                 ["FAQ", "/faq"],

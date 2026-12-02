@@ -45,7 +45,7 @@ const Navbar = () => {
   const navLinks: { label: string; id: string; href?: string }[] = [
     { label: "Services", id: "services", href: "/services" },
     { label: "Our Fleet", id: "fleet", href: "/fleet" },
-    { label: "Pricing", id: "pricing", href: "/pricing" },
+    { label: "Pricing", id: "pricing", href: "/car-rental-prices" },
     { label: "Areas", id: "areas", href: "/areas-we-serve" },
     { label: "About", id: "about", href: "/about" },
     { label: "Blog", id: "blog", href: "/blog" },

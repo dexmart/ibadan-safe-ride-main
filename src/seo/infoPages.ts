@@ -77,7 +77,7 @@ export const INFO_PAGES: Record<"services" | "fleet" | "pricing" | "about" | "co
     ],
   },
   pricing: {
-    path: "/pricing",
+    path: "/car-rental-prices",
     navLabel: "Pricing",
     title: "Car Rental Prices in Lagos & Ibadan (2026) | Safety Plus",
     description:
