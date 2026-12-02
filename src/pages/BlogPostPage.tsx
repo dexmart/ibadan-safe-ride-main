@@ -46,17 +46,19 @@ const BlogPostPage = ({ post }: { post: BlogPost }) => {
       <Navbar />
 
       <article>
-        <header className="bg-primary text-primary-foreground pt-28 sm:pt-32 pb-14">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
-            <nav aria-label="Breadcrumb" className="mb-6 text-sm text-primary-foreground/70">
+        <header className="pt-16 sm:pt-20 bg-background">
+         <div className="bg-accent text-ink mx-2 sm:mx-4 rounded-[2rem] pt-10 pb-12">
+          <div className="container mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-10 items-center">
+           <div className="lg:col-span-7">
+            <nav aria-label="Breadcrumb" className="mb-6 text-sm text-ink/70">
               <ol className="flex flex-wrap items-center gap-1">
-                <li><Link to="/" className="hover:text-accent">Home</Link></li>
+                <li><Link to="/" className="hover:underline">Home</Link></li>
                 <li aria-hidden="true"><ChevronRight className="w-4 h-4" /></li>
-                <li><Link to="/blog" className="hover:text-accent">Blog</Link></li>
+                <li><Link to="/blog" className="hover:underline">Blog</Link></li>
               </ol>
             </nav>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-4">{post.h1}</h1>
-            <p className="flex items-center gap-2 text-sm text-primary-foreground/80">
+            <h1 className="text-4xl sm:text-5xl xl:text-6xl font-black leading-[1.0] mb-6">{post.h1}</h1>
+            <p className="flex flex-wrap items-center gap-2 text-sm text-ink/75">
               <time dateTime={post.datePublished}>{formatDate(post.datePublished)}</time>
               <span aria-hidden="true">·</span>
               <Clock className="w-4 h-4" />
@@ -64,22 +66,25 @@ const BlogPostPage = ({ post }: { post: BlogPost }) => {
               <span aria-hidden="true">·</span>
               {SITE.name}
             </p>
-          </div>
-        </header>
-
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl py-12">
-          <img
+           </div>
+           <img
             src={PAGE_IMAGES[post.image]}
             alt={post.imageAlt}
             width={1200}
-            height={675}
-            className="rounded-2xl shadow-lg w-full h-auto aspect-[16/9] object-cover mb-10 bg-muted"
-          />
+            height={900}
+            className="lg:col-span-5 rounded-[1.5rem] w-full h-auto aspect-[4/3] object-cover"
+           />
+          </div>
+         </div>
+        </header>
+
+        <div className="container mx-auto px-5 sm:px-8 py-14 grid lg:grid-cols-12 gap-12 items-start">
+         <div className="lg:col-span-8">
           <div className="space-y-5 text-lg leading-relaxed text-foreground/90">
             {post.body.map((block, index) => {
               if (block.type === "h2") {
                 return (
-                  <h2 key={index} className="text-2xl sm:text-3xl font-bold text-foreground pt-4">
+                  <h2 key={index} className="text-2xl sm:text-3xl font-black text-foreground pt-6">
                     {block.text}
                   </h2>
                 );
@@ -113,19 +118,20 @@ const BlogPostPage = ({ post }: { post: BlogPost }) => {
             </Accordion>
           </section>
 
-          <aside className="mt-12 rounded-2xl bg-primary text-primary-foreground p-8">
-            <h2 className="text-2xl font-bold mb-2">Need a car with a driver?</h2>
+         </div>
+          <aside className="lg:col-span-4 lg:sticky lg:top-28 rounded-[1.5rem] bg-ink text-primary-foreground p-8">
+            <h2 className="text-3xl font-black mb-3">Need a car with a driver?</h2>
             <p className="text-primary-foreground/90 mb-6">
               We serve Lagos, Ibadan, Abeokuta, Osogbo, Ilorin, Akure and Ekiti, 24/7.
             </p>
-            <div className="flex flex-col sm:flex-row gap-3">
+            <div className="flex flex-col gap-3">
               <Button asChild variant="hero" size="lg">
                 <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer">
                   <MessageCircle className="w-5 h-5" />
                   Book on WhatsApp
                 </a>
               </Button>
-              <Button asChild variant="outline" size="lg" className="bg-transparent text-primary-foreground border-primary-foreground/40 hover:bg-primary-foreground/10 hover:text-primary-foreground">
+              <Button asChild variant="outline" size="lg" className="rounded-full bg-transparent text-primary-foreground border-primary-foreground/40 hover:bg-primary-foreground/10 hover:text-primary-foreground">
                 <a href={`tel:${SITE.phone}`}>
                   <Phone className="w-5 h-5" />
                   Call {SITE.phoneDisplay}
@@ -137,7 +143,7 @@ const BlogPostPage = ({ post }: { post: BlogPost }) => {
       </article>
 
       <section className="py-14 bg-muted/40">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
+        <div className="container mx-auto px-5 sm:px-8">
           <h2 className="text-2xl font-bold text-foreground mb-6">Related services</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
             {related.map((item) => (

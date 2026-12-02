@@ -1,5 +1,5 @@
-import aboutImage from "@/assets/fleet-prado-side.png";
-import interiorImage from "@/assets/fleet-interior.png";
+import aboutImage from "@/assets/clean/car-prado-side.jpg";
+import interiorImage from "@/assets/clean/car-prado-black.jpg";
 
 const promises = [
   ["Vetted drivers", "Courteous, background-checked and on time, with local knowledge of every route we drive."],
@@ -39,19 +39,23 @@ const About = () => {
             </dl>
           </div>
 
-          <div className="lg:col-span-6 grid grid-cols-5 gap-4">
+          <div className="lg:col-span-6 grid grid-cols-2 gap-4">
             <img
               src={aboutImage}
               alt="Clean Toyota Prado SUV for hire in Ibadan"
               loading="lazy"
-              className="col-span-3 rounded-2xl w-full h-[28rem] lg:h-[36rem] object-cover"
+              className="col-span-2 rounded-[1.5rem] w-full aspect-[4/3] object-cover"
             />
             <img
               src={interiorImage}
-              alt="Clean, air-conditioned car interior"
+              alt="Black Toyota Prado from the Safety Plus fleet"
               loading="lazy"
-              className="col-span-2 rounded-2xl w-full h-[28rem] lg:h-[36rem] object-cover mt-12"
+              className="rounded-[1.5rem] w-full aspect-[4/3] object-cover"
             />
+            <div className="rounded-[1.5rem] bg-accent p-6 flex flex-col justify-end">
+              <div className="font-display text-4xl font-black leading-none">24/7</div>
+              <div className="mt-2 font-medium text-ink/75">Pickups day and night, every day of the year.</div>
+            </div>
           </div>
         </div>
       </div>

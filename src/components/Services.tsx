@@ -1,17 +1,17 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
-import airport from "@/assets/fleet-corolla.png";
-import lagosIbadan from "@/assets/fleet-prado-side.png";
-import corporate from "@/assets/fleet-prado-blue.png";
-import wedding from "@/assets/fleet-prado-black-back.png";
-import chauffeur from "@/assets/fleet-camry.png";
-import interstate from "@/assets/fleet-bus.png";
+import airport from "@/assets/clean/car-prado-front.jpg";
+import lagosIbadan from "@/assets/clean/car-prado-side.jpg";
+import corporate from "@/assets/clean/car-prado-black.jpg";
+import wedding from "@/assets/clean/car-camry.jpg";
+import chauffeur from "@/assets/clean/car-corolla.jpg";
+import interstate from "@/assets/clean/car-bus.jpg";
 
 const services = [
-  { image: airport, title: "Airport transfers", text: "Meet-and-greet at Lagos MMIA, Ibadan, Ilorin and Akure airports. We track your flight.", to: "/lagos-airport-transfer", big: true },
-  { image: lagosIbadan, title: "Lagos to Ibadan", text: "Door-to-door, private and on your schedule.", to: "/lagos-to-ibadan-car-hire", big: true },
+  { image: airport, title: "Airport transfers", text: "Meet-and-greet at Lagos MMIA, Ibadan, Ilorin and Akure airports. We track your flight.", to: "/lagos-airport-transfer" },
+  { image: lagosIbadan, title: "Lagos to Ibadan", text: "Door-to-door, private and on your schedule.", to: "/lagos-to-ibadan-car-hire" },
   { image: corporate, title: "Corporate travel", text: "Executive cars and drivers for meetings and guests.", to: "/corporate-car-hire" },
-  { image: wedding, title: "Weddings & events", text: "Clean, matching cars for the big day.", to: "/wedding-car-hire" },
+  { image: wedding, title: "Weddings & events", text: "Clean cars with smart drivers for the big day.", to: "/wedding-car-hire" },
   { image: chauffeur, title: "Chauffeur by the day", text: "A car and driver for as long as you need.", to: "/chauffeur-service" },
   { image: interstate, title: "Interstate trips", text: "Long-distance rides from Lagos and Ibadan.", to: "/interstate-car-hire-nigeria" },
 ];
@@ -25,32 +25,31 @@ const Services = () => {
             Where are you going?
           </h2>
           <p className="text-lg text-muted-foreground max-w-md">
-            Every trip comes with a professional driver, fuel planning and a clear quote up front.
+            Every trip comes with a professional driver and a clear quote up front.
           </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {services.map((s) => (
             <Link
               key={s.to}
               to={s.to}
-              className={`group relative overflow-hidden rounded-2xl bg-ink text-primary-foreground ${
-                s.big ? "lg:col-span-2 h-80 lg:h-[26rem]" : "h-80"
-              }`}
+              className="group rounded-[1.5rem] bg-card ring-1 ring-border overflow-hidden flex flex-col hover:ring-ink transition-shadow"
             >
-              <img
-                src={s.image}
-                alt={`${s.title} with Safety Plus Car Hire`}
-                loading="lazy"
-                className="absolute inset-0 w-full h-full object-cover opacity-80 transition-transform duration-700 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-6 flex items-end justify-between gap-4">
+              <div className="aspect-[4/3] overflow-hidden">
+                <img
+                  src={s.image}
+                  alt={`${s.title} with Safety Plus Car Hire`}
+                  loading="lazy"
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                />
+              </div>
+              <div className="p-6 flex items-end justify-between gap-4">
                 <div>
-                  <h3 className="text-2xl lg:text-3xl font-bold mb-1">{s.title}</h3>
-                  <p className="text-primary-foreground/75 max-w-sm">{s.text}</p>
+                  <h3 className="text-2xl font-bold mb-1">{s.title}</h3>
+                  <p className="text-muted-foreground">{s.text}</p>
                 </div>
-                <span className="shrink-0 w-11 h-11 rounded-full bg-accent text-accent-foreground flex items-center justify-center transition-transform group-hover:rotate-45">
+                <span className="shrink-0 w-11 h-11 rounded-full bg-accent text-ink flex items-center justify-center transition-transform group-hover:rotate-45">
                   <ArrowUpRight className="w-5 h-5" />
                 </span>
               </div>

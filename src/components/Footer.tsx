@@ -143,13 +143,13 @@ const Footer = () => {
         <div className="border-t border-primary-foreground/20 pt-8 text-center text-sm text-primary-foreground/60">
           <p>
             &copy; {new Date().getFullYear()} Safety Plus Car Hire. All Rights Reserved. | Built by{" "}
-            <a 
-              href="https://rellatechvirtualassistantservices.com/" 
+            <a
+              href="https://rellatech.io/?utm_source=safetypluscarhire&utm_medium=referral&utm_campaign=client_footer" 
               target="_blank" 
               rel="noopener noreferrer"
               className="text-accent hover:underline"
             >
-              Rella Tech Virtual Assistant Services
+              Rellatech
             </a>
           </p>
         </div>

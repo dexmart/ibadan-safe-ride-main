@@ -57,7 +57,7 @@ const FaqPage = () => {
       <Navbar />
 
       <section className="bg-primary text-primary-foreground pt-28 sm:pt-32 pb-14">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="container mx-auto px-5 sm:px-8">
           <nav aria-label="Breadcrumb" className="mb-6 text-sm text-primary-foreground/70">
             <ol className="flex items-center gap-1">
               <li><Link to="/" className="hover:text-accent">Home</Link></li>
@@ -76,7 +76,7 @@ const FaqPage = () => {
       </section>
 
       <section className="py-16 bg-background">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl space-y-12">
+        <div className="container mx-auto px-5 sm:px-8 space-y-12">
           <nav aria-label="FAQ topics" className="flex flex-wrap gap-2">
             {GROUPS.map((group) => (
               <a

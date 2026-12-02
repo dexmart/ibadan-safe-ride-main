@@ -1,6 +1,6 @@
-import fleetPradoBlue from "@/assets/fleet-prado-blue.png";
-import fleetCamry from "@/assets/fleet-camry.png";
-import fleetBus from "@/assets/fleet-bus.png";
+import fleetPradoBlue from "@/assets/clean/car-prado-front.jpg";
+import fleetCamry from "@/assets/clean/car-camry.jpg";
+import fleetBus from "@/assets/clean/car-bus.jpg";
 
 const fleet = [
   { image: fleetCamry, title: "Executive sedan", models: "Toyota Corolla, Camry", seats: "Up to 4", rate: "₦2,500", use: "Airport runs and business trips" },
@@ -27,7 +27,7 @@ const Fleet = () => {
                   src={car.image}
                   alt={`${car.title} (${car.models}) for hire in Ibadan and Lagos`}
                   loading="lazy"
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                 />
               </div>
               <div className="p-6 flex flex-col flex-1">

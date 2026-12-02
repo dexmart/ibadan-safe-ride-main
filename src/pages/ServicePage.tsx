@@ -54,37 +54,38 @@ const ServicePage = ({ page }: { page: LandingPage }) => {
       />
       <Navbar />
 
-      <section className="bg-primary text-primary-foreground pt-28 sm:pt-32 pb-16 sm:pb-20">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <nav aria-label="Breadcrumb" className="mb-6 text-sm text-primary-foreground/70">
+      <section className="pt-16 sm:pt-20 bg-background">
+       <div className="bg-accent text-ink mx-2 sm:mx-4 rounded-[2rem] pt-10 pb-14 sm:pb-16">
+        <div className="container mx-auto px-5 sm:px-8">
+          <nav aria-label="Breadcrumb" className="mb-8 text-sm text-ink/70">
             <ol className="flex items-center gap-1">
               <li>
-                <Link to="/" className="hover:text-accent">Home</Link>
+                <Link to="/" className="hover:underline">Home</Link>
               </li>
               <li aria-hidden="true"><ChevronRight className="w-4 h-4" /></li>
-              <li aria-current="page" className="text-primary-foreground">{page.navLabel}</li>
+              <li aria-current="page" className="text-ink font-medium">{page.navLabel}</li>
             </ol>
           </nav>
-          <div className="grid lg:grid-cols-2 gap-10 items-center">
-            <div>
-              <p className="flex items-center gap-2 text-accent font-medium mb-3">
+          <div className="grid lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-7">
+              <p className="inline-flex items-center gap-2 rounded-full bg-ink text-primary-foreground px-3.5 py-1.5 text-sm font-medium mb-6">
                 <MapPin className="w-4 h-4" />
                 {page.eyebrow}
               </p>
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-6">
+              <h1 className="text-4xl sm:text-5xl xl:text-7xl font-black leading-[0.98] mb-6">
                 {page.h1}
               </h1>
-              <p className="text-lg text-primary-foreground/90 leading-relaxed mb-8">
+              <p className="text-lg sm:text-xl text-ink/80 leading-relaxed mb-8 max-w-2xl">
                 {page.intro[0]}
               </p>
               <div className="flex flex-col sm:flex-row gap-3">
-                <Button asChild variant="hero" size="lg">
+                <Button asChild variant="cta" size="lg">
                   <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
                     <MessageCircle className="w-5 h-5" />
                     Book on WhatsApp
                   </a>
                 </Button>
-                <Button asChild variant="outline" size="lg" className="bg-transparent text-primary-foreground border-primary-foreground/40 hover:bg-primary-foreground/10 hover:text-primary-foreground">
+                <Button asChild variant="outline" size="lg" className="rounded-full bg-transparent text-ink border-ink/40 hover:bg-ink/10 hover:text-ink">
                   <a href={`tel:${SITE.phone}`}>
                     <Phone className="w-5 h-5" />
                     Call {SITE.phoneDisplay}
@@ -98,24 +99,27 @@ const ServicePage = ({ page }: { page: LandingPage }) => {
               width={800}
               height={600}
               {...{ fetchpriority: "high" }}
-              className="rounded-2xl shadow-2xl w-full h-auto object-cover aspect-[4/3] bg-primary-foreground/5"
+              className="lg:col-span-5 rounded-[1.5rem] w-full h-auto object-cover aspect-[4/3]"
             />
           </div>
         </div>
+       </div>
       </section>
 
       <section className="py-16 sm:py-20 bg-background">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
-          {page.intro.slice(1).map((paragraph) => (
-            <p key={paragraph} className="text-lg text-muted-foreground leading-relaxed max-w-3xl mb-10">
-              {paragraph}
-            </p>
-          ))}
+        <div className="container mx-auto px-5 sm:px-8">
+          <div className="grid lg:grid-cols-2 gap-x-12 mb-12">
+            {page.intro.slice(1).map((paragraph) => (
+              <p key={paragraph} className="text-lg text-muted-foreground leading-relaxed mb-6">
+                {paragraph}
+              </p>
+            ))}
+          </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {page.highlights.map((item) => (
-              <Card key={item.title} className="border-border">
+              <Card key={item.title} className="border-border rounded-[1.5rem] shadow-none">
                 <CardContent className="pt-6">
-                  <CheckCircle2 className="w-7 h-7 text-accent mb-3" />
+                  <CheckCircle2 className="w-7 h-7 text-ink fill-accent mb-3" />
                   <h2 className="font-semibold text-lg text-foreground mb-2">{item.title}</h2>
                   <p className="text-sm text-muted-foreground">{item.text}</p>
                 </CardContent>
@@ -125,9 +129,9 @@ const ServicePage = ({ page }: { page: LandingPage }) => {
         </div>
       </section>
 
-      <section className="py-16 sm:py-20 bg-secondary/30">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
-          <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-6">{page.areasHeading}</h2>
+      <section className="py-16 sm:py-20 bg-secondary">
+        <div className="container mx-auto px-5 sm:px-8">
+          <h2 className="text-3xl sm:text-4xl font-black mb-8">{page.areasHeading}</h2>
           <ul className="flex flex-wrap gap-2">
             {page.areas.map((area) => (
               <li
@@ -144,27 +148,29 @@ const ServicePage = ({ page }: { page: LandingPage }) => {
       <Fleet />
 
       <section className="py-16 sm:py-20 bg-background">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl">
-          <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-8 text-center">
-            Frequently Asked Questions
+        <div className="container mx-auto px-5 sm:px-8">
+          <div className="grid lg:grid-cols-12 gap-10">
+          <h2 className="lg:col-span-4 text-4xl sm:text-5xl font-black leading-[1.02]">
+            Questions, answered
           </h2>
-          <Accordion type="single" collapsible className="space-y-4">
+          <Accordion type="single" collapsible className="lg:col-span-8 border-t border-border">
             {page.faqs.map((faq, index) => (
-              <AccordionItem key={faq.question} value={`item-${index}`} className="border rounded-lg px-6 bg-card">
-                <AccordionTrigger className="text-left hover:no-underline">
-                  <span className="font-semibold">{faq.question}</span>
+              <AccordionItem key={faq.question} value={`item-${index}`} className="border-b border-border">
+                <AccordionTrigger className="text-left hover:no-underline py-6 font-display text-lg sm:text-xl font-bold">
+                  <span>{faq.question}</span>
                 </AccordionTrigger>
-                <AccordionContent forceMount className="text-muted-foreground">
+                <AccordionContent forceMount className="text-muted-foreground text-base">
                   {faq.answer}
                 </AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>
+          </div>
         </div>
       </section>
 
       <section className="py-16 sm:py-20 bg-muted/40">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
+        <div className="container mx-auto px-5 sm:px-8">
           <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-6">Related services</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {related.map((item) => (

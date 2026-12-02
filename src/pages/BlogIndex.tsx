@@ -29,7 +29,7 @@ const BlogIndex = () => {
       <Navbar />
 
       <section className="bg-primary text-primary-foreground pt-28 sm:pt-32 pb-14">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="container mx-auto px-5 sm:px-8">
           <nav aria-label="Breadcrumb" className="mb-6 text-sm text-primary-foreground/70">
             <ol className="flex items-center gap-1">
               <li><Link to="/" className="hover:text-accent">Home</Link></li>
@@ -48,7 +48,7 @@ const BlogIndex = () => {
       </section>
 
       <section className="py-16 bg-background">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
+        <div className="container mx-auto px-5 sm:px-8">
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {BLOG_POSTS.map((post) => (
               <Link key={post.slug} to={`/blog/${post.slug}`} className="group">

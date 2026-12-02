@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Phone, Star, ArrowRight } from "lucide-react";
 import { CITY_PAGES } from "@/seo/pages";
-import heroImage from "@/assets/hero-driver.jpg";
+import heroImage from "@/assets/clean/car-prado-front-cut.png";
 
 const VEHICLES = ["Sedan", "SUV (Prado)", "Minibus", "Bus"];
 
@@ -49,16 +49,17 @@ const Hero = () => {
               </p>
             </div>
 
-            <div className="lg:col-span-5 relative">
+            <div className="lg:col-span-5 relative flex justify-center">
+              <div className="absolute inset-x-6 bottom-2 h-10 rounded-[50%] bg-ink/35 blur-xl" aria-hidden="true" />
               <img
                 src={heroImage}
-                alt="Safety Plus driver ready to pick up a customer"
-                width={1920}
-                height={1080}
+                alt="Black Toyota Prado from the Safety Plus Car Hire fleet"
+                width={796}
+                height={800}
                 {...{ fetchpriority: "high" }}
-                className="w-full aspect-[4/5] sm:aspect-[16/11] lg:aspect-[4/5] object-cover rounded-[1.5rem]"
+                className="relative w-full max-w-[30rem] h-auto"
               />
-              <div className="absolute left-4 bottom-4 rounded-2xl bg-ink text-primary-foreground px-5 py-4">
+              <div className="absolute left-0 top-0 rounded-2xl bg-ink text-primary-foreground px-5 py-4">
                 <div className="font-display text-3xl font-black leading-none text-accent">24/7</div>
                 <div className="text-sm text-primary-foreground/75 mt-1">pickups, every day</div>
               </div>
