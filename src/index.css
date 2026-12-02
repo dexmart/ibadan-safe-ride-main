@@ -8,43 +8,45 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    --background: 0 0% 98%;
-    --foreground: 220 70% 15%;
+    /* Safety Plus: ink navy from the logo, warm paper, road-marking amber */
+    --background: 40 25% 96%;
+    --foreground: 210 45% 9%;
 
     --card: 0 0% 100%;
-    --card-foreground: 220 70% 15%;
+    --card-foreground: 210 45% 9%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 220 70% 15%;
+    --popover-foreground: 210 45% 9%;
 
-    --primary: 220 70% 35%;
-    --primary-foreground: 0 0% 98%;
-    --primary-glow: 220 65% 50%;
+    --primary: 208 58% 18%;
+    --primary-foreground: 40 30% 97%;
+    --primary-glow: 208 50% 30%;
 
-    --secondary: 220 15% 92%;
-    --secondary-foreground: 220 70% 35%;
+    --secondary: 38 22% 90%;
+    --secondary-foreground: 210 45% 9%;
 
-    --muted: 220 15% 94%;
-    --muted-foreground: 220 20% 50%;
+    --muted: 38 20% 92%;
+    --muted-foreground: 210 12% 38%;
 
-    --accent: 43 85% 55%;
-    --accent-foreground: 220 70% 15%;
-    --accent-glow: 43 90% 65%;
+    --accent: 40 92% 55%;
+    --accent-foreground: 210 45% 9%;
+    --accent-glow: 40 95% 65%;
+
+    --ink: 210 45% 7%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 220 20% 88%;
-    --input: 220 20% 88%;
-    --ring: 220 70% 35%;
+    --border: 35 15% 84%;
+    --input: 35 15% 80%;
+    --ring: 40 92% 55%;
 
-    --radius: 0.75rem;
+    --radius: 0.5rem;
 
-    /* Custom tokens for Safety Plus */
-    --gradient-hero: linear-gradient(135deg, hsl(220 70% 35%) 0%, hsl(220 65% 45%) 100%);
-    --gradient-accent: linear-gradient(135deg, hsl(43 85% 55%) 0%, hsl(43 90% 65%) 100%);
-    --shadow-elegant: 0 10px 40px -10px hsl(220 70% 35% / 0.25);
-    --shadow-glow: 0 0 40px hsl(43 85% 55% / 0.3);
+    --gradient-hero: linear-gradient(135deg, hsl(208 58% 18%) 0%, hsl(210 45% 7%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(40 92% 55%) 0%, hsl(40 95% 65%) 100%);
+    --shadow-elegant: 0 20px 50px -20px hsl(210 45% 7% / 0.35);
+    --shadow-glow: 0 0 40px hsl(40 92% 55% / 0.3);
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
@@ -87,11 +89,23 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground;
-    font-family: 'Poppins', sans-serif;
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Archivo', 'Inter', sans-serif;
+    font-stretch: 112%;
+    letter-spacing: -0.02em;
+  }
+
+  .font-display {
+    font-family: 'Archivo', 'Inter', sans-serif;
+    font-stretch: 112%;
+    letter-spacing: -0.02em;
+  }
+
+  html {
+    scroll-padding-top: 5rem;
   }
 }

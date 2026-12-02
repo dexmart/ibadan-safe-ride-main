@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
-import bookingImage from "@/assets/booking-ready.jpg";
 
 const bookingSchema = z.object({
   name: z.string().trim().min(2, { message: "Name must be at least 2 characters" }).max(100),
@@ -41,32 +40,36 @@ const BookingForm = () => {
   };
 
   return (
-    <section id="booking" className="py-16 sm:py-20 lg:py-24 bg-background">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-4">
-            Ready to Book?
-          </h2>
-          <p className="text-muted-foreground text-lg">
-            Schedule your ride in minutes
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-2 gap-8 lg:gap-12 items-center max-w-6xl mx-auto">
-          {/* Image */}
-          <div className="order-2 md:order-1">
-            <img
-              src={bookingImage}
-              alt="Safety Plus driver ready for a booked ride"
-              loading="lazy"
-              className="rounded-2xl shadow-lg w-full h-auto"
-            />
+    <section id="booking" className="py-20 lg:py-28 bg-primary text-primary-foreground">
+      <div className="container mx-auto px-5 sm:px-8">
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <div className="lg:col-span-5">
+            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.02] mb-6">
+              Book your ride
+            </h2>
+            <p className="text-lg text-primary-foreground/75 mb-10 max-w-md">
+              Send your trip details and we confirm the car, driver and price on WhatsApp, usually within minutes.
+            </p>
+            <ol className="space-y-6">
+              {[
+                ["Tell us the trip", "Pickup, destination, date and time."],
+                ["Get your price", "We reply with the car, driver and full quote."],
+                ["Ride", "Your driver arrives early and calls ahead."],
+              ].map(([title, text], i) => (
+                <li key={title} className="flex gap-5">
+                  <span className="font-display text-4xl font-extrabold text-accent leading-none w-8">{i + 1}</span>
+                  <div>
+                    <div className="font-semibold text-lg">{title}</div>
+                    <div className="text-primary-foreground/65">{text}</div>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
 
-          {/* Form */}
-          <div className="order-1 md:order-2">
+          <div className="lg:col-span-7 rounded-2xl bg-card text-card-foreground p-6 sm:p-10">
             <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+              <form onSubmit={form.handleSubmit(onSubmit)} className="grid sm:grid-cols-2 gap-5">
                 <FormField
                   control={form.control}
                   name="name"
@@ -74,7 +77,7 @@ const BookingForm = () => {
                     <FormItem>
                       <FormLabel>Name</FormLabel>
                       <FormControl>
-                        <Input placeholder="Your full name" {...field} />
+                        <Input className="h-12 bg-background" placeholder="Your full name" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -88,7 +91,7 @@ const BookingForm = () => {
                     <FormItem>
                       <FormLabel>Phone</FormLabel>
                       <FormControl>
-                        <Input placeholder="+234..." {...field} />
+                        <Input className="h-12 bg-background" placeholder="+234..." {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -102,7 +105,7 @@ const BookingForm = () => {
                     <FormItem>
                       <FormLabel>Pickup Location</FormLabel>
                       <FormControl>
-                        <Input placeholder="Where should we pick you up?" {...field} />
+                        <Input className="h-12 bg-background" placeholder="Where should we pick you up?" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -116,14 +119,14 @@ const BookingForm = () => {
                     <FormItem>
                       <FormLabel>Destination</FormLabel>
                       <FormControl>
-                        <Input placeholder="Where are you going?" {...field} />
+                        <Input className="h-12 bg-background" placeholder="Where are you going?" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
                   )}
                 />
 
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-2 gap-5 sm:col-span-2">
                   <FormField
                     control={form.control}
                     name="date"
@@ -131,7 +134,7 @@ const BookingForm = () => {
                       <FormItem>
                         <FormLabel>Date</FormLabel>
                         <FormControl>
-                          <Input type="date" {...field} />
+                          <Input className="h-12 bg-background" type="date" {...field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -145,7 +148,7 @@ const BookingForm = () => {
                       <FormItem>
                         <FormLabel>Time</FormLabel>
                         <FormControl>
-                          <Input type="time" {...field} />
+                          <Input className="h-12 bg-background" type="time" {...field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -153,8 +156,8 @@ const BookingForm = () => {
                   />
                 </div>
 
-                <Button type="submit" variant="cta" size="lg" className="w-full">
-                  Confirm My Booking
+                <Button type="submit" variant="hero" size="lg" className="w-full rounded-xl h-14 text-base sm:col-span-2 mt-2">
+                  Send my booking on WhatsApp
                 </Button>
               </form>
             </Form>

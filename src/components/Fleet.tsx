@@ -1,77 +1,53 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import fleetPradoBlue from "@/assets/fleet-prado-blue.png";
 import fleetCamry from "@/assets/fleet-camry.png";
 import fleetBus from "@/assets/fleet-bus.png";
-import { Users, Briefcase, PartyPopper } from "lucide-react";
 
-const fleetCategories = [
-  {
-    image: fleetCamry,
-    title: "Executive Sedans",
-    description: "Perfect for business trips and airport transfers",
-    capacity: "1-4 passengers",
-    icon: Briefcase,
-  },
-  {
-    image: fleetPradoBlue,
-    title: "Luxury SUVs",
-    description: "Spacious and comfortable for families and groups",
-    capacity: "1-6 passengers",
-    icon: Users,
-  },
-  {
-    image: fleetBus,
-    title: "Executive Minibus",
-    description: "Ideal for corporate events and special occasions",
-    capacity: "7-14 passengers",
-    icon: PartyPopper,
-  },
+const fleet = [
+  { image: fleetCamry, title: "Executive sedan", models: "Toyota Corolla, Camry", seats: "Up to 4", rate: "₦2,500", use: "Airport runs and business trips" },
+  { image: fleetPradoBlue, title: "Luxury SUV", models: "Toyota Prado", seats: "Up to 6", rate: "₦3,500", use: "Families, VIPs and long roads" },
+  { image: fleetBus, title: "Minibus & bus", models: "Executive minibus", seats: "7 to 14", rate: "₦5,000", use: "Weddings, teams and group travel" },
 ];
 
 const Fleet = () => {
   return (
-    <section id="fleet" className="py-16 sm:py-20 lg:py-24 bg-muted">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-4">
-            Our Fleet
-          </h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Choose from our range of clean, well-maintained vehicles for every occasion
+    <section id="fleet" className="py-20 lg:py-28 bg-background">
+      <div className="container mx-auto px-5 sm:px-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.02]">Our fleet</h2>
+          <p className="text-lg text-muted-foreground max-w-md">
+            Every car comes with a driver. Rates are per hour, before distance. Ask for a fixed trip price.
           </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {fleetCategories.map((category, index) => (
-            <Card
-              key={index}
-              className="border-border hover:shadow-xl transition-all duration-300 hover:scale-105 overflow-hidden group"
-            >
+        <div className="grid md:grid-cols-3 gap-5">
+          {fleet.map((car) => (
+            <article key={car.title} className="group rounded-2xl bg-card ring-1 ring-border overflow-hidden flex flex-col">
               <div className="aspect-[4/3] overflow-hidden">
                 <img
-                  src={category.image}
-                  alt={`${category.title} for hire in Ibadan and Lagos`}
+                  src={car.image}
+                  alt={`${car.title} (${car.models}) for hire in Ibadan and Lagos`}
                   loading="lazy"
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
               </div>
-              <CardHeader>
-                <div className="flex items-center gap-3 mb-2">
-                  <div className="w-10 h-10 rounded-full bg-accent/20 flex items-center justify-center">
-                    <category.icon className="w-5 h-5 text-accent" />
+              <div className="p-6 flex flex-col flex-1">
+                <h3 className="text-2xl font-bold">{car.title}</h3>
+                <p className="text-muted-foreground mb-6">{car.models}. {car.use}.</p>
+                <div className="mt-auto flex items-end justify-between border-t border-border pt-5">
+                  <div>
+                    <div className="text-xs text-muted-foreground">Seats</div>
+                    <div className="font-semibold">{car.seats}</div>
                   </div>
-                  <CardTitle className="text-xl">{category.title}</CardTitle>
+                  <div className="text-right">
+                    <div className="text-xs text-muted-foreground">From</div>
+                    <div className="font-display text-2xl font-extrabold">
+                      {car.rate}
+                      <span className="text-sm font-medium text-muted-foreground">/hr</span>
+                    </div>
+                  </div>
                 </div>
-              </CardHeader>
-              <CardContent>
-                <p className="text-muted-foreground mb-3">
-                  {category.description}
-                </p>
-                <p className="text-sm font-medium text-foreground">
-                  Capacity: {category.capacity}
-                </p>
-              </CardContent>
-            </Card>
+              </div>
+            </article>
           ))}
         </div>
       </div>

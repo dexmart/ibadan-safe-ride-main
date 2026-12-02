@@ -5,7 +5,7 @@ import { CITY_PAGES, SERVICE_PAGES } from "@/seo/pages";
 
 const Footer = () => {
   return (
-    <footer className="bg-primary text-primary-foreground py-12">
+    <footer className="bg-ink text-primary-foreground pt-16 pb-10">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 mb-8">
           {/* Brand */}
@@ -15,33 +15,33 @@ const Footer = () => {
                 src={logo} 
                 alt="Safety Plus Car Hire logo" 
                 loading="lazy"
-                className="h-28 w-auto brightness-0 invert"
+                className="h-32 w-auto -my-6 -ml-4 brightness-0 invert"
               />
             </div>
-            <p className="text-primary-foreground/80 text-sm">
+            <p className="text-primary-foreground/65 text-sm">
               Your trusted partner for safe and reliable car hire, chauffeur service and airport transfers in Lagos, Ibadan, Abeokuta, Osogbo, Ilorin, Akure, Ekiti and across Nigeria.
             </p>
           </div>
 
           {/* Contact */}
           <div>
-            <h4 className="font-semibold mb-4">Contact Us</h4>
+            <h4 className="font-display font-bold mb-4">Contact Us</h4>
             <div className="space-y-3 text-sm">
               <a
                 href="tel:+2348165884235"
-                className="flex items-center gap-2 text-primary-foreground/80 hover:text-accent transition-colors"
+                className="flex items-center gap-2 text-primary-foreground/65 hover:text-accent transition-colors"
               >
                 <Phone className="w-4 h-4" />
                 +234 816 588 4235
               </a>
               <a
                 href="mailto:Safetyplusventure@gmail.com"
-                className="flex items-center gap-2 text-primary-foreground/80 hover:text-accent transition-colors"
+                className="flex items-center gap-2 text-primary-foreground/65 hover:text-accent transition-colors"
               >
                 <Mail className="w-4 h-4" />
                 Safetyplusventure@gmail.com
               </a>
-              <div className="flex items-center gap-2 text-primary-foreground/80">
+              <div className="flex items-center gap-2 text-primary-foreground/65">
                 <MapPin className="w-4 h-4" />
                 Lagos &middot; Ibadan &middot; South-West Nigeria
               </div>
@@ -50,24 +50,24 @@ const Footer = () => {
 
           {/* Quick Links */}
           <div>
-            <h4 className="font-semibold mb-4">Quick Links</h4>
+            <h4 className="font-display font-bold mb-4">Quick Links</h4>
             <div className="space-y-2 text-sm">
-              <a href="/#about" className="block text-primary-foreground/80 hover:text-accent transition-colors">
+              <a href="/#about" className="block text-primary-foreground/65 hover:text-accent transition-colors">
                 About Us
               </a>
-              <a href="/#services" className="block text-primary-foreground/80 hover:text-accent transition-colors">
+              <a href="/#services" className="block text-primary-foreground/65 hover:text-accent transition-colors">
                 Our Services
               </a>
-              <a href="/#testimonials" className="block text-primary-foreground/80 hover:text-accent transition-colors">
+              <a href="/#testimonials" className="block text-primary-foreground/65 hover:text-accent transition-colors">
                 Testimonials
               </a>
-              <Link to="/faq" className="block text-primary-foreground/80 hover:text-accent transition-colors">
+              <Link to="/faq" className="block text-primary-foreground/65 hover:text-accent transition-colors">
                 FAQ
               </Link>
-              <Link to="/blog" className="block text-primary-foreground/80 hover:text-accent transition-colors">
+              <Link to="/blog" className="block text-primary-foreground/65 hover:text-accent transition-colors">
                 Blog &amp; Travel Guides
               </Link>
-              <a href="/#booking" className="block text-primary-foreground/80 hover:text-accent transition-colors">
+              <a href="/#booking" className="block text-primary-foreground/65 hover:text-accent transition-colors">
                 Book Now
               </a>
             </div>
@@ -75,18 +75,18 @@ const Footer = () => {
 
           {/* Cities */}
           <div>
-            <h4 className="font-semibold mb-4">Cities We Serve</h4>
+            <h4 className="font-display font-bold mb-4">Cities We Serve</h4>
             <div className="space-y-2 text-sm">
               {CITY_PAGES.map((page) => (
                 <Link
                   key={page.path}
                   to={page.path}
-                  className="block text-primary-foreground/80 hover:text-accent transition-colors"
+                  className="block text-primary-foreground/65 hover:text-accent transition-colors"
                 >
                   {page.navLabel}
                 </Link>
               ))}
-              <Link to="/areas-we-serve" className="block text-primary-foreground/80 hover:text-accent transition-colors">
+              <Link to="/areas-we-serve" className="block text-primary-foreground/65 hover:text-accent transition-colors">
                 All Areas We Serve
               </Link>
             </div>
@@ -94,13 +94,13 @@ const Footer = () => {
 
           {/* Services */}
           <div>
-            <h4 className="font-semibold mb-4">Services</h4>
+            <h4 className="font-display font-bold mb-4">Services</h4>
             <div className="space-y-2 text-sm">
               {SERVICE_PAGES.map((page) => (
                 <Link
                   key={page.path}
                   to={page.path}
-                  className="block text-primary-foreground/80 hover:text-accent transition-colors"
+                  className="block text-primary-foreground/65 hover:text-accent transition-colors"
                 >
                   {page.navLabel}
                 </Link>
@@ -110,13 +110,13 @@ const Footer = () => {
 
           {/* Social */}
           <div>
-            <h4 className="font-semibold mb-4">Connect With Us</h4>
+            <h4 className="font-display font-bold mb-4">Connect With Us</h4>
             <div className="space-y-3 text-sm">
               <a
                 href="https://wa.me/2348165884235"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 text-primary-foreground/80 hover:text-accent transition-colors"
+                className="flex items-center gap-2 text-primary-foreground/65 hover:text-accent transition-colors"
               >
                 <MessageCircle className="w-4 h-4" />
                 WhatsApp
@@ -125,7 +125,7 @@ const Footer = () => {
                 href="https://www.google.com/search?sca_esv=6d56a4b81d83c992&hl=en-GB&gl=ng&output=search&kgmid=/g/11mv4ly7y5&q=Safety+plus+car+hire+services&shndl=30&shem=ptotplc,shrtsdl&source=sh/x/loc/act/m1/4&kgs=df511c4ac0cb653d&utm_source=ptotplc,shrtsdl,sh/x/loc/act/m1/4"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 text-primary-foreground/80 hover:text-accent transition-colors"
+                className="flex items-center gap-2 text-primary-foreground/65 hover:text-accent transition-colors"
               >
                 <MapPin className="w-4 h-4" />
                 Find Us on Google Maps

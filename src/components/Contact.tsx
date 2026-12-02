@@ -1,108 +1,39 @@
-import { Phone, Mail, MapPin, MessageCircle, Clock } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { Phone, Mail, MessageCircle } from "lucide-react";
+
+const channels = [
+  { icon: Phone, label: "Call us, 24/7", value: "+234 816 588 4235", href: "tel:+2348165884235" },
+  { icon: MessageCircle, label: "WhatsApp", value: "Message us now", href: "https://wa.me/2348165884235", external: true },
+  { icon: Mail, label: "Email", value: "Safetyplusventure@gmail.com", href: "mailto:Safetyplusventure@gmail.com" },
+];
 
 const Contact = () => {
   return (
-    <section id="contact" className="py-16 sm:py-20 lg:py-24 bg-background">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-4">
-            Contact Us
-          </h2>
-          <p className="text-muted-foreground text-lg">
-            Get in touch with us for bookings and inquiries
+    <section id="contact" className="py-20 lg:py-24 bg-secondary">
+      <div className="container mx-auto px-5 sm:px-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <h2 className="text-4xl sm:text-5xl font-extrabold leading-[1.02]">Talk to us</h2>
+          <p className="text-muted-foreground max-w-md">
+            Serving Lagos, Ibadan, Abeokuta, Osogbo, Ilorin, Akure, Ekiti and trips across Nigeria, 24 hours a day.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
-          {/* Phone Card */}
-          <Card className="border-border hover:shadow-lg transition-all duration-300">
-            <CardContent className="pt-6">
-              <div className="flex flex-col items-center text-center space-y-4">
-                <div className="w-16 h-16 rounded-full bg-accent/20 flex items-center justify-center">
-                  <Phone className="w-8 h-8 text-accent" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-lg mb-2">Call Us</h3>
-                  <a
-                    href="tel:+2348165884235"
-                    className="text-muted-foreground hover:text-accent transition-colors"
-                  >
-                    +234 816 588 4235
-                  </a>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* WhatsApp Card */}
-          <Card className="border-border hover:shadow-lg transition-all duration-300">
-            <CardContent className="pt-6">
-              <div className="flex flex-col items-center text-center space-y-4">
-                <div className="w-16 h-16 rounded-full bg-accent/20 flex items-center justify-center">
-                  <MessageCircle className="w-8 h-8 text-accent" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-lg mb-2">WhatsApp</h3>
-                  <a
-                    href="https://wa.me/2348165884235"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-muted-foreground hover:text-accent transition-colors"
-                  >
-                    Message Us
-                  </a>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Email Card */}
-          <Card className="border-border hover:shadow-lg transition-all duration-300">
-            <CardContent className="pt-6">
-              <div className="flex flex-col items-center text-center space-y-4">
-                <div className="w-16 h-16 rounded-full bg-accent/20 flex items-center justify-center">
-                  <Mail className="w-8 h-8 text-accent" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-lg mb-2">Email</h3>
-                  <a
-                    href="mailto:Safetyplusventure@gmail.com"
-                    className="text-muted-foreground hover:text-accent transition-colors break-all"
-                  >
-                    Safetyplusventure@gmail.com
-                  </a>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Additional Info */}
-        <div className="mt-12 text-center space-y-6">
-          <div className="flex items-center justify-center gap-2 text-muted-foreground">
-            <MapPin className="w-5 h-5 text-accent" />
-            <span>Serving Lagos, Ibadan, Abeokuta, Osogbo, Ilorin, Akure, Ekiti &amp; across Nigeria</span>
-          </div>
-          
-          <div className="flex items-center justify-center gap-2 text-muted-foreground">
-            <Clock className="w-5 h-5 text-accent" />
-            <span>24/7 Service Available</span>
-          </div>
-
-          <Button
-            variant="cta"
-            size="lg"
-            onClick={() => {
-              const bookingSection = document.getElementById("booking");
-              if (bookingSection) {
-                bookingSection.scrollIntoView({ behavior: "smooth" });
-              }
-            }}
-          >
-            Book a Ride Now
-          </Button>
+        <div className="grid md:grid-cols-3 gap-4">
+          {channels.map((c) => (
+            <a
+              key={c.label}
+              href={c.href}
+              {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              className="group flex items-center gap-4 rounded-2xl bg-card ring-1 ring-border p-6 hover:ring-foreground transition-shadow"
+            >
+              <span className="w-12 h-12 shrink-0 rounded-full bg-ink text-accent flex items-center justify-center">
+                <c.icon className="w-5 h-5" />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-sm text-muted-foreground">{c.label}</span>
+                <span className="block font-semibold break-all">{c.value}</span>
+              </span>
+            </a>
+          ))}
         </div>
       </div>
     </section>

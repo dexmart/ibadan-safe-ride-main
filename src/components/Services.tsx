@@ -1,77 +1,61 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import serviceAirport from "@/assets/fleet-corolla.png";
-import serviceDailyHire from "@/assets/fleet-camry.png";
-import serviceCorporate from "@/assets/fleet-prado-blue.png";
-import serviceOccasions from "@/assets/fleet-bus.png";
+import { Link } from "react-router-dom";
+import { ArrowUpRight } from "lucide-react";
+import airport from "@/assets/fleet-corolla.png";
+import lagosIbadan from "@/assets/fleet-prado-side.png";
+import corporate from "@/assets/fleet-prado-blue.png";
+import wedding from "@/assets/fleet-prado-black-back.png";
+import chauffeur from "@/assets/fleet-camry.png";
+import interstate from "@/assets/fleet-bus.png";
 
 const services = [
-  {
-    image: serviceAirport,
-    title: "Airport Transfers",
-    description: "Reliable pickups and drop-offs at Lagos (MMIA) and Ibadan airports.",
-  },
-  {
-    image: serviceDailyHire,
-    title: "Daily Car Hire",
-    description: "Rent clean, air-conditioned vehicles with or without a driver.",
-  },
-  {
-    image: serviceCorporate,
-    title: "Corporate Rides",
-    description: "Professional service for business meetings and conferences.",
-  },
-  {
-    image: serviceOccasions,
-    title: "Special Occasions",
-    description: "Comfortable cars for weddings, family trips, or events.",
-  },
+  { image: airport, title: "Airport transfers", text: "Meet-and-greet at Lagos MMIA, Ibadan, Ilorin and Akure airports. We track your flight.", to: "/lagos-airport-transfer", big: true },
+  { image: lagosIbadan, title: "Lagos to Ibadan", text: "Door-to-door, private and on your schedule.", to: "/lagos-to-ibadan-car-hire", big: true },
+  { image: corporate, title: "Corporate travel", text: "Executive cars and drivers for meetings and guests.", to: "/corporate-car-hire" },
+  { image: wedding, title: "Weddings & events", text: "Clean, matching cars for the big day.", to: "/wedding-car-hire" },
+  { image: chauffeur, title: "Chauffeur by the day", text: "A car and driver for as long as you need.", to: "/chauffeur-service" },
+  { image: interstate, title: "Interstate trips", text: "Long-distance rides from Lagos and Ibadan.", to: "/interstate-car-hire-nigeria" },
 ];
 
 const Services = () => {
-  const handlePriceList = () => {
-    window.open("https://wa.me/2348165884235?text=Hi,%20I'd%20like%20to%20see%20your%20price%20list", "_blank");
-  };
-
   return (
-    <section id="services" className="py-16 sm:py-20 lg:py-24 bg-secondary/30">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-4">
-            What We Offer
+    <section id="services" className="py-20 lg:py-28 bg-secondary">
+      <div className="container mx-auto px-5 sm:px-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.02] max-w-2xl">
+            Where are you going?
           </h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Comprehensive transportation solutions tailored to your needs
+          <p className="text-lg text-muted-foreground max-w-md">
+            Every trip comes with a professional driver, fuel planning and a clear quote up front.
           </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
-          {services.map((service, index) => (
-            <Card key={index} className="border-border hover:shadow-lg transition-all duration-300 hover:scale-105 overflow-hidden">
-              <div className="aspect-[4/3] overflow-hidden">
-                <img
-                  src={service.image}
-                  alt={`${service.title} by Safety Plus Car Hire`}
-                  loading="lazy"
-                  className="w-full h-full object-cover transition-transform duration-300 hover:scale-110"
-                />
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
+          {services.map((s) => (
+            <Link
+              key={s.to}
+              to={s.to}
+              className={`group relative overflow-hidden rounded-2xl bg-ink text-primary-foreground ${
+                s.big ? "lg:col-span-2 h-80 lg:h-[26rem]" : "h-80"
+              }`}
+            >
+              <img
+                src={s.image}
+                alt={`${s.title} with Safety Plus Car Hire`}
+                loading="lazy"
+                className="absolute inset-0 w-full h-full object-cover opacity-80 transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-6 flex items-end justify-between gap-4">
+                <div>
+                  <h3 className="text-2xl lg:text-3xl font-bold mb-1">{s.title}</h3>
+                  <p className="text-primary-foreground/75 max-w-sm">{s.text}</p>
+                </div>
+                <span className="shrink-0 w-11 h-11 rounded-full bg-accent text-accent-foreground flex items-center justify-center transition-transform group-hover:rotate-45">
+                  <ArrowUpRight className="w-5 h-5" />
+                </span>
               </div>
-              <CardHeader>
-                <CardTitle className="text-xl">{service.title}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <CardDescription className="text-base">
-                  {service.description}
-                </CardDescription>
-              </CardContent>
-            </Card>
+            </Link>
           ))}
-        </div>
-
-        <div className="text-center">
-          <Button variant="cta" size="lg" onClick={handlePriceList}>
-            See Full Price List
-          </Button>
         </div>
       </div>
     </section>

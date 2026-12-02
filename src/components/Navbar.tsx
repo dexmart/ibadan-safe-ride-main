@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/logo.png";
 
@@ -56,7 +56,7 @@ const Navbar = () => {
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-300 ${
-        isScrolled ? "bg-primary/80 backdrop-blur-md shadow-lg" : "bg-primary"
+        isScrolled ? "bg-ink/95 backdrop-blur-md shadow-lg" : "bg-ink"
       }`}
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -73,28 +73,36 @@ const Navbar = () => {
               alt="Safety Plus Car Hire logo" 
               width={192}
               height={192}
-              className="h-40 sm:h-48 w-auto brightness-0 invert transition-transform group-hover:scale-105"
+              className="h-36 sm:h-44 w-auto -my-10 brightness-0 invert"
             />
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-6">
+          <div className="hidden lg:flex items-center gap-7">
             {navLinks.map((link) => (
               <a
                 key={link.id}
                 href={link.href ?? `/#${link.id}`}
                 onClick={(event) => handleNavClick(event, link)}
-                className="text-primary-foreground/90 hover:text-accent transition-colors font-medium"
+                className="text-sm text-primary-foreground/80 hover:text-accent transition-colors font-medium"
               >
                 {link.label}
               </a>
             ))}
+            <a
+              href="tel:+2348165884235"
+              className="flex items-center gap-2 text-sm font-semibold text-primary-foreground hover:text-accent transition-colors"
+            >
+              <Phone className="w-4 h-4" />
+              0816 588 4235
+            </a>
             <Button
-              variant="cta"
+              variant="hero"
               size="sm"
+              className="px-5"
               onClick={() => scrollToSection("booking")}
             >
-              Book Now
+              Book a ride
             </Button>
           </div>
 
@@ -123,11 +131,11 @@ const Navbar = () => {
                 </a>
               ))}
               <Button
-                variant="cta"
+                variant="hero"
                 onClick={() => scrollToSection("booking")}
                 className="w-full"
               >
-                Book Now
+                Book a ride
               </Button>
             </div>
           </div>

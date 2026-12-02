@@ -2,7 +2,6 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
 import Services from "@/components/Services";
-import WhyChooseUs from "@/components/WhyChooseUs";
 import Stats from "@/components/Stats";
 import Fleet from "@/components/Fleet";
 import Testimonials from "@/components/Testimonials";
@@ -32,7 +31,7 @@ const AnimatedSection = ({ children }: { children: React.ReactNode }) => {
       className={`transition-all duration-700 ${
         isVisible
           ? "opacity-100 translate-y-0"
-          : "opacity-0 translate-y-10"
+          : "opacity-0 translate-y-6"
       }`}
     >
       {children}
@@ -62,39 +61,28 @@ const Index = () => {
       />
       <Navbar />
       <Hero />
-      <AnimatedSection>
-        <About />
-      </AnimatedSection>
+      <Stats />
       <AnimatedSection>
         <Services />
       </AnimatedSection>
       <AnimatedSection>
-        <AreasServed />
-      </AnimatedSection>
-      <AnimatedSection>
-        <WhyChooseUs />
-      </AnimatedSection>
-      <AnimatedSection>
-        <Stats />
+        <About />
       </AnimatedSection>
       <AnimatedSection>
         <Fleet />
       </AnimatedSection>
+      <AreasServed />
       <AnimatedSection>
         <Testimonials />
       </AnimatedSection>
       <AnimatedSection>
         <PricingCalculator />
       </AnimatedSection>
+      <BookingForm />
       <AnimatedSection>
         <FAQ />
       </AnimatedSection>
-      <AnimatedSection>
-        <BookingForm />
-      </AnimatedSection>
-      <AnimatedSection>
-        <Contact />
-      </AnimatedSection>
+      <Contact />
       <Footer />
       <FloatingWhatsApp />
     </main>

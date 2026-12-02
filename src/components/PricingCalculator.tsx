@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Calculator } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
@@ -51,21 +50,18 @@ Estimated Price: ₦${estimatedPrice?.toLocaleString()}`;
   };
 
   return (
-    <section id="pricing" className="py-16 sm:py-20 lg:py-24 bg-muted/30">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <div className="flex items-center justify-center gap-2 mb-4">
-            <Calculator className="w-8 h-8 text-primary" />
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground">
-              Price Calculator
-            </h2>
-          </div>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Get an instant estimate for your trip
+    <section id="pricing" className="py-20 lg:py-28 bg-background">
+      <div className="container mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-10 items-start">
+        <div className="lg:col-span-5">
+          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.02] mb-6">
+            What will it cost?
+          </h2>
+          <p className="text-lg text-muted-foreground max-w-md">
+            Pick a car and add your distance or hours for a rough price. We confirm the exact quote before you book.
           </p>
         </div>
 
-        <Card className="max-w-2xl mx-auto">
+        <Card className="lg:col-span-7 rounded-2xl shadow-none">
           <CardHeader>
             <CardTitle>Estimate Your Ride Cost</CardTitle>
             <CardDescription>
@@ -111,22 +107,22 @@ Estimated Price: ₦${estimatedPrice?.toLocaleString()}`;
               </div>
             </div>
 
-            <Button onClick={calculatePrice} className="w-full" variant="default">
+            <Button onClick={calculatePrice} className="w-full h-12" variant="cta">
               Calculate Estimate
             </Button>
 
             {estimatedPrice !== null && (
-              <div className="mt-6 p-6 bg-primary/10 rounded-lg space-y-4">
+              <div className="mt-6 p-6 bg-ink text-primary-foreground rounded-xl space-y-4">
                 <div className="text-center">
-                  <p className="text-sm text-muted-foreground mb-2">Estimated Price</p>
-                  <p className="text-4xl font-bold text-primary">
+                  <p className="text-sm text-primary-foreground/60 mb-2">Estimated price</p>
+                  <p className="font-display text-5xl font-extrabold text-accent">
                     ₦{estimatedPrice.toLocaleString()}
                   </p>
-                  <p className="text-xs text-muted-foreground mt-2">
+                  <p className="text-xs text-primary-foreground/60 mt-2">
                     *Final price may vary based on actual conditions
                   </p>
                 </div>
-                <Button onClick={bookWithEstimate} variant="cta" className="w-full">
+                <Button onClick={bookWithEstimate} variant="hero" className="w-full h-12">
                   Book This Ride
                 </Button>
               </div>

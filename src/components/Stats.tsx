@@ -1,84 +1,21 @@
-import { useEffect, useState } from "react";
-import CountUp from "react-countup";
-import { Users, TrendingUp, MapPin } from "lucide-react";
-
 const stats = [
-  {
-    icon: Users,
-    value: 500,
-    suffix: "+",
-    label: "Happy Customers Served",
-  },
-  {
-    icon: TrendingUp,
-    value: 131,
-    suffix: "+",
-    label: "5-Star Google Reviews",
-  },
-  {
-    icon: MapPin,
-    value: 50,
-    suffix: "+",
-    label: "Cities & Towns Covered",
-  },
+  { value: "131+", label: "five-star Google reviews" },
+  { value: "500+", label: "customers driven" },
+  { value: "24/7", label: "bookings and pickups" },
+  { value: "7", label: "South-West cities, plus interstate" },
 ];
 
-const Stats = () => {
-  const [startCounting, setStartCounting] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting) {
-          setStartCounting(true);
-        }
-      },
-      { threshold: 0.3 }
-    );
-
-    const section = document.getElementById("stats");
-    if (section) {
-      observer.observe(section);
-    }
-
-    return () => {
-      if (section) {
-        observer.unobserve(section);
-      }
-    };
-  }, []);
-
-  return (
-    <section id="stats" className="py-16 sm:py-20 bg-primary text-primary-foreground">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid sm:grid-cols-3 gap-8 md:gap-12 max-w-5xl mx-auto">
-          {stats.map((stat, index) => (
-            <div
-              key={index}
-              className="text-center animate-fade-in"
-              style={{ animationDelay: `${index * 0.1}s` }}
-            >
-              <div className="flex justify-center mb-4">
-                <div className="w-16 h-16 rounded-full bg-accent/20 flex items-center justify-center">
-                  <stat.icon className="w-8 h-8 text-accent" />
-                </div>
-              </div>
-              <div className="text-4xl sm:text-5xl font-bold mb-2">
-                {startCounting ? (
-                  <CountUp end={stat.value} duration={2.5} suffix={stat.suffix} />
-                ) : (
-                  `0${stat.suffix}`
-                )}
-              </div>
-              <p className="text-primary-foreground/80 text-sm sm:text-base">
-                {stat.label}
-              </p>
-            </div>
-          ))}
+const Stats = () => (
+  <section id="stats" className="bg-accent text-accent-foreground">
+    <div className="container mx-auto px-5 sm:px-8 py-10 grid grid-cols-2 lg:grid-cols-4 gap-y-8 gap-x-6">
+      {stats.map((stat) => (
+        <div key={stat.label}>
+          <div className="font-display text-4xl sm:text-5xl font-extrabold leading-none">{stat.value}</div>
+          <p className="mt-2 text-sm sm:text-base font-medium text-accent-foreground/75">{stat.label}</p>
         </div>
-      </div>
-    </section>
-  );
-};
+      ))}
+    </div>
+  </section>
+);
 
 export default Stats;
