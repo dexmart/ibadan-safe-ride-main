@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import RichText from "@/components/RichText";
 import Seo from "@/components/Seo";
+import ParallaxBg from "@/components/ParallaxBg";
 import { Button } from "@/components/ui/button";
 import {
   Accordion,
@@ -46,10 +47,11 @@ const BlogPostPage = ({ post }: { post: BlogPost }) => {
       <Navbar />
 
       <article>
-        <header className="pt-16 sm:pt-20 bg-ink">
-         <div className="bg-ink text-primary-foreground pt-10 pb-12">
+        <header className="relative pt-16 sm:pt-20 bg-ink overflow-hidden">
+         <ParallaxBg src={PAGE_IMAGES[post.image]} priority />
+         <div className="relative text-primary-foreground pt-10 pb-20 sm:pb-24">
           <div className="container mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-10 items-center">
-           <div className="lg:col-span-7">
+           <div className="lg:col-span-8">
             <nav aria-label="Breadcrumb" className="mb-6 text-sm text-primary-foreground/60">
               <ol className="flex flex-wrap items-center gap-1">
                 <li><Link to="/" className="hover:underline">Home</Link></li>
@@ -67,13 +69,7 @@ const BlogPostPage = ({ post }: { post: BlogPost }) => {
               {SITE.name}
             </p>
            </div>
-           <img
-            src={PAGE_IMAGES[post.image]}
-            alt={post.imageAlt}
-            width={1200}
-            height={900}
-            className="lg:col-span-5 rounded-[1.5rem] w-full h-auto aspect-[4/3] object-cover"
-           />
+
           </div>
          </div>
         </header>

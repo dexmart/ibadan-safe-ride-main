@@ -7,6 +7,7 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import Seo from "@/components/Seo";
+import ParallaxBg from "@/components/ParallaxBg";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -54,8 +55,9 @@ const ServicePage = ({ page }: { page: LandingPage }) => {
       />
       <Navbar />
 
-      <section className="pt-16 sm:pt-20 bg-ink">
-       <div className="bg-ink text-primary-foreground pt-10 pb-14 sm:pb-16">
+      <section className="relative pt-16 sm:pt-20 bg-ink overflow-hidden">
+       <ParallaxBg src={PAGE_IMAGES[page.image]} priority />
+       <div className="relative text-primary-foreground pt-10 pb-20 sm:pb-28">
         <div className="container mx-auto px-5 sm:px-8">
           <nav aria-label="Breadcrumb" className="mb-8 text-sm text-primary-foreground/60">
             <ol className="flex items-center gap-1">
@@ -67,7 +69,7 @@ const ServicePage = ({ page }: { page: LandingPage }) => {
             </ol>
           </nav>
           <div className="grid lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-7">
+            <div className="lg:col-span-8">
               <p className="inline-flex items-center gap-2 rounded-full bg-accent text-ink px-3.5 py-1.5 text-sm font-medium mb-6">
                 <MapPin className="w-4 h-4" />
                 {page.eyebrow}
@@ -93,14 +95,7 @@ const ServicePage = ({ page }: { page: LandingPage }) => {
                 </Button>
               </div>
             </div>
-            <img
-              src={PAGE_IMAGES[page.image]}
-              alt={page.imageAlt}
-              width={800}
-              height={600}
-              {...{ fetchpriority: "high" }}
-              className="lg:col-span-5 rounded-[1.5rem] w-full h-auto object-cover aspect-[4/3]"
-            />
+
           </div>
         </div>
        </div>

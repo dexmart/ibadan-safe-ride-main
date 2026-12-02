@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
+import { PAGE_IMAGES } from "@/lib/pageImages";
+import ParallaxBg from "@/components/ParallaxBg";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
@@ -56,8 +58,9 @@ const FaqPage = () => {
       />
       <Navbar />
 
-      <section className="bg-primary text-primary-foreground pt-28 sm:pt-32 pb-14">
-        <div className="container mx-auto px-5 sm:px-8">
+      <section className="relative overflow-hidden bg-ink text-primary-foreground pt-28 sm:pt-36 pb-20 sm:pb-28">
+        <ParallaxBg src={PAGE_IMAGES["prado-front"]} priority />
+        <div className="relative container mx-auto px-5 sm:px-8">
           <nav aria-label="Breadcrumb" className="mb-6 text-sm text-primary-foreground/70">
             <ol className="flex items-center gap-1">
               <li><Link to="/" className="hover:text-accent">Home</Link></li>
@@ -65,7 +68,7 @@ const FaqPage = () => {
               <li aria-current="page" className="text-primary-foreground">FAQ</li>
             </ol>
           </nav>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
+          <h1 className="text-4xl sm:text-5xl xl:text-7xl font-black leading-[0.98] mb-4">
             Car Hire Questions and Answers
           </h1>
           <p className="text-lg text-primary-foreground/90 max-w-3xl">

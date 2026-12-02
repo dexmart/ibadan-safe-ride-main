@@ -2,7 +2,8 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Phone, Star, ArrowRight } from "lucide-react";
 import { CITY_PAGES } from "@/seo/pages";
-import heroImage from "@/assets/tush/prado-front.jpg";
+import heroImage from "@/assets/tush/prado-black.jpg";
+import ParallaxBg from "@/components/ParallaxBg";
 
 const VEHICLES = ["Sedan", "SUV (Prado)", "Minibus", "Bus"];
 
@@ -21,11 +22,12 @@ const Hero = () => {
   const field = "w-full bg-transparent text-foreground placeholder:text-foreground/35 text-base font-medium outline-none";
 
   return (
-    <section id="hero" className="relative pt-16 sm:pt-20 bg-ink">
-      <div className="bg-ink text-primary-foreground overflow-hidden">
-        <div className="container mx-auto px-5 sm:px-8 pt-12 sm:pt-16 lg:pt-20 pb-10 lg:pb-14">
+    <section id="hero" className="relative pt-16 sm:pt-20 bg-ink overflow-hidden">
+      <ParallaxBg src={heroImage} priority />
+      <div className="relative text-primary-foreground">
+        <div className="container mx-auto px-5 sm:px-8 pt-16 sm:pt-24 lg:pt-32 pb-10 lg:pb-14">
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-end">
-            <div className="lg:col-span-7">
+            <div className="lg:col-span-8">
               <a
                 href="https://www.google.com/search?hl=en-GB&gl=ng&kgmid=/g/11mv4ly7y5&q=Safety+plus+car+hire+services"
                 target="_blank"
@@ -43,26 +45,12 @@ const Hero = () => {
               <h1 className="text-[2.6rem] leading-[0.95] sm:text-6xl xl:text-[5.25rem] font-black mb-8">
                 Car rental with a driver in Lagos, Ibadan &amp; the South&#8209;West
               </h1>
-              <p className="text-lg sm:text-xl text-primary-foreground/70 max-w-xl leading-relaxed">
+              <p className="text-lg sm:text-xl text-primary-foreground/80 max-w-xl leading-relaxed">
                 A clean car and a vetted driver, at your door day or night. Airport pickups, Lagos to Ibadan,
                 weddings and business trips across Abeokuta, Osogbo, Ilorin, Akure and Ekiti.
               </p>
             </div>
 
-            <div className="lg:col-span-5 relative">
-              <img
-                src={heroImage}
-                alt="Black Toyota Prado from the Safety Plus Car Hire fleet"
-                width={972}
-                height={976}
-                {...{ fetchpriority: "high" }}
-                className="w-full max-w-[26rem] lg:ml-auto aspect-square object-cover rounded-[1.5rem]"
-              />
-              <div className="absolute left-4 bottom-4 lg:left-auto lg:right-[22rem] rounded-2xl bg-accent text-ink px-5 py-4">
-                <div className="font-display text-3xl font-black leading-none">24/7</div>
-                <div className="text-sm text-ink/75 mt-1">pickups, every day</div>
-              </div>
-            </div>
           </div>
 
           {/* Quick quote bar */}
