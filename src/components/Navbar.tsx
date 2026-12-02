@@ -48,7 +48,7 @@ const Navbar = () => {
     { label: "Our Fleet", id: "fleet" },
     { label: "Areas", id: "areas" },
     { label: "Pricing", id: "pricing" },
-    { label: "FAQ", id: "faq" },
+    { label: "FAQ", id: "faq", href: "/faq" },
     { label: "Blog", id: "blog", href: "/blog" },
     { label: "Contact Us", id: "contact" },
   ];

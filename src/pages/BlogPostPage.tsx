@@ -6,11 +6,17 @@ import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import RichText from "@/components/RichText";
 import Seo from "@/components/Seo";
 import { Button } from "@/components/ui/button";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { SITE } from "@/seo/site";
 import { BLOG_POSTS, type BlogPost } from "@/seo/blog";
 import { findLandingPage, type LandingPage } from "@/seo/pages";
 import { PAGE_IMAGES } from "@/lib/pageImages";
-import { blogPostingSchema, breadcrumbSchema, businessSchema, graph } from "@/seo/schema";
+import { blogPostingSchema, breadcrumbSchema, businessSchema, faqSchema, graph } from "@/seo/schema";
 import { formatDate } from "@/lib/formatDate";
 
 const BlogPostPage = ({ post }: { post: BlogPost }) => {
@@ -29,6 +35,7 @@ const BlogPostPage = ({ post }: { post: BlogPost }) => {
         jsonLd={graph(
           businessSchema(),
           blogPostingSchema(post),
+          faqSchema(post.faqs),
           breadcrumbSchema([
             { name: "Home", path: "/" },
             { name: "Blog", path: "/blog" },
@@ -89,6 +96,22 @@ const BlogPostPage = ({ post }: { post: BlogPost }) => {
               return <p key={index}><RichText text={block.text} /></p>;
             })}
           </div>
+
+          <section className="mt-12">
+            <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-6">Frequently asked questions</h2>
+            <Accordion type="single" collapsible className="space-y-3">
+              {post.faqs.map((faq, index) => (
+                <AccordionItem key={faq.question} value={`faq-${index}`} className="border rounded-lg px-5 bg-card">
+                  <AccordionTrigger className="text-left hover:no-underline">
+                    <span className="font-semibold">{faq.question}</span>
+                  </AccordionTrigger>
+                  <AccordionContent forceMount className="text-base text-muted-foreground">
+                    {faq.answer}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </section>
 
           <aside className="mt-12 rounded-2xl bg-primary text-primary-foreground p-8">
             <h2 className="text-2xl font-bold mb-2">Need a car with a driver?</h2>

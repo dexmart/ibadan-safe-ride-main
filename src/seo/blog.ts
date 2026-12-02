@@ -2,6 +2,8 @@
 // in sitemap.xml and a line in llms.txt. In paragraphs and list items,
 // [link text](/path) becomes an internal link.
 
+import type { Faq } from "./pages";
+
 export type BlogBlock =
   | { type: "p"; text: string }
   | { type: "h2"; text: string }
@@ -19,6 +21,7 @@ export type BlogPost = {
   image: "prado-black" | "prado-blue" | "prado-side" | "camry" | "corolla" | "bus" | "interior";
   imageAlt: string;
   body: BlogBlock[];
+  faqs: Faq[];
   related: string[];
 };
 
@@ -58,6 +61,23 @@ export const BLOG_POSTS: BlogPost[] = [
         "Keep your phone charged so your driver can reach you at pickup.",
       ] },
       { type: "p", text: "Safety Plus Car Hire runs private [Lagos to Ibadan trips](/lagos-to-ibadan-car-hire) 24/7, including pickups at [Lagos airport (MMIA)](/lagos-airport-transfer)." },
+    ],
+    faqs: [
+      {
+        question: "How long is the drive from Lagos to Ibadan?",
+        answer:
+          "Lagos to Ibadan is about 130 km on the Lagos–Ibadan Expressway. The drive usually takes 2 to 3 hours, depending on traffic.",
+      },
+      {
+        question: "Is a private car better than the bus from Lagos to Ibadan?",
+        answer:
+          "A private car with a driver picks you up at your door and drops you at your exact address, at the time you choose. The bus is cheaper, but you must go to a motor park and wait for the bus to fill.",
+      },
+      {
+        question: "Can I book a same-day return trip from Lagos to Ibadan?",
+        answer:
+          "Yes. Safety Plus Car Hire offers return trips where the driver waits for you and brings you back the same day. Call or WhatsApp +234 816 588 4235.",
+      },
     ],
     related: ["/lagos-to-ibadan-car-hire", "/lagos-airport-transfer", "/car-hire-lagos", "/car-hire-ibadan"],
   },
@@ -105,6 +125,23 @@ export const BLOG_POSTS: BlogPost[] = [
       ] },
       { type: "p", text: "Book your [Lagos airport transfer](/lagos-airport-transfer) with Safety Plus Car Hire, or read about [car hire in Abeokuta](/car-hire-abeokuta) and [car hire in Ibadan](/car-hire-ibadan)." },
     ],
+    faqs: [
+      {
+        question: "What is the best way to get from Lagos airport to Ibadan?",
+        answer:
+          "A pre-booked private transfer is the simplest way. The driver meets you at arrivals at Murtala Muhammed International Airport and drives you straight to your address in Ibadan, in about 2 to 3 hours.",
+      },
+      {
+        question: "Can I book a pickup from Lagos airport to Abeokuta?",
+        answer:
+          "Yes. Safety Plus Car Hire picks up from MMIA and drives you to Abeokuta in about 2 hours, depending on traffic.",
+      },
+      {
+        question: "Do you pick up at Lagos airport at night?",
+        answer:
+          "Yes. Safety Plus Car Hire runs 24/7 and monitors your flight, so a driver is waiting even for late arrivals.",
+      },
+    ],
     related: ["/lagos-airport-transfer", "/car-hire-abeokuta", "/car-hire-ibadan", "/lagos-to-ibadan-car-hire"],
   },
   {
@@ -147,6 +184,23 @@ export const BLOG_POSTS: BlogPost[] = [
       ] },
       { type: "p", text: "We serve [Lagos](/car-hire-lagos), [Ibadan](/car-hire-ibadan), [Abeokuta](/car-hire-abeokuta), [Osogbo](/car-hire-osogbo), [Ilorin](/car-hire-ilorin), [Akure](/car-hire-akure) and [Ekiti](/car-hire-ekiti). Message us on WhatsApp for an exact quote." },
     ],
+    faqs: [
+      {
+        question: "How much does it cost to hire a car with a driver in Lagos?",
+        answer:
+          "Safety Plus Car Hire estimates start from ₦200 per km or ₦2,500 per hour for a sedan, and ₦300 per km or ₦3,500 per hour for an SUV. The final price depends on route, time and traffic, and is confirmed before the trip.",
+      },
+      {
+        question: "Is it cheaper to hire a car by the hour or by distance?",
+        answer:
+          "Hourly pricing suits city errands and meetings with stops. Distance pricing suits intercity trips such as Lagos to Ibadan. Ask for both and choose the lower one.",
+      },
+      {
+        question: "Do car hire prices include the driver?",
+        answer:
+          "Yes. All Safety Plus Car Hire bookings include a professional driver.",
+      },
+    ],
     related: ["/car-hire-lagos", "/car-hire-ibadan", "/lagos-to-ibadan-car-hire", "/interstate-car-hire-nigeria"],
   },
   {
@@ -185,6 +239,23 @@ export const BLOG_POSTS: BlogPost[] = [
       { type: "p", text: "Many families travel from Lagos or Ibadan to weddings in Abeokuta, Osogbo, Akure, Ekiti or Ilorin. A bus with a driver keeps the family together and avoids several cars on the highway." },
       { type: "p", text: "See our [wedding and event car hire](/wedding-car-hire) or [interstate trips](/interstate-car-hire-nigeria), then send us your programme on WhatsApp." },
     ],
+    faqs: [
+      {
+        question: "How early should I book wedding cars in Lagos or Ibadan?",
+        answer:
+          "Book several weeks ahead. December and Easter weekends are busy wedding seasons, so popular vehicles go fast.",
+      },
+      {
+        question: "Can I hire buses for wedding guests?",
+        answer:
+          "Yes. Safety Plus Car Hire supplies minibuses for 7 to 14 passengers and larger buses to move guests between venues.",
+      },
+      {
+        question: "Do you provide wedding cars outside Lagos and Ibadan?",
+        answer:
+          "Yes. Safety Plus Car Hire also serves weddings in Abeokuta, Osogbo, Ilorin, Akure and Ekiti, and family travel between these cities.",
+      },
+    ],
     related: ["/wedding-car-hire", "/interstate-car-hire-nigeria", "/car-hire-lagos", "/car-hire-ibadan"],
   },
   {
@@ -219,6 +290,23 @@ export const BLOG_POSTS: BlogPost[] = [
       ] },
       { type: "h2", text: "How Safety Plus works with businesses" },
       { type: "p", text: "We provide sedans, SUVs, minibuses and buses with professional drivers, agree prices before each trip, and give one point of contact for all bookings. Read more about [corporate car hire](/corporate-car-hire) and our [chauffeur service](/chauffeur-service)." },
+    ],
+    faqs: [
+      {
+        question: "Do you offer corporate car hire in Lagos and Ibadan?",
+        answer:
+          "Yes. Safety Plus Car Hire provides cars, SUVs, minibuses and buses with professional drivers for businesses, NGOs and events in Lagos, Ibadan and other South-West cities.",
+      },
+      {
+        question: "Can you collect our visitors from Lagos airport?",
+        answer:
+          "Yes. We meet visitors at Murtala Muhammed International Airport and take them to Lagos, Ibadan or other cities.",
+      },
+      {
+        question: "Do you give invoices for company bookings?",
+        answer:
+          "Yes. We agree the price before each trip and give clear invoices.",
+      },
     ],
     related: ["/corporate-car-hire", "/chauffeur-service", "/lagos-airport-transfer", "/car-hire-lagos"],
   },
@@ -268,6 +356,23 @@ export const BLOG_POSTS: BlogPost[] = [
         "[Car hire in Akure](/car-hire-akure)",
         "[Car hire in Ekiti](/car-hire-ekiti)",
       ] },
+    ],
+    faqs: [
+      {
+        question: "Which cities does Safety Plus Car Hire serve?",
+        answer:
+          "Safety Plus Car Hire serves Lagos, Ibadan, Abeokuta, Osogbo, Ilorin, Akure and Ekiti, with private trips to other cities across Nigeria.",
+      },
+      {
+        question: "How long is the drive from Ibadan to Akure?",
+        answer:
+          "Ibadan to Akure usually takes about 3.5 to 4 hours, depending on traffic and road conditions.",
+      },
+      {
+        question: "Is it safe to travel by road in South-West Nigeria?",
+        answer:
+          "Travel in daylight when you can, use an experienced driver who knows the route, and make sure the vehicle is checked before a long trip.",
+      },
     ],
     related: ["/interstate-car-hire-nigeria", "/car-hire-abeokuta", "/car-hire-osogbo", "/car-hire-akure"],
   },

@@ -61,9 +61,9 @@ const Footer = () => {
               <a href="/#testimonials" className="block text-primary-foreground/80 hover:text-accent transition-colors">
                 Testimonials
               </a>
-              <a href="/#faq" className="block text-primary-foreground/80 hover:text-accent transition-colors">
+              <Link to="/faq" className="block text-primary-foreground/80 hover:text-accent transition-colors">
                 FAQ
-              </a>
+              </Link>
               <Link to="/blog" className="block text-primary-foreground/80 hover:text-accent transition-colors">
                 Blog &amp; Travel Guides
               </Link>

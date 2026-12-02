@@ -8,6 +8,7 @@ import ServicePage from "./pages/ServicePage";
 import AreasWeServe from "./pages/AreasWeServe";
 import BlogIndex from "./pages/BlogIndex";
 import BlogPostPage from "./pages/BlogPostPage";
+import FaqPage from "./pages/FaqPage";
 import NotFound from "./pages/NotFound";
 import { LANDING_PAGES } from "./seo/pages";
 import { BLOG_POSTS } from "./seo/blog";
@@ -34,6 +35,7 @@ const App = () => (
         {LANDING_PAGES.map((page) => (
           <Route key={page.path} path={page.path} element={<ServicePage page={page} />} />
         ))}
+        <Route path="/faq" element={<FaqPage />} />
         <Route path="/blog" element={<BlogIndex />} />
         {BLOG_POSTS.map((post) => (
           <Route key={post.slug} path={`/blog/${post.slug}`} element={<BlogPostPage post={post} />} />

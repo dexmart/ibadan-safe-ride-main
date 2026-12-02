@@ -52,6 +52,11 @@ const FAQ = () => {
           >
             Contact us on WhatsApp →
           </a>
+          <p className="mt-3">
+            <a href="/faq" className="text-primary hover:text-primary/80 font-semibold">
+              See all questions for every city →
+            </a>
+          </p>
         </div>
       </div>
     </section>

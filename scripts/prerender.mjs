@@ -36,6 +36,7 @@ const write = (file, contents) => {
 const routes = [
   { path: "/", priority: "1.0" },
   { path: "/areas-we-serve", priority: "0.8" },
+  { path: "/faq", priority: "0.8" },
   ...LANDING_PAGES.map((page) => ({ path: page.path, priority: "0.9" })),
   { path: "/blog", priority: "0.7" },
   ...BLOG_POSTS.map((post) => ({
@@ -120,6 +121,7 @@ Final prices may vary with route, traffic and duration. Exact quotes are given o
 
 - [Home](${SITE.url}/): Car hire and chauffeur service in Lagos, Ibadan and South-West Nigeria, price calculator, booking form and FAQs.
 - [Areas We Serve](${SITE.url}/areas-we-serve): Every neighbourhood, city and route we cover.
+- [FAQ](${SITE.url}/faq): All customer questions and answers, grouped by city and service.
 ${LANDING_PAGES.map((page) => `- [${page.navLabel}](${SITE.url}${page.path}): ${page.description}`).join("\n")}
 
 ## Blog and travel guides
