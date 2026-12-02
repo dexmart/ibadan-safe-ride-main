@@ -54,8 +54,8 @@ const ServicePage = ({ page }: { page: LandingPage }) => {
       />
       <Navbar />
 
-      <section className="pt-16 sm:pt-20 bg-background">
-       <div className="bg-ink text-primary-foreground mx-2 sm:mx-4 rounded-[2rem] pt-10 pb-14 sm:pb-16">
+      <section className="pt-16 sm:pt-20 bg-ink">
+       <div className="bg-ink text-primary-foreground pt-10 pb-14 sm:pb-16">
         <div className="container mx-auto px-5 sm:px-8">
           <nav aria-label="Breadcrumb" className="mb-8 text-sm text-primary-foreground/60">
             <ol className="flex items-center gap-1">

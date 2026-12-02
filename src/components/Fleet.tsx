@@ -1,6 +1,6 @@
-import fleetPradoBlue from "@/assets/clean/car-prado-front.jpg";
-import fleetCamry from "@/assets/clean/car-camry.jpg";
-import fleetBus from "@/assets/clean/car-bus.jpg";
+import fleetPradoBlue from "@/assets/tush/prado-front.jpg";
+import fleetCamry from "@/assets/tush/camry.jpg";
+import fleetBus from "@/assets/tush/bus.jpg";
 
 const fleet = [
   { image: fleetCamry, title: "Executive sedan", models: "Toyota Corolla, Camry", seats: "Up to 4", rate: "₦2,500", use: "Airport runs and business trips" },

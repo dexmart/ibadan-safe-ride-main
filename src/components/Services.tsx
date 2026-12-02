@@ -1,11 +1,11 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
-import airport from "@/assets/clean/car-prado-front.jpg";
-import lagosIbadan from "@/assets/clean/car-prado-side.jpg";
-import corporate from "@/assets/clean/car-prado-black.jpg";
-import wedding from "@/assets/clean/car-camry.jpg";
-import chauffeur from "@/assets/clean/car-corolla.jpg";
-import interstate from "@/assets/clean/car-bus.jpg";
+import airport from "@/assets/tush/prado-front.jpg";
+import lagosIbadan from "@/assets/tush/prado-side.jpg";
+import corporate from "@/assets/tush/prado-black.jpg";
+import wedding from "@/assets/tush/camry.jpg";
+import chauffeur from "@/assets/tush/corolla.jpg";
+import interstate from "@/assets/tush/bus.jpg";
 
 const services = [
   { image: airport, title: "Airport transfers", text: "Meet-and-greet at Lagos MMIA, Ibadan, Ilorin and Akure airports. We track your flight.", to: "/lagos-airport-transfer" },

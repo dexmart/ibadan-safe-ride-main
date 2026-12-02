@@ -46,8 +46,8 @@ const BlogPostPage = ({ post }: { post: BlogPost }) => {
       <Navbar />
 
       <article>
-        <header className="pt-16 sm:pt-20 bg-background">
-         <div className="bg-ink text-primary-foreground mx-2 sm:mx-4 rounded-[2rem] pt-10 pb-12">
+        <header className="pt-16 sm:pt-20 bg-ink">
+         <div className="bg-ink text-primary-foreground pt-10 pb-12">
           <div className="container mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-10 items-center">
            <div className="lg:col-span-7">
             <nav aria-label="Breadcrumb" className="mb-6 text-sm text-primary-foreground/60">

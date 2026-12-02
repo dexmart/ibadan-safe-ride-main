@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Phone, Star, ArrowRight } from "lucide-react";
 import { CITY_PAGES } from "@/seo/pages";
-import heroImage from "@/assets/clean/car-prado-front-cut.png";
+import heroImage from "@/assets/tush/prado-front.jpg";
 
 const VEHICLES = ["Sedan", "SUV (Prado)", "Minibus", "Bus"];
 
@@ -21,8 +21,8 @@ const Hero = () => {
   const field = "w-full bg-transparent text-foreground placeholder:text-foreground/35 text-base font-medium outline-none";
 
   return (
-    <section id="hero" className="relative pt-16 sm:pt-20 bg-background">
-      <div className="bg-ink text-primary-foreground mx-2 sm:mx-4 rounded-[2rem] overflow-hidden">
+    <section id="hero" className="relative pt-16 sm:pt-20 bg-ink">
+      <div className="bg-ink text-primary-foreground overflow-hidden">
         <div className="container mx-auto px-5 sm:px-8 pt-12 sm:pt-16 lg:pt-20 pb-10 lg:pb-14">
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-end">
             <div className="lg:col-span-7">
@@ -49,18 +49,16 @@ const Hero = () => {
               </p>
             </div>
 
-            <div className="lg:col-span-5 relative flex justify-center">
-              <div className="absolute inset-0 m-auto w-[85%] h-[85%] rounded-full bg-[radial-gradient(closest-side,rgba(255,255,255,0.22),transparent)]" aria-hidden="true" />
-              <div className="absolute inset-x-10 bottom-3 h-8 rounded-[50%] bg-black/80 blur-xl" aria-hidden="true" />
+            <div className="lg:col-span-5 relative">
               <img
                 src={heroImage}
                 alt="Black Toyota Prado from the Safety Plus Car Hire fleet"
-                width={796}
-                height={800}
+                width={972}
+                height={976}
                 {...{ fetchpriority: "high" }}
-                className="relative w-full max-w-[21rem] h-auto"
+                className="w-full max-w-[26rem] lg:ml-auto aspect-square object-cover rounded-[1.5rem]"
               />
-              <div className="absolute left-0 top-0 rounded-2xl bg-accent text-ink px-5 py-4">
+              <div className="absolute left-4 bottom-4 lg:left-auto lg:right-[22rem] rounded-2xl bg-accent text-ink px-5 py-4">
                 <div className="font-display text-3xl font-black leading-none">24/7</div>
                 <div className="text-sm text-ink/75 mt-1">pickups, every day</div>
               </div>

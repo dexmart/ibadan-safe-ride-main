@@ -1,5 +1,5 @@
-import aboutImage from "@/assets/clean/car-prado-side.jpg";
-import interiorImage from "@/assets/clean/car-prado-black.jpg";
+import aboutImage from "@/assets/tush/prado-side.jpg";
+import interiorImage from "@/assets/tush/prado-black.jpg";
 
 const promises = [
   ["Vetted drivers", "Courteous, background-checked and on time, with local knowledge of every route we drive."],

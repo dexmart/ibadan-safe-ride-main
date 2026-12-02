@@ -56,7 +56,7 @@ const Navbar = () => {
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-300 ${
-        isScrolled ? "bg-background/95 backdrop-blur-md shadow-[0_1px_0_hsl(var(--border))]" : "bg-background"
+        isScrolled ? "bg-ink/95 backdrop-blur-md shadow-lg" : "bg-ink"
       }`}
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -73,7 +73,7 @@ const Navbar = () => {
               alt="Safety Plus Car Hire logo" 
               width={192}
               height={192}
-              className="h-36 sm:h-44 w-auto -my-10"
+              className="h-36 sm:h-44 w-auto -my-10 brightness-0 invert"
             />
           </Link>
 
@@ -84,20 +84,20 @@ const Navbar = () => {
                 key={link.id}
                 href={link.href ?? `/#${link.id}`}
                 onClick={(event) => handleNavClick(event, link)}
-                className="whitespace-nowrap text-sm text-foreground/70 hover:text-foreground transition-colors font-medium"
+                className="whitespace-nowrap text-sm text-primary-foreground/75 hover:text-accent transition-colors font-medium"
               >
                 {link.label}
               </a>
             ))}
             <a
               href="tel:+2348165884235"
-              className="hidden xl:flex items-center gap-2 whitespace-nowrap text-sm font-semibold text-foreground"
+              className="hidden xl:flex items-center gap-2 whitespace-nowrap text-sm font-semibold text-primary-foreground"
             >
               <Phone className="w-4 h-4" />
               0816 588 4235
             </a>
             <Button
-              variant="cta"
+              variant="hero"
               size="sm"
               className="px-5"
               onClick={() => scrollToSection("booking")}
@@ -108,7 +108,7 @@ const Navbar = () => {
 
           {/* Mobile Menu Button */}
           <button
-            className="lg:hidden text-foreground"
+            className="lg:hidden text-primary-foreground"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label="Toggle menu"
           >
@@ -118,14 +118,14 @@ const Navbar = () => {
 
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
-          <div className="lg:hidden py-4 border-t border-border">
+          <div className="lg:hidden py-4 border-t border-primary-foreground/15">
             <div className="flex flex-col gap-4">
               {navLinks.map((link) => (
                 <a
                   key={link.id}
                   href={link.href ?? `/#${link.id}`}
                   onClick={(event) => handleNavClick(event, link)}
-                  className="text-foreground/80 hover:text-foreground font-medium text-left py-2"
+                  className="text-primary-foreground/85 hover:text-accent font-medium text-left py-2"
                 >
                   {link.label}
                 </a>

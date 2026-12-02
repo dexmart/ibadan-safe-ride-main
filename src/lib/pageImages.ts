@@ -1,10 +1,10 @@
-// Real Safety Plus cars, background removed and cleaned up (src/assets/clean).
-import pradoBlack from "@/assets/clean/car-prado-black.jpg";
-import pradoFront from "@/assets/clean/car-prado-front.jpg";
-import pradoSide from "@/assets/clean/car-prado-side.jpg";
-import camry from "@/assets/clean/car-camry.jpg";
-import corolla from "@/assets/clean/car-corolla.jpg";
-import bus from "@/assets/clean/car-bus.jpg";
+// Real Safety Plus car photos, retouched (light, colour, sharpness) in src/assets/tush.
+import pradoBlack from "@/assets/tush/prado-black.jpg";
+import pradoFront from "@/assets/tush/prado-front.jpg";
+import pradoSide from "@/assets/tush/prado-side.jpg";
+import camry from "@/assets/tush/camry.jpg";
+import corolla from "@/assets/tush/corolla.jpg";
+import bus from "@/assets/tush/bus.jpg";
 
 // Images that landing pages and blog posts can pick by key.
 export const PAGE_IMAGES = {
