@@ -33,7 +33,7 @@ const AreasWeServe = () => {
       />
       <Navbar />
 
-      <section className="relative overflow-hidden bg-ink text-primary-foreground pt-28 sm:pt-36 pb-20 sm:pb-28">
+      <section className="relative overflow-hidden bg-ink text-primary-foreground pt-28 sm:pt-36 pb-20 sm:pb-28 min-h-[78vh] lg:min-h-[88vh] flex flex-col justify-center">
         <ParallaxBg src={PAGE_IMAGES["prado-side"]} priority />
         <div className="relative container mx-auto px-5 sm:px-8">
           <nav aria-label="Breadcrumb" className="mb-6 text-sm text-primary-foreground/70">

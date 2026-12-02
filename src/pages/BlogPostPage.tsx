@@ -49,7 +49,7 @@ const BlogPostPage = ({ post }: { post: BlogPost }) => {
       <article>
         <header className="relative pt-16 sm:pt-20 bg-ink overflow-hidden">
          <ParallaxBg src={PAGE_IMAGES[post.image]} priority />
-         <div className="relative text-primary-foreground pt-10 pb-20 sm:pb-24">
+         <div className="relative text-primary-foreground pt-10 pb-20 sm:pb-24 min-h-[78vh] lg:min-h-[88vh] flex flex-col justify-center">
           <div className="container mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-10 items-center">
            <div className="lg:col-span-8">
             <nav aria-label="Breadcrumb" className="mb-6 text-sm text-primary-foreground/60">

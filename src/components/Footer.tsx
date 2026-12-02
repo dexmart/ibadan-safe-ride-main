@@ -7,7 +7,7 @@ const Footer = () => {
   return (
     <footer className="bg-ink text-primary-foreground pt-16 pb-10">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 mb-8">
+        <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-7 gap-8 mb-8">
           {/* Brand */}
           <div>
             <div className="flex items-center gap-3 mb-4">
@@ -24,7 +24,7 @@ const Footer = () => {
           </div>
 
           {/* Contact */}
-          <div>
+          <div className="lg:col-span-2">
             <h4 className="font-display font-bold mb-4">Contact Us</h4>
             <div className="space-y-3 text-sm">
               <a
@@ -36,7 +36,7 @@ const Footer = () => {
               </a>
               <a
                 href="mailto:Safetyplusventure@gmail.com"
-                className="flex items-center gap-2 break-all text-primary-foreground/65 hover:text-accent transition-colors"
+                className="flex items-center gap-2 whitespace-nowrap text-primary-foreground/65 hover:text-accent transition-colors"
               >
                 <Mail className="w-4 h-4 shrink-0" />
                 Safetyplusventure@gmail.com

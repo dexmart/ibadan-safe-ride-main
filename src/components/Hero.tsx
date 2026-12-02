@@ -24,7 +24,7 @@ const Hero = () => {
   return (
     <section id="hero" className="relative pt-16 sm:pt-20 bg-ink overflow-hidden">
       <ParallaxBg src={heroImage} priority />
-      <div className="relative text-primary-foreground">
+      <div className="relative text-primary-foreground min-h-[calc(100vh-4rem)] sm:min-h-[calc(100vh-5rem)] flex flex-col justify-center">
         <div className="container mx-auto px-5 sm:px-8 pt-16 sm:pt-24 lg:pt-32 pb-10 lg:pb-14">
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-end">
             <div className="lg:col-span-8">
