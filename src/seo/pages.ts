@@ -48,10 +48,10 @@ export const LANDING_PAGES: LandingPage[] = [
     kind: "city",
     path: "/car-hire-lagos",
     navLabel: "Car Hire in Lagos",
-    title: "Car Hire & Car Rental in Lagos with Driver | Ikeja, Lekki, VI | Safety Plus",
+    title: "Car Rental in Lagos With Driver | Safety Plus Car Hire",
     description:
       "Reliable car hire with a professional driver in Lagos: Ikeja, Lekki, Victoria Island, Ikoyi, Ajah and more. Airport pickups, daily hire and trips to Ibadan. Call +234 816 588 4235.",
-    h1: "Car Hire in Lagos, With a Driver You Can Trust",
+    h1: "Car Rental in Lagos, With a Driver You Can Trust",
     eyebrow: "Lagos State",
     intro: [
       "Safety Plus Car Hire serves Lagos as well as Ibadan. Hire a clean, air-conditioned sedan, SUV or bus with a professional driver for meetings, errands, events, airport runs or a full day around the city.",
@@ -86,6 +86,11 @@ export const LANDING_PAGES: LandingPage[] = [
           "Yes. Our drivers are experienced with Lagos roads and traffic and plan routes to get you to your destination on time.",
       },
       {
+        question: "How much is car rental in Lagos per day?",
+        answer:
+          "It depends on how many hours you need the car and how far you go. As a guide, a sedan with driver is about ₦2,500 an hour and an SUV about ₦3,500 an hour, plus distance. Send your route and times on WhatsApp and we give you a fixed price for the day before you book.",
+      },
+      {
         question: "How do I book car hire in Lagos?",
         answer:
           "Fill in the booking form on this page, call +234 816 588 4235 or send us a WhatsApp message with your pickup point, destination, date and time. We confirm within minutes.",
@@ -97,10 +102,10 @@ export const LANDING_PAGES: LandingPage[] = [
     kind: "city",
     path: "/car-hire-ibadan",
     navLabel: "Car Hire in Ibadan",
-    title: "Car Hire & Car Rental in Ibadan with Driver | 24/7 | Safety Plus",
+    title: "Car Rental in Ibadan With Driver, 24/7 | Safety Plus",
     description:
       "Hire a clean, air-conditioned car with a professional driver anywhere in Ibadan: Bodija, Ring Road, UI, Jericho, Oluyole and more. Available 24/7. Call or WhatsApp +234 816 588 4235.",
-    h1: "Car Hire in Ibadan, With a Professional Driver",
+    h1: "Car Rental in Ibadan, With a Professional Driver",
     eyebrow: "Ibadan, Oyo State",
     intro: [
       "Safety Plus Car Hire is based in Ibadan. We move people around the city safely, every day. Whether you need a car for a few hours, a full day or a whole week, we send a clean, air-conditioned vehicle and a courteous, background-checked driver to wherever you are.",
@@ -291,7 +296,7 @@ export const LANDING_PAGES: LandingPage[] = [
     kind: "service",
     path: "/chauffeur-service",
     navLabel: "Chauffeur Service",
-    title: "Chauffeur Service in Ibadan & Lagos | Executive Drivers | Safety Plus",
+    title: "Chauffeur Service in Ibadan & Lagos | Safety Plus",
     description:
       "Professional chauffeur-driven cars in Ibadan and Lagos for executives, visitors and families. Courteous, background-checked drivers, clean vehicles, 24/7. Call +234 816 588 4235.",
     h1: "Chauffeur Service in Ibadan and Lagos",
@@ -330,7 +335,7 @@ export const LANDING_PAGES: LandingPage[] = [
     kind: "service",
     path: "/corporate-car-hire",
     navLabel: "Corporate Car Hire",
-    title: "Corporate Car Hire in Ibadan & Lagos | Business Travel | Safety Plus",
+    title: "Corporate Car Hire in Ibadan & Lagos | Safety Plus",
     description:
       "Corporate car hire for meetings, conferences, staff movement and visiting executives in Ibadan and Lagos. Professional drivers, clean cars and clear pricing. Call +234 816 588 4235.",
     h1: "Corporate Car Hire for Businesses in Ibadan and Lagos",
@@ -369,7 +374,7 @@ export const LANDING_PAGES: LandingPage[] = [
     kind: "service",
     path: "/wedding-car-hire",
     navLabel: "Wedding & Event Cars",
-    title: "Wedding Car Hire in Ibadan & Lagos | Events & Occasions | Safety Plus",
+    title: "Wedding Car Hire in Ibadan & Lagos | Safety Plus",
     description:
       "Clean, elegant cars and buses for weddings, owambe parties, burials and family events in Ibadan and Lagos. Professional drivers. Book on +234 816 588 4235.",
     h1: "Wedding and Event Car Hire in Ibadan and Lagos",

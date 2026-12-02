@@ -49,6 +49,19 @@ const BlogIndex = () => {
 
       <section className="py-16 bg-background">
         <div className="container mx-auto px-5 sm:px-8">
+          <div className="grid lg:grid-cols-2 gap-x-12 gap-y-4 mb-12 text-lg text-muted-foreground leading-relaxed">
+            <p>
+              These guides answer the questions we hear most from customers booking car rental with a driver in
+              Lagos and Ibadan: how long the Lagos to Ibadan drive takes, what car hire costs and why prices
+              change, how to get from Lagos airport (MMIA) to Ibadan or Abeokuta, and what to check before you
+              book a car for a wedding or a business trip.
+            </p>
+            <p>
+              Each guide is written by the Safety Plus team from trips we drive every week across Lagos, Oyo,
+              Ogun, Osun, Kwara, Ondo and Ekiti States. If you have a trip coming up, send your route and dates
+              on WhatsApp or call +234 816 588 4235 and we will give you a clear price before you book.
+            </p>
+          </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {BLOG_POSTS.map((post) => (
               <Link key={post.slug} to={`/blog/${post.slug}`} className="group">

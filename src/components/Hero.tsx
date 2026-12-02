@@ -41,7 +41,7 @@ const Hero = () => {
               </a>
 
               <h1 className="text-[2.6rem] leading-[0.95] sm:text-6xl xl:text-[5.25rem] font-black mb-8">
-                Car hire in Lagos, Ibadan &amp; the South&#8209;West
+                Car rental with a driver in Lagos, Ibadan &amp; the South&#8209;West
               </h1>
               <p className="text-lg sm:text-xl text-primary-foreground/70 max-w-xl leading-relaxed">
                 A clean car and a vetted driver, at your door day or night. Airport pickups, Lagos to Ibadan,

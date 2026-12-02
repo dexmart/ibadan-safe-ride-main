@@ -28,7 +28,7 @@ export type BlogPost = {
 export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "lagos-to-ibadan-by-private-car",
-    title: "Lagos to Ibadan by Private Car: Travel Time, Cost and Tips (2026)",
+    title: "Lagos to Ibadan by Private Car: Time, Cost and Tips",
     description:
       "How long Lagos to Ibadan takes, how a private car compares with the bus and train, what car hire costs, and tips for a smooth trip on the Lagos–Ibadan Expressway.",
     h1: "Lagos to Ibadan by Private Car: Travel Time, Cost and Tips",
@@ -83,7 +83,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "lagos-airport-to-ibadan-abeokuta-and-beyond",
-    title: "How to Get from Lagos Airport (MMIA) to Ibadan, Abeokuta and Other Cities",
+    title: "Lagos Airport (MMIA) to Ibadan, Abeokuta and Beyond",
     description:
       "A simple guide for travellers landing at Murtala Muhammed International Airport, Lagos: your transport options, how a pre-booked transfer works, and travel times to Ibadan, Abeokuta and beyond.",
     h1: "How to Get from Lagos Airport (MMIA) to Ibadan, Abeokuta and Other Cities",
@@ -146,7 +146,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "car-hire-prices-lagos-ibadan",
-    title: "Car Hire Prices in Lagos and Ibadan: What Affects the Cost (2026 Guide)",
+    title: "Car Hire Prices in Lagos and Ibadan (2026 Guide)",
     description:
       "What decides the price of car hire with a driver in Lagos, Ibadan and South-West Nigeria: vehicle type, distance, time, tolls and out-of-town trips. With estimated rates and money-saving tips.",
     h1: "Car Hire Prices in Lagos and Ibadan: What Affects the Cost",
@@ -205,7 +205,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "wedding-car-hire-checklist",
-    title: "Wedding Car Hire in Lagos and Ibadan: A Simple Planning Checklist",
+    title: "Wedding Car Hire in Lagos and Ibadan: Planning Checklist",
     description:
       "Plan wedding transport in Lagos, Ibadan and across the South-West: how many cars and buses you need, timings, booking early for the wedding season, and questions to ask your car hire company.",
     h1: "Wedding Car Hire in Lagos and Ibadan: A Simple Planning Checklist",
@@ -260,7 +260,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "corporate-car-hire-guide",
-    title: "Corporate Car Hire in Lagos and Ibadan: How to Choose a Reliable Provider",
+    title: "Corporate Car Hire in Lagos & Ibadan: How to Choose",
     description:
       "A checklist for businesses, NGOs and event organisers choosing a car hire company in Lagos, Ibadan and South-West Nigeria: drivers, vehicles, coverage, insurance and invoicing.",
     h1: "Corporate Car Hire in Lagos and Ibadan: How to Choose a Reliable Provider",
@@ -312,7 +312,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "south-west-nigeria-road-travel-guide",
-    title: "Travelling Between Lagos, Ibadan, Abeokuta, Osogbo, Ilorin, Akure and Ekiti",
+    title: "South-West Nigeria Road Travel Guide (2026)",
     description:
       "Typical driving times between Lagos, Ibadan, Abeokuta, Osogbo, Ilorin, Akure and Ado-Ekiti, with safety tips for road travel in South-West Nigeria and how private car hire helps.",
     h1: "Road Travel in South-West Nigeria: Lagos, Ibadan, Abeokuta, Osogbo, Ilorin, Akure and Ekiti",
