@@ -10,7 +10,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
 const ssrDir = join(root, "dist-ssr");
 
-const { render, SITE, LANDING_PAGES, HOME_FAQS, BLOG_POSTS } = await import(
+const { render, SITE, LANDING_PAGES, HOME_FAQS, BLOG_POSTS, INFO_PAGE_LIST } = await import(
   pathToFileURL(join(ssrDir, "entry-server.js")).href
 );
 
@@ -35,6 +35,7 @@ const write = (file, contents) => {
 // 1. Pages
 const routes = [
   { path: "/", priority: "1.0" },
+  ...INFO_PAGE_LIST.map((page) => ({ path: page.path, priority: "0.9" })),
   { path: "/areas-we-serve", priority: "0.8" },
   { path: "/faq", priority: "0.8" },
   ...LANDING_PAGES.map((page) => ({ path: page.path, priority: "0.9" })),
@@ -120,6 +121,7 @@ Final prices may vary with route, traffic and duration. Exact quotes are given o
 ## Main pages
 
 - [Home](${SITE.url}/): Car hire and chauffeur service in Lagos, Ibadan and South-West Nigeria, price calculator, booking form and FAQs.
+${INFO_PAGE_LIST.map((page) => `- [${page.navLabel}](${SITE.url}${page.path}): ${page.description}`).join("\n")}
 - [Areas We Serve](${SITE.url}/areas-we-serve): Every neighbourhood, city and route we cover.
 - [FAQ](${SITE.url}/faq): All customer questions and answers, grouped by city and service.
 ${LANDING_PAGES.map((page) => `- [${page.navLabel}](${SITE.url}${page.path}): ${page.description}`).join("\n")}
@@ -132,7 +134,7 @@ ${BLOG_POSTS.map((post) => `- [${post.title}](${SITE.url}/blog/${post.slug}): ${
 ## Frequently asked questions
 
 ${[...new Map(
-  [...HOME_FAQS, ...LANDING_PAGES.flatMap((page) => page.faqs)].map((faq) => [faq.question, faq]),
+  [...HOME_FAQS, ...INFO_PAGE_LIST.flatMap((page) => page.faqs), ...LANDING_PAGES.flatMap((page) => page.faqs)].map((faq) => [faq.question, faq]),
 ).values()]
   .map((faq) => `### ${faq.question}\n\n${faq.answer}`)
   .join("\n\n")}

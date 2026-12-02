@@ -22,8 +22,8 @@ const Navbar = () => {
   // Sections live on the home page; from any other page, go home first.
   const scrollToSection = (id: string) => {
     setIsMobileMenuOpen(false);
-    if (pathname !== "/") {
-      navigate(`/#${id}`);
+    if (!document.getElementById(id)) {
+      navigate(id === "booking" ? "/contact" : `/#${id}`);
       return;
     }
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
@@ -43,14 +43,14 @@ const Navbar = () => {
   };
 
   const navLinks: { label: string; id: string; href?: string }[] = [
-    { label: "Home", id: "hero" },
-    { label: "About Us", id: "about" },
-    { label: "Our Fleet", id: "fleet" },
-    { label: "Areas", id: "areas" },
-    { label: "Pricing", id: "pricing" },
-    { label: "FAQ", id: "faq", href: "/faq" },
+    { label: "Services", id: "services", href: "/services" },
+    { label: "Our Fleet", id: "fleet", href: "/fleet" },
+    { label: "Pricing", id: "pricing", href: "/pricing" },
+    { label: "Areas", id: "areas", href: "/areas-we-serve" },
+    { label: "About", id: "about", href: "/about" },
     { label: "Blog", id: "blog", href: "/blog" },
-    { label: "Contact Us", id: "contact" },
+    { label: "FAQ", id: "faq", href: "/faq" },
+    { label: "Contact", id: "contact", href: "/contact" },
   ];
 
   return (

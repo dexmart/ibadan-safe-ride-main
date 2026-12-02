@@ -10,6 +10,11 @@ import BlogIndex from "./pages/BlogIndex";
 import BlogPostPage from "./pages/BlogPostPage";
 import FaqPage from "./pages/FaqPage";
 import NotFound from "./pages/NotFound";
+import ServicesPage from "./pages/info/ServicesPage";
+import FleetPage from "./pages/info/FleetPage";
+import PricingPage from "./pages/info/PricingPage";
+import AboutPage from "./pages/info/AboutPage";
+import ContactPage from "./pages/info/ContactPage";
 import { LANDING_PAGES } from "./seo/pages";
 import { BLOG_POSTS } from "./seo/blog";
 import { useScrollToHash } from "./hooks/useScrollToHash";
@@ -32,6 +37,11 @@ const App = () => (
       <Routes>
         <Route path="/" element={<Index />} />
         <Route path="/areas-we-serve" element={<AreasWeServe />} />
+        <Route path="/services" element={<ServicesPage />} />
+        <Route path="/fleet" element={<FleetPage />} />
+        <Route path="/pricing" element={<PricingPage />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/contact" element={<ContactPage />} />
         {LANDING_PAGES.map((page) => (
           <Route key={page.path} path={page.path} element={<ServicePage page={page} />} />
         ))}

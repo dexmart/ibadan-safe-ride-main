@@ -1,0 +1,132 @@
+import InfoLayout from "@/components/InfoLayout";
+import BookingForm from "@/components/BookingForm";
+import { INFO_PAGES } from "@/seo/infoPages";
+import { SITE, absoluteUrl } from "@/seo/site";
+import hero from "@/assets/tush/prado-black.jpg";
+import sedan from "@/assets/tush/camry.jpg";
+import sedan2 from "@/assets/tush/corolla.jpg";
+import suv from "@/assets/tush/prado-front.jpg";
+import bus from "@/assets/tush/bus.jpg";
+
+const page = INFO_PAGES.fleet;
+const naira = (n: number) => `₦${n.toLocaleString("en-NG")}`;
+
+const vehicles = [
+  {
+    name: "Executive sedans",
+    models: "Toyota Corolla and Toyota Camry",
+    seats: "Up to 4 passengers",
+    bestFor: "Airport pickups, business meetings, Lagos to Ibadan for one or two people",
+    images: [sedan, sedan2],
+    rate: SITE.rates[0],
+  },
+  {
+    name: "Luxury SUVs",
+    models: "Toyota Prado",
+    seats: "Up to 6 passengers",
+    bestFor: "Families, VIP guests, weddings, long roads and extra luggage",
+    images: [suv, hero],
+    rate: SITE.rates[1],
+  },
+  {
+    name: "Minibuses",
+    models: "Executive minibus",
+    seats: "7 to 14 passengers",
+    bestFor: "Staff transport, wedding guests, church and school groups",
+    images: [bus],
+    rate: SITE.rates[2],
+  },
+  {
+    name: "Buses",
+    models: "Larger buses on request",
+    seats: "Large groups",
+    bestFor: "Events, conferences and group interstate trips",
+    images: [] as string[],
+    rate: SITE.rates[3],
+  },
+];
+
+const FleetPage = () => (
+  <InfoLayout
+    page={page}
+    image={hero}
+    schema={[
+      {
+        "@type": "OfferCatalog",
+        name: "Safety Plus Car Hire fleet",
+        url: absoluteUrl(page.path),
+        itemListElement: vehicles.map((v) => ({
+          "@type": "Offer",
+          itemOffered: { "@type": "Service", name: `${v.name} with driver (${v.models})` },
+          priceSpecification: {
+            "@type": "UnitPriceSpecification",
+            price: v.rate.perHour,
+            priceCurrency: "NGN",
+            unitText: "hour",
+          },
+        })),
+      },
+    ]}
+    after={<BookingForm />}
+  >
+    <section className="py-20 lg:py-28 bg-background">
+      <div className="container mx-auto px-5 sm:px-8 space-y-16 lg:space-y-24">
+        {vehicles.map((v, i) => (
+          <article key={v.name} className="grid lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+            <div
+              className={`lg:col-span-7 grid gap-4 ${v.images.length > 1 ? "grid-cols-2" : ""} ${
+                i % 2 ? "lg:order-2" : ""
+              }`}
+            >
+              {v.images.length ? (
+                v.images.map((img, k) => (
+                  <img
+                    key={k}
+                    src={img}
+                    alt={`${v.models} from the Safety Plus fleet`}
+                    loading="lazy"
+                    className="w-full aspect-[4/3] object-cover rounded-[1.5rem]"
+                  />
+                ))
+              ) : (
+                <div className="w-full aspect-[16/7] rounded-[1.5rem] bg-ink text-primary-foreground flex items-center justify-center p-8 text-center">
+                  <p className="font-display text-2xl font-black">Ask us for bus availability on your date</p>
+                </div>
+              )}
+            </div>
+            <div className="lg:col-span-5">
+              <h2 className="text-4xl sm:text-5xl font-black leading-[1.02] mb-3">{v.name}</h2>
+              <p className="text-lg text-muted-foreground mb-8">{v.models}</p>
+              <dl className="divide-y divide-border border-y border-border">
+                <div className="flex justify-between gap-6 py-4">
+                  <dt className="text-muted-foreground">Seats</dt>
+                  <dd className="font-semibold text-right">{v.seats}</dd>
+                </div>
+                <div className="flex justify-between gap-6 py-4">
+                  <dt className="text-muted-foreground">Best for</dt>
+                  <dd className="font-semibold text-right">{v.bestFor}</dd>
+                </div>
+                <div className="flex justify-between gap-6 py-4">
+                  <dt className="text-muted-foreground">From</dt>
+                  <dd className="font-display text-2xl font-black text-right">
+                    {naira(v.rate.perHour)}
+                    <span className="text-sm font-medium text-muted-foreground">/hr</span>
+                    <span className="block text-sm font-medium text-muted-foreground">
+                      or {naira(v.rate.perKm)} per km
+                    </span>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+        ))}
+        <p className="text-muted-foreground max-w-3xl">
+          Every vehicle comes with a professional driver, air-conditioning and insurance. Rates are estimates. We
+          confirm the exact price for your route before you book.
+        </p>
+      </div>
+    </section>
+  </InfoLayout>
+);
+
+export default FleetPage;

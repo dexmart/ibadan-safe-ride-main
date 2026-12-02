@@ -52,24 +52,19 @@ const Footer = () => {
           <div>
             <h4 className="font-display font-bold mb-4">Quick Links</h4>
             <div className="space-y-2 text-sm">
-              <a href="/#about" className="block text-primary-foreground/65 hover:text-accent transition-colors">
-                About Us
-              </a>
-              <a href="/#services" className="block text-primary-foreground/65 hover:text-accent transition-colors">
-                Our Services
-              </a>
-              <a href="/#testimonials" className="block text-primary-foreground/65 hover:text-accent transition-colors">
-                Testimonials
-              </a>
-              <Link to="/faq" className="block text-primary-foreground/65 hover:text-accent transition-colors">
-                FAQ
-              </Link>
-              <Link to="/blog" className="block text-primary-foreground/65 hover:text-accent transition-colors">
-                Blog &amp; Travel Guides
-              </Link>
-              <a href="/#booking" className="block text-primary-foreground/65 hover:text-accent transition-colors">
-                Book Now
-              </a>
+              {[
+                ["Services", "/services"],
+                ["Our Fleet", "/fleet"],
+                ["Pricing", "/pricing"],
+                ["About Us", "/about"],
+                ["Contact Us", "/contact"],
+                ["FAQ", "/faq"],
+                ["Blog & Travel Guides", "/blog"],
+              ].map(([label, to]) => (
+                <Link key={to} to={to} className="block text-primary-foreground/65 hover:text-accent transition-colors">
+                  {label}
+                </Link>
+              ))}
             </div>
           </div>
 

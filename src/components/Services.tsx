@@ -24,9 +24,14 @@ const Services = () => {
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.02] max-w-2xl">
             Where are you going?
           </h2>
-          <p className="text-lg text-muted-foreground max-w-md">
-            Every trip comes with a professional driver and a clear quote up front.
-          </p>
+          <div className="max-w-md">
+            <p className="text-lg text-muted-foreground mb-3">
+              Every trip comes with a professional driver and a clear quote up front.
+            </p>
+            <Link to="/services" className="font-semibold underline underline-offset-4">
+              All services and cities
+            </Link>
+          </div>
         </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">

@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import fleetPradoBlue from "@/assets/tush/prado-front.jpg";
 import fleetCamry from "@/assets/tush/camry.jpg";
 import fleetBus from "@/assets/tush/bus.jpg";
@@ -14,9 +15,17 @@ const Fleet = () => {
       <div className="container mx-auto px-5 sm:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.02]">Our fleet</h2>
-          <p className="text-lg text-muted-foreground max-w-md">
-            Every car comes with a driver. Rates are per hour, before distance. Ask for a fixed trip price.
-          </p>
+          <div className="max-w-md">
+            <p className="text-lg text-muted-foreground mb-3">
+              Every car comes with a driver. Rates are per hour, before distance. Ask for a fixed trip price.
+            </p>
+            <Link to="/fleet" className="font-semibold underline underline-offset-4 mr-6">
+              See the full fleet
+            </Link>
+            <Link to="/pricing" className="font-semibold underline underline-offset-4">
+              All prices
+            </Link>
+          </div>
         </div>
 
         <div className="grid md:grid-cols-3 gap-5">
