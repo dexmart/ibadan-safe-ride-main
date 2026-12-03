@@ -51,7 +51,7 @@ export const LANDING_PAGES: LandingPage[] = [
     title: "Car Rental in Lagos, Nigeria With Driver | Safety Plus",
     description:
       "Car rental with a driver in Lagos: Ikeja, Lekki, VI, Ikoyi, Ajah and more. Airport pickups, daily hire and trips to Ibadan, 24/7. Call 0816 588 4235.",
-    h1: "Car Rental in Lagos, Nigeria, With a Driver You Can Trust",
+    h1: "Car Hire and Car Rental in Lagos, Nigeria, With a Driver",
     eyebrow: "Lagos State",
     intro: [
       "Safety Plus Car Hire serves Lagos as well as Ibadan. Hire a clean, air-conditioned sedan, SUV or bus with a professional driver for meetings, errands, events, airport runs or a full day around the city.",
@@ -94,7 +94,7 @@ export const LANDING_PAGES: LandingPage[] = [
       {
         question: "Do you have executive or luxury cars in Lagos?",
         answer:
-          "Yes. For VIP guests, business visitors and weddings we send a Toyota Prado SUV or a Toyota Camry, cleaned before every trip and driven by a well-presented driver. Tell us the occasion when you book and we match the car to it.",
+          "Yes. For VIP guests, business visitors and weddings we send a Toyota Prado SUV or a Toyota Camry, cleaned before every trip and driven by a well-presented driver. See our luxury car rental in Lagos page, or tell us the occasion when you book and we match the car to it.",
       },
       {
         question: "Can I rent a car in Lagos without a driver?",
@@ -107,7 +107,7 @@ export const LANDING_PAGES: LandingPage[] = [
           "Fill in the booking form on this page, call +234 816 588 4235 or send us a WhatsApp message with your pickup point, destination, date and time. We confirm within minutes.",
       },
     ],
-    related: ["/lagos-airport-transfer", "/lagos-to-ibadan-car-hire", "/corporate-car-hire", "/interstate-car-hire-nigeria"],
+    related: ["/lagos-airport-transfer", "/lagos-to-ibadan-car-hire", "/luxury-car-rental-lagos", "/corporate-car-hire"],
   },
   {
     kind: "city",
@@ -306,6 +306,16 @@ export const LANDING_PAGES: LandingPage[] = [
           "Early morning, before 7am, or after the evening rush is usually the quickest. Friday evenings and Sunday afternoons are the busiest on the expressway. Tell us when you need to arrive and we plan the pickup time around it.",
       },
       {
+        question: "Which road do you take from Lagos to Ibadan?",
+        answer:
+          "We use the Lagos–Ibadan Expressway through Berger, Mowe, Ibafo and Sagamu interchange, then on to Ibadan via Ojoo or Toll Gate. If there is heavy traffic or road work, the driver picks the best route on the day.",
+      },
+      {
+        question: "Can you take me from Lagos airport straight to Ibadan?",
+        answer:
+          "Yes. Your driver meets you at Murtala Muhammed International Airport (MMIA), Ikeja, and drives you straight to your address in Ibadan. Send your flight number on WhatsApp when you book.",
+      },
+      {
         question: "Do you also drive from Ibadan to Lagos?",
         answer:
           "Yes. We pick up anywhere in Ibadan, including Bodija, Jericho, Ring Road and UI, and drop you anywhere in Lagos, including MMIA airport, Ikeja, Lekki and Victoria Island.",
@@ -390,6 +400,56 @@ export const LANDING_PAGES: LandingPage[] = [
       },
     ],
     related: ["/chauffeur-service", "/lagos-airport-transfer", "/car-hire-lagos", "/car-hire-ibadan"],
+  },
+  {
+    kind: "service",
+    path: "/luxury-car-rental-lagos",
+    navLabel: "Luxury Car Rental in Lagos",
+    title: "Luxury Car Rental in Lagos With Driver | Safety Plus",
+    description:
+      "Luxury car rental in Lagos with a professional driver: Toyota Prado SUVs and Camry sedans for VIPs, business visitors and weddings. Call 0816 588 4235.",
+    h1: "Luxury Car Rental in Lagos, With a Professional Driver",
+    eyebrow: "Executive cars in Lagos",
+    intro: [
+      "Need a car that looks the part? Safety Plus Car Hire offers luxury car rental in Lagos with a professional driver. We send a polished Toyota Prado SUV or Toyota Camry sedan for VIP guests, business visitors, weddings and special days.",
+      "Every car is cleaned before each trip and comes with a well-presented, background-checked driver who knows Lagos traffic. We pick up across Ikoyi, Victoria Island, Lekki, Ikeja GRA and the rest of Lagos, and at MMIA airport.",
+      "Tell us the occasion, pickup point and times on WhatsApp and we send a clear quote before you book.",
+    ],
+    image: "prado-black",
+    imageAlt: "Black Toyota Prado SUV for luxury car rental in Lagos",
+    serviceType: "Luxury car rental with driver",
+    areaServed: ["Lagos", "Lagos State"],
+    highlights: [
+      { title: "Prado SUVs and Camry sedans", text: "Executive cars, cleaned and checked before every booking." },
+      { title: "Well-presented drivers", text: "Courteous, background-checked drivers who know Lagos." },
+      { title: "VIP and airport pickups", text: "Meet-and-greet at MMIA for guests and business visitors." },
+      { title: "Weddings and events", text: "A smart car for the couple, family or guest of honour." },
+    ],
+    areasHeading: "Where we pick up in Lagos",
+    areas: LAGOS_AREAS,
+    faqs: [
+      {
+        question: "What luxury cars can I rent in Lagos?",
+        answer:
+          "We offer the Toyota Prado SUV and the Toyota Camry sedan for executive and luxury trips in Lagos. Both come with a professional driver.",
+      },
+      {
+        question: "Can I rent a luxury car in Lagos without a driver?",
+        answer:
+          "No. Every Safety Plus booking comes with a driver, so you can relax, work or get ready for your event on the way.",
+      },
+      {
+        question: "Can I book a luxury car for a wedding in Lagos?",
+        answer:
+          "Yes. Book early and tell us the date, venues and timings. We can add minibuses or buses for guests if you need them.",
+      },
+      {
+        question: "How do I book luxury car rental in Lagos?",
+        answer:
+          "Call +234 816 588 4235 or send a WhatsApp message with your pickup point, date, times and the occasion. We confirm quickly and send a clear quote first.",
+      },
+    ],
+    related: ["/car-hire-lagos", "/lagos-airport-transfer", "/wedding-car-hire", "/chauffeur-service"],
   },
   {
     kind: "service",

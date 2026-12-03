@@ -18,7 +18,7 @@ import { SITE } from "@/seo/site";
 import { HOME_FAQS } from "@/seo/faqs";
 import { businessSchema, faqSchema, graph, serviceSchema, websiteSchema } from "@/seo/schema";
 
-const HOME_TITLE = "Car Rental in Lagos & Ibadan With Driver | Safety Plus";
+const HOME_TITLE = "Car Rental With Driver in Lagos & Ibadan, Nigeria | Safety Plus";
 const HOME_DESCRIPTION =
   "Car rental with a driver in Lagos, Ibadan and the South-West, 24/7. Airport transfers, Lagos to Ibadan trips and wedding cars. Call 0816 588 4235.";
 
