@@ -28,14 +28,14 @@ export type BlogPost = {
 export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "lagos-to-ibadan-by-private-car",
-    title: "Lagos to Ibadan by Private Car: Time, Cost and Tips",
+    title: "Lagos to Ibadan: Distance, Travel Time and Best Way to Go",
     description:
-      "How long Lagos to Ibadan takes, how a private car compares with the bus and train, what it costs, and tips for the Lagos–Ibadan Expressway.",
-    h1: "Lagos to Ibadan by Private Car: Travel Time, Cost and Tips",
+      "Lagos to Ibadan travel guide: distance, drive time, the expressway route, bus vs train vs private car, cost and tips. Book a car with driver 24/7.",
+    h1: "Lagos to Ibadan: Distance, Travel Time, Route and the Best Way to Travel",
     datePublished: "2026-11-03",
-    dateModified: "2026-11-03",
-    readingMinutes: 5,
-    keywords: ["Lagos to Ibadan car hire", "Lagos to Ibadan transport", "private car Lagos to Ibadan"],
+    dateModified: "2026-12-04",
+    readingMinutes: 7,
+    keywords: ["Lagos to Ibadan", "Lagos to Ibadan distance", "Lagos to Ibadan travel time", "Lagos to Ibadan car hire", "Lagos to Ibadan transport", "private car Lagos to Ibadan"],
     image: "prado-side",
     imageAlt: "Toyota Prado on the road for a Lagos to Ibadan trip",
     body: [
@@ -43,6 +43,15 @@ export const BLOG_POSTS: BlogPost[] = [
       { type: "h2", text: "How long does Lagos to Ibadan take?" },
       { type: "p", text: "The distance is about 130 km on the Lagos–Ibadan Expressway. The drive usually takes 2 to 3 hours. It takes longer at rush hour, on Friday evenings and during festive periods, mostly because of traffic at the Lagos end of the expressway." },
       { type: "p", text: "Leave early in the morning or after the evening rush for the fastest trip." },
+      { type: "h2", text: "The Lagos to Ibadan route" },
+      { type: "p", text: "Most trips use the Lagos–Ibadan Expressway. From the Lagos side the road passes Berger, Ibafo and Mowe, runs through Ogun State past the Sagamu interchange, and reaches Ibadan at the Toll Gate area. From there your driver takes you on to your exact address." },
+      { type: "p", text: "Where the trip starts in Lagos makes a big difference. Leaving from Ikeja or the mainland is quicker than leaving from Lekki, Victoria Island or Ikoyi, because island trips must first cross Lagos traffic to reach the expressway." },
+      { type: "h2", text: "Popular pickup and drop-off points" },
+      { type: "ul", items: [
+        "Lagos pickups: Ikeja, Maryland, Magodo, Ogba, Surulere, Yaba, Lekki, Victoria Island, Ikoyi, Ajah and [Lagos airport (MMIA)](/lagos-airport-transfer).",
+        "Ibadan drop-offs: Bodija, Jericho, Ring Road, Dugbe, Challenge, Oluyole, Akobo, Agodi, the University of Ibadan area and [Ibadan airport](/ibadan-airport-transfer).",
+        "Stops on the way are fine. Tell us when you book so we plan the time.",
+      ] },
       { type: "h2", text: "Your options compared" },
       { type: "ul", items: [
         "Bus from a motor park: the cheapest option. You must get to the park, wait for the bus to fill, and find transport at the other end.",
@@ -77,6 +86,16 @@ export const BLOG_POSTS: BlogPost[] = [
         question: "Can I book a same-day return trip from Lagos to Ibadan?",
         answer:
           "Yes. Safety Plus Car Hire offers return trips where the driver waits for you and brings you back the same day. Call or WhatsApp +234 816 588 4235.",
+      },
+      {
+        question: "How far is Lagos from Ibadan?",
+        answer:
+          "Lagos is about 130 km from Ibadan by road, using the Lagos–Ibadan Expressway. The exact distance depends on where you start in Lagos and where you are going in Ibadan.",
+      },
+      {
+        question: "What is the best way to travel from Lagos to Ibadan?",
+        answer:
+          "For comfort and flexibility, a private car with a driver is the best way: door-to-door pickup at the time you choose, with room for luggage. Book with Safety Plus Car Hire on WhatsApp at +234 816 588 4235.",
       },
     ],
     related: ["/lagos-to-ibadan-car-hire", "/lagos-airport-transfer", "/car-hire-lagos", "/car-hire-ibadan"],
