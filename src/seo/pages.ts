@@ -113,14 +113,15 @@ export const LANDING_PAGES: LandingPage[] = [
     kind: "city",
     path: "/car-hire-ibadan",
     navLabel: "Car Hire in Ibadan",
-    title: "Car Rental in Ibadan With Driver, 24/7 | Safety Plus",
+    title: "Car Hire and Car Rental in Ibadan With Driver | Safety Plus",
     description:
-      "Car rental with a driver anywhere in Ibadan: Bodija, Ring Road, UI, Jericho, Oluyole and more. Clean, air-conditioned cars, 24/7. Call 0816 588 4235.",
-    h1: "Car Rental in Ibadan, With a Professional Driver",
+      "Car hire and car rental with a driver anywhere in Ibadan: Bodija, Ring Road, UI, Jericho, Oluyole and more. Book 24/7 on WhatsApp or call 0816 588 4235.",
+    h1: "Car Hire and Car Rental in Ibadan, With a Professional Driver",
     eyebrow: "Ibadan, Oyo State",
     intro: [
       "Safety Plus Car Hire is based in Ibadan. We move people around the city safely, every day. Whether you need a car for a few hours, a full day or a whole week, we send a clean, air-conditioned vehicle and a courteous, background-checked driver to wherever you are.",
       "We cover every part of Ibadan, from Bodija and Agodi GRA to Ring Road, Challenge, Akobo and the University of Ibadan, and we are available 24 hours a day, 7 days a week. Book by phone, WhatsApp or the form below and we confirm within minutes.",
+      "Every car rental in Ibadan comes with a driver, so you don't have to worry about parking, fuel or finding your way around the city. Send your pickup point, stops and times on WhatsApp and we reply with a clear quote before you book.",
     ],
     image: "camry",
     imageAlt: "Toyota Camry available for car hire in Ibadan",
@@ -154,6 +155,16 @@ export const LANDING_PAGES: LandingPage[] = [
         question: "Can I book a car in Ibadan on the same day?",
         answer:
           "Often, yes. We recommend booking 24 hours ahead for guaranteed availability, but we regularly accommodate same-day requests. Call or WhatsApp +234 816 588 4235.",
+      },
+      {
+        question: "Can I rent a car in Ibadan without a driver?",
+        answer:
+          "We only offer car rental with a driver. Every car in Ibadan comes with a licensed, background-checked driver who knows the city, so you can relax, work or make calls on the way.",
+      },
+      {
+        question: "Which cars can I rent in Ibadan?",
+        answer:
+          "You can book Toyota Corolla and Camry sedans, Toyota Prado SUVs, and minibuses or buses for groups. Tell us how many people are travelling and we suggest the right car. WhatsApp +234 816 588 4235 to book.",
       },
     ],
     related: ["/ibadan-airport-transfer", "/lagos-to-ibadan-car-hire", "/chauffeur-service", "/wedding-car-hire"],
