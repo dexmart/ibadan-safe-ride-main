@@ -48,9 +48,9 @@ export const LANDING_PAGES: LandingPage[] = [
     kind: "city",
     path: "/car-hire-lagos",
     navLabel: "Car Hire in Lagos",
-    title: "Car Rental in Lagos, Nigeria With Driver | Safety Plus",
+    title: "Car Hire and Car Rental in Lagos, Nigeria | Safety Plus",
     description:
-      "Car rental with a driver in Lagos: Ikeja, Lekki, VI, Ikoyi, Ajah and more. Airport pickups, daily hire and trips to Ibadan, 24/7. Call 0816 588 4235.",
+      "Car hire and car rental with a driver in Lagos, Nigeria: Ikeja, Lekki, VI, Ikoyi, Ajah. Airport pickups and Ibadan trips. WhatsApp or call 0816 588 4235.",
     h1: "Car Hire and Car Rental in Lagos, Nigeria, With a Driver",
     eyebrow: "Lagos State",
     intro: [
@@ -100,6 +100,16 @@ export const LANDING_PAGES: LandingPage[] = [
         question: "Can I rent a car in Lagos without a driver?",
         answer:
           "No. Every booking with Safety Plus comes with a professional driver. That keeps you safe on Lagos roads and means you do not need a local licence or to know the city.",
+      },
+      {
+        question: "Can I hire a car in Lagos for just a few hours?",
+        answer:
+          "Yes. You can hire a car with a driver in Lagos by the hour for meetings, shopping or errands, or for a full day. Tell us your pickup time and stops on WhatsApp and we quote for the hours you need.",
+      },
+      {
+        question: "Can you pick me up from Murtala Muhammed Airport?",
+        answer:
+          "Yes. We do meet-and-greet pickups at Murtala Muhammed International Airport (MMIA), Ikeja, for local and international arrivals, then drive you anywhere in Lagos or on to Ibadan. Send your flight number on WhatsApp when you book.",
       },
       {
         question: "How do I book car hire in Lagos?",
