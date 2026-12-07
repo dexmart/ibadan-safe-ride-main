@@ -97,9 +97,19 @@ export const LANDING_PAGES: LandingPage[] = [
           "Yes. For VIP guests, business visitors and weddings we send a Toyota Prado SUV or a Toyota Camry, cleaned before every trip and driven by a well-presented driver. See our luxury car rental in Lagos page, or tell us the occasion when you book and we match the car to it.",
       },
       {
-        question: "Can I rent a car in Lagos without a driver?",
+        question: "Do you offer self-drive car rental in Lagos?",
         answer:
-          "No. Every booking with Safety Plus comes with a professional driver. That keeps you safe on Lagos roads and means you do not need a local licence or to know the city.",
+          "No. Every booking with Safety Plus comes with a professional driver, so there is no self-drive option. That keeps you safe on Lagos roads and means you do not need a local licence or to know the city. You still choose the car, the stops and the hours.",
+      },
+      {
+        question: "Do you offer car rental in Ikeja?",
+        answer:
+          "Yes. We pick up across Ikeja, Ikeja GRA, Allen, Alausa, Ogba and Maryland, and Ikeja is also where Murtala Muhammed Airport is. Hire a car with a driver by the hour or for the day for meetings, errands or airport runs.",
+      },
+      {
+        question: "Do you offer car rental in Lekki, Victoria Island and Ikoyi?",
+        answer:
+          "Yes. We cover Lekki Phase 1, Chevron, Ajah, Victoria Island and Ikoyi. Our drivers know the island roads and the Third Mainland and Lekki-Ikoyi links, and can take you to the mainland or the airport the same day.",
       },
       {
         question: "Can I hire a car in Lagos for just a few hours?",
