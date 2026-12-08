@@ -18,6 +18,16 @@ export const HOME_FAQS: Faq[] = [
       "Yes. We provide car rental with a driver in Lagos (Ikeja, Lekki, Victoria Island, Ikoyi, Ajah and more), Lagos airport transfers and trips between Lagos and Ibadan.",
   },
   {
+    question: "Do you offer car rental in Ibadan?",
+    answer:
+      "Yes. We provide car hire and car rental with a driver anywhere in Ibadan, including Bodija, Agodi GRA, Jericho, Ring Road, Challenge, Akobo, Oluyole and the University of Ibadan. We also do Ibadan Airport pickups and trips from Ibadan to Lagos, 24/7. Book on WhatsApp or call 0816 588 4235.",
+  },
+  {
+    question: "How much is car rental in Ibadan per day?",
+    answer:
+      "It depends on how many hours you need the car and how far you go. As a guide, a sedan with driver is about ₦2,500 an hour and an SUV about ₦3,500 an hour, plus distance. Send your route and times on WhatsApp and we give you a fixed price for the day before you book.",
+  },
+  {
     question: "Are your vehicles air-conditioned?",
     answer:
       "Yes! All our vehicles are fully air-conditioned and regularly maintained to ensure your comfort throughout the journey.",
