@@ -13,6 +13,17 @@ const AreasServed = () => {
             We pick you up in seven cities and drive anywhere in Nigeria from there, with airport
             transfers at Lagos, Ibadan, Ilorin and Akure.
           </p>
+          <p className="text-lg text-primary-foreground/70 max-w-md mb-8">
+            In Lagos we offer{" "}
+            <Link to="/car-hire-lagos" className="text-accent hover:underline underline-offset-4">
+              car rental in Lagos with a driver
+            </Link>{" "}
+            and{" "}
+            <Link to="/luxury-car-rental-lagos" className="text-accent hover:underline underline-offset-4">
+              luxury car rental in Lagos
+            </Link>{" "}
+            for VIPs and weddings.
+          </p>
           <Link to="/areas-we-serve" className="font-semibold text-accent hover:underline underline-offset-4">
             See every area we serve
           </Link>

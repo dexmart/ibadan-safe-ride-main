@@ -54,12 +54,13 @@ export const LANDING_PAGES: LandingPage[] = [
     h1: "Car Hire and Car Rental in Lagos, Nigeria, With a Driver",
     eyebrow: "Lagos State",
     intro: [
-      "Safety Plus Car Hire serves Lagos as well as Ibadan. Hire a clean, air-conditioned sedan, SUV or bus with a professional driver for meetings, errands, events, airport runs or a full day around the city.",
+      "Looking for car rental in Lagos? Safety Plus Car Hire rents out clean, air-conditioned sedans, SUVs and buses with a professional driver for meetings, errands, events, airport runs or a full day around the city.",
       "We cover the Lagos mainland and island, including Ikeja, Lekki, Victoria Island, Ikoyi, Ajah, Surulere and Yaba, and we run daily trips between Lagos and Ibadan. Our drivers are courteous, background-checked and used to Lagos traffic.",
       "Every car hire in Lagos comes with a driver, so you never have to deal with parking, fuel queues or finding your way. Tell us your pickup point, stops and times on WhatsApp and we send a clear quote before you book.",
+      "Our car rental in Lagos, Nigeria works for people who live here and for visitors flying in from abroad or from other states. Rent by the hour for a few errands, by the day for meetings across the island and mainland, or for several days if you are in town for a wedding or a work trip. For VIP guests we have Toyota Prado SUVs and Camry sedans for luxury car rental in Lagos.",
     ],
     image: "prado-black",
-    imageAlt: "Black Toyota Prado SUV for car hire in Lagos",
+    imageAlt: "Black Toyota Prado SUV for car rental in Lagos with a driver",
     serviceType: "Car hire with driver",
     areaServed: ["Lagos", "Lagos State"],
     highlights: [
@@ -508,6 +509,11 @@ export const LANDING_PAGES: LandingPage[] = [
     areasHeading: "Where we serve events",
     areas: ["Ibadan", "Lagos", "Abeokuta", "Ogbomoso", "Oyo", "Osogbo", "Ile-Ife", "Ijebu-Ode"],
     faqs: [
+      {
+        question: "Do you offer wedding car rental in Lagos?",
+        answer:
+          "Yes. We provide wedding car rental in Lagos with a driver: a clean Toyota Prado or Camry for the couple, and minibuses or buses for family and guests. We cover venues across Ikeja, Lekki, Victoria Island, Ikoyi and the mainland. Send the date, venues and timings on WhatsApp for a quote.",
+      },
       {
         question: "Can I hire several cars for a wedding?",
         answer:
