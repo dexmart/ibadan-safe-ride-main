@@ -27,6 +27,76 @@ export type BlogPost = {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "car-rental-in-lagos-nigeria",
+    title: "Car Rental in Lagos, Nigeria: A Practical Guide (2026)",
+    description:
+      "Car rental in Lagos, Nigeria: with or without a driver, what it costs, the best cars for Lagos roads, areas covered and how to book. WhatsApp 0816 588 4235.",
+    h1: "Car Rental in Lagos, Nigeria: What to Know Before You Book",
+    datePublished: "2026-12-12",
+    dateModified: "2026-12-12",
+    readingMinutes: 6,
+    keywords: ["car rental in Lagos Nigeria", "car rental in Lagos", "car rental Lagos", "car hire Lagos", "rent a car in Lagos with driver", "Lagos car rental prices"],
+    image: "camry",
+    imageAlt: "Toyota Camry sedan ready for car rental in Lagos, Nigeria",
+    body: [
+      { type: "p", text: "Car rental in Lagos is different from renting a car in most cities. Traffic is heavy, roads change fast and parking is hard to find on the island. This guide explains how car rental in Lagos, Nigeria works, what it costs and how to pick the right option for your trip." },
+      { type: "h2", text: "Car rental with a driver or self-drive?" },
+      { type: "p", text: "Most people who rent a car in Lagos choose a car with a driver. A local driver knows the shortcuts, handles the traffic and waits while you go into meetings or shops, so you never look for parking. Self-drive is cheaper on paper, but you take on fuel, parking, insurance excess and the stress of driving in Lagos yourself." },
+      { type: "p", text: "At Safety Plus Car Hire every rental comes with a professional, background-checked driver. You still choose the car, the stops and the hours." },
+      { type: "h2", text: "How much does car rental in Lagos cost?" },
+      { type: "p", text: "The price depends on the car, how many hours you need it and how far you go. As a guide, a sedan with a driver is about ₦2,500 an hour and an SUV about ₦3,500 an hour, plus distance. See the full list on our [car rental prices](/car-rental-prices) page, or use the [price calculator](/#pricing) for a quick estimate. Send your route on WhatsApp and we confirm a fixed price before you book." },
+      { type: "h2", text: "Which car should you rent in Lagos?" },
+      { type: "ul", items: [
+        "Sedan (Toyota Corolla or Camry): best for one to three people, errands and meetings around the city.",
+        "SUV (Toyota Prado): more room, higher seats for rough roads and a better choice for VIP guests. See [luxury car rental in Lagos](/luxury-car-rental-lagos).",
+        "Minibus or bus: for groups, staff movement, weddings and events.",
+      ] },
+      { type: "h2", text: "Areas we cover in Lagos" },
+      { type: "p", text: "We pick up across the island and mainland, including Ikeja, Ikeja GRA, Maryland, Surulere, Yaba, Lekki, Ajah, Victoria Island and Ikoyi. Drivers can also meet you at [Lagos airport (MMIA)](/lagos-airport-transfer) or take you out of the city on a [Lagos to Ibadan trip](/lagos-to-ibadan-car-hire)." },
+      { type: "h2", text: "Popular reasons to rent a car in Lagos" },
+      { type: "ul", items: [
+        "Business meetings across the island and mainland in one day.",
+        "Airport pickups and drop-offs at MMIA.",
+        "Weddings, parties and events. See [wedding car hire](/wedding-car-hire).",
+        "Visitors from abroad or other states who need a car for a few days.",
+        "Day trips and intercity travel to Ibadan, Abeokuta and other South-West cities.",
+      ] },
+      { type: "h2", text: "Tips for renting a car in Lagos" },
+      { type: "ul", items: [
+        "Book at least a day ahead, and earlier for December, Easter and big weekends.",
+        "Plan island to mainland trips around rush hour (roughly 6 to 10 am and 4 to 8 pm).",
+        "Share all your stops when you book so the quote covers the full day.",
+        "Tell us about luggage or extra passengers so we send the right car.",
+        "Save the driver's number and keep your phone on for pickup.",
+      ] },
+      { type: "h2", text: "How to book" },
+      { type: "p", text: "Send your pickup point, date, times and stops on WhatsApp or call +234 816 588 4235. We reply with a clear quote and confirm your car and driver. For more about our Lagos service, see [car hire and car rental in Lagos](/car-hire-lagos)." },
+    ],
+    faqs: [
+      {
+        question: "Can I rent a car in Lagos with a driver?",
+        answer:
+          "Yes. Safety Plus Car Hire rents sedans, SUVs and buses in Lagos with a professional driver, by the hour, by the day or for several days. Book on WhatsApp at +234 816 588 4235.",
+      },
+      {
+        question: "How much is car rental in Lagos per day?",
+        answer:
+          "It depends on the car, the hours and the distance. As a guide, a sedan with a driver is about ₦2,500 an hour and an SUV about ₦3,500 an hour, plus distance. Send your plan on WhatsApp for a fixed price for the day.",
+      },
+      {
+        question: "Is self-drive car rental available in Lagos?",
+        answer:
+          "Safety Plus does not offer self-drive. Every booking comes with a driver, so you do not need a local licence, you avoid parking and fuel queues, and you are safer on Lagos roads.",
+      },
+      {
+        question: "Which areas of Lagos do you cover?",
+        answer:
+          "We cover the island and mainland, including Ikeja, Maryland, Surulere, Yaba, Lekki, Ajah, Victoria Island and Ikoyi, plus pickups at Lagos airport (MMIA) and trips to Ibadan.",
+      },
+    ],
+    related: ["/car-hire-lagos", "/luxury-car-rental-lagos", "/lagos-airport-transfer", "/car-rental-prices"],
+  },
+  {
     slug: "lagos-to-ibadan-by-private-car",
     title: "Lagos to Ibadan: Distance, Travel Time and Best Way to Go",
     description:
