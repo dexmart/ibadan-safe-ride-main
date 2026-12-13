@@ -22,7 +22,14 @@ const AreasServed = () => {
             <Link to="/luxury-car-rental-lagos" className="text-accent hover:underline underline-offset-4">
               luxury car rental in Lagos
             </Link>{" "}
-            for VIPs and weddings.
+            for VIPs and weddings. New to the city? Read our{" "}
+            <Link
+              to="/blog/car-rental-in-lagos-nigeria"
+              className="text-accent hover:underline underline-offset-4"
+            >
+              guide to car rental in Lagos, Nigeria
+            </Link>{" "}
+            before you book.
           </p>
           <Link to="/areas-we-serve" className="font-semibold text-accent hover:underline underline-offset-4">
             See every area we serve
