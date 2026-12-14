@@ -437,18 +437,19 @@ export const LANDING_PAGES: LandingPage[] = [
     kind: "service",
     path: "/luxury-car-rental-lagos",
     navLabel: "Luxury Car Rental in Lagos",
-    title: "Luxury Car Rental in Lagos With Driver | Safety Plus",
+    title: "Luxury Car Rental in Lagos, Nigeria With Driver | Safety Plus",
     description:
-      "Luxury car rental in Lagos with a professional driver: Toyota Prado SUVs and Camry sedans for VIPs, business visitors and weddings. Call 0816 588 4235.",
-    h1: "Luxury Car Rental in Lagos, With a Professional Driver",
+      "Luxury car rental in Lagos, Nigeria with a driver: Toyota Prado SUVs and Camry sedans for VIPs, airport pickups and weddings. WhatsApp or call 0816 588 4235.",
+    h1: "Luxury Car Rental in Lagos, Nigeria, With a Professional Driver",
     eyebrow: "Executive cars in Lagos",
     intro: [
       "Need a car that looks the part? Safety Plus Car Hire offers luxury car rental in Lagos with a professional driver. We send a polished Toyota Prado SUV or Toyota Camry sedan for VIP guests, business visitors, weddings and special days.",
       "Every car is cleaned before each trip and comes with a well-presented, background-checked driver who knows Lagos traffic. We pick up across Ikoyi, Victoria Island, Lekki, Ikeja GRA and the rest of Lagos, and at MMIA airport.",
+      "Our luxury car rental in Lagos suits a visiting executive with a day of meetings in Victoria Island, a family flying in for a wedding, a guest of honour at an event, or anyone who wants a quiet, comfortable ride across the city. You can book by the hour, for a full day or for several days.",
       "Tell us the occasion, pickup point and times on WhatsApp and we send a clear quote before you book.",
     ],
     image: "prado-black",
-    imageAlt: "Black Toyota Prado SUV for luxury car rental in Lagos",
+    imageAlt: "Black Toyota Prado SUV for luxury car rental in Lagos, Nigeria",
     serviceType: "Luxury car rental with driver",
     areaServed: ["Lagos", "Lagos State"],
     highlights: [
@@ -474,6 +475,21 @@ export const LANDING_PAGES: LandingPage[] = [
         question: "Can I book a luxury car for a wedding in Lagos?",
         answer:
           "Yes. Book early and tell us the date, venues and timings. We can add minibuses or buses for guests if you need them.",
+      },
+      {
+        question: "How much is luxury car rental in Lagos?",
+        answer:
+          "It depends on the car, the hours and the distance. As a guide, a Toyota Prado SUV with driver is about ₦3,500 an hour and a sedan about ₦2,500 an hour, plus distance. Send your times and stops on WhatsApp and we give you a fixed price before you book.",
+      },
+      {
+        question: "Can a luxury car pick up my guest from Lagos airport?",
+        answer:
+          "Yes. We meet VIP guests and business visitors at Murtala Muhammed International Airport (MMIA), Ikeja, and drive them to their hotel, office or event anywhere in Lagos, or on to Ibadan. Send the flight number when you book.",
+      },
+      {
+        question: "Can I rent a luxury car in Lagos for a full day or several days?",
+        answer:
+          "Yes. Keep the car and driver for a few hours, a full day of meetings, or for several days while you are in Lagos. Tell us the dates and rough plan and we quote for the whole booking.",
       },
       {
         question: "How do I book luxury car rental in Lagos?",
