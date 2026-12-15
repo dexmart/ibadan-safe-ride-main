@@ -503,17 +503,18 @@ export const LANDING_PAGES: LandingPage[] = [
     kind: "service",
     path: "/wedding-car-hire",
     navLabel: "Wedding & Event Cars",
-    title: "Wedding Car Hire in Ibadan & Lagos | Safety Plus",
+    title: "Wedding Car Rental in Lagos & Ibadan | Safety Plus",
     description:
-      "Clean, elegant cars and buses for weddings, owambe parties, burials and family events in Ibadan and Lagos. Professional drivers. Book on +234 816 588 4235.",
-    h1: "Wedding and Event Car Hire in Ibadan and Lagos",
+      "Wedding car rental in Lagos and Ibadan with a driver: clean Prado and Camry cars for the couple, buses for guests. WhatsApp or call 0816 588 4235.",
+    h1: "Wedding Car Rental and Event Car Hire in Lagos and Ibadan",
     eyebrow: "Weddings, parties and special occasions",
     intro: [
       "Make your big day run smoothly. Safety Plus Car Hire provides clean, elegant cars for the couple and family, plus minibuses and buses for guests, at weddings, engagements, owambe parties, birthdays, burials and other family events in Ibadan and Lagos.",
       "Our drivers are punctual and well presented, and we plan timings with you so everyone gets to the church, mosque, venue and reception on time.",
+      "For wedding car rental in Lagos we cover venues on the island and the mainland, including Lekki, Victoria Island, Ikoyi, Ikeja GRA and Surulere. Guests flying in can be picked up at Lagos airport and taken to their hotel, then to the ceremony. Send your date, venues and programme on WhatsApp and we will reply with the cars available and a quote.",
     ],
     image: "prado-black",
-    imageAlt: "Black Toyota Prado for wedding car hire",
+    imageAlt: "Black Toyota Prado for wedding car rental in Lagos and Ibadan",
     serviceType: "Wedding and event car hire",
     areaServed: ["Ibadan", "Lagos", "Oyo State", "Lagos State"],
     highlights: [
@@ -523,7 +524,7 @@ export const LANDING_PAGES: LandingPage[] = [
       { title: "Out-of-town events", text: "Travel to family events across the South-West." },
     ],
     areasHeading: "Where we serve events",
-    areas: ["Ibadan", "Lagos", "Abeokuta", "Ogbomoso", "Oyo", "Osogbo", "Ile-Ife", "Ijebu-Ode"],
+    areas: ["Lagos", "Lekki", "Victoria Island", "Ikoyi", "Ikeja", "Ibadan", "Abeokuta", "Ogbomoso", "Oyo", "Osogbo", "Ile-Ife", "Ijebu-Ode"],
     faqs: [
       {
         question: "Do you offer wedding car rental in Lagos?",
@@ -539,6 +540,16 @@ export const LANDING_PAGES: LandingPage[] = [
         question: "Do you provide buses for wedding guests?",
         answer:
           "Yes. We have minibuses (7 to 14 passengers) and buses for moving guests between the ceremony and reception.",
+      },
+      {
+        question: "How early should I book a wedding car in Lagos?",
+        answer:
+          "Book as soon as your date and venues are fixed. Weekends in December and Easter are busy in Lagos, so a few weeks ahead is best if you need several cars or buses. Last-minute requests are welcome too: message us on WhatsApp and we will tell you what is free.",
+      },
+      {
+        question: "Can the car and driver stay with us for the whole day?",
+        answer:
+          "Yes. You can hire the car and driver by the hour or for the full day, so they wait at the venue and take the couple or family to the reception and home afterwards. Tell us the programme when you book.",
       },
     ],
     related: ["/car-hire-ibadan", "/car-hire-lagos", "/chauffeur-service", "/interstate-car-hire-nigeria"],
