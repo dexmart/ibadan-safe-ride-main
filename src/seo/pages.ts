@@ -58,6 +58,7 @@ export const LANDING_PAGES: LandingPage[] = [
       "We cover the Lagos mainland and island, including Ikeja, Lekki, Victoria Island, Ikoyi, Ajah, Surulere and Yaba, and we run daily trips between Lagos and Ibadan. Our drivers are courteous, background-checked and used to Lagos traffic.",
       "Every car hire in Lagos comes with a driver, so you never have to deal with parking, fuel queues or finding your way. Tell us your pickup point, stops and times on WhatsApp and we send a clear quote before you book.",
       "Our car rental in Lagos, Nigeria works for people who live here and for visitors flying in from abroad or from other states. Rent by the hour for a few errands, by the day for meetings across the island and mainland, or for several days if you are in town for a wedding or a work trip. For VIP guests we have Toyota Prado SUVs and Camry sedans for luxury car rental in Lagos.",
+      "Lagos traffic is the main thing to plan around. A trip from Ikeja to Lekki or Victoria Island can take under an hour early in the morning and two hours or more at rush hour, so your driver picks the route (Third Mainland Bridge, Eko Bridge or the Lekki-Ikoyi link) and the leaving time with you. With car hire in Lagos, Nigeria the car waits for you between stops, so one booking can cover a meeting in VI, lunch in Ikoyi and a drop-off back on the mainland.",
     ],
     image: "prado-black",
     imageAlt: "Black Toyota Prado SUV for car rental in Lagos with a driver",
@@ -121,6 +122,16 @@ export const LANDING_PAGES: LandingPage[] = [
         question: "Can you pick me up from Murtala Muhammed Airport?",
         answer:
           "Yes. We do meet-and-greet pickups at Murtala Muhammed International Airport (MMIA), Ikeja, for local and international arrivals, then drive you anywhere in Lagos or on to Ibadan. Send your flight number on WhatsApp when you book.",
+      },
+      {
+        question: "How long does it take to drive between the Lagos mainland and the island?",
+        answer:
+          "It depends on the time of day. Ikeja to Victoria Island or Lekki can take under an hour early in the morning or late at night, and two hours or more at rush hour. When you book, tell us your first appointment and we suggest a pickup time that gets you there on time.",
+      },
+      {
+        question: "Is car hire in Lagos available at night and on weekends?",
+        answer:
+          "Yes. We run 24/7, including weekends and public holidays, for late airport pickups, evening events and early starts. Book ahead on WhatsApp for very early or late trips so we can confirm a driver.",
       },
       {
         question: "How do I book car hire in Lagos?",
@@ -194,17 +205,18 @@ export const LANDING_PAGES: LandingPage[] = [
     kind: "service",
     path: "/lagos-airport-transfer",
     navLabel: "Lagos Airport Transfer",
-    title: "Lagos Airport Transfer (MMIA) to Ibadan & Lagos | Safety Plus",
+    title: "Lagos Airport Transfer and Car Hire at MMIA | Safety Plus",
     description:
-      "Lagos airport (MMIA) pickups and drop-offs, with transfers to Ibadan, Abeokuta and anywhere in Lagos. Flight tracking, 24/7. Call 0816 588 4235.",
-    h1: "Lagos Airport Transfers to Ibadan and Across Lagos",
+      "Lagos airport transfer and car hire with a driver at MMIA, Ikeja: rides to Lekki, VI, Ikoyi, Ibadan and Abeokuta. Flight tracking, 24/7. Call 0816 588 4235.",
+    h1: "Lagos Airport Transfer and Car Hire at MMIA, Ikeja",
     eyebrow: "Murtala Muhammed International Airport, Ikeja",
     intro: [
       "Landing in Lagos and heading to Ibadan, Abeokuta or somewhere in Lagos? Safety Plus Car Hire picks you up at Murtala Muhammed International Airport (MMIA) in Ikeja, international or domestic terminal, and drives you straight to your door.",
       "We track your flight, so your driver is waiting even if you land early or late. Our vehicles are clean, air-conditioned and roomy enough for your luggage. We also handle drop-offs to MMIA from Ibadan and anywhere in Lagos, timed so you never miss a flight.",
+      "Need more than a single ride? Our car hire at Lagos airport lets you keep the car and driver after pickup, by the hour or for the whole day, so you can check in at your hotel, go to a meeting on the island and still be dropped back at the airport. Send your flight number and plans on WhatsApp and we quote before you book.",
     ],
     image: "corolla",
-    imageAlt: "Toyota Corolla used for Lagos airport transfers",
+    imageAlt: "Toyota Corolla for Lagos airport transfer and car hire at MMIA",
     serviceType: "Airport transfer",
     areaServed: ["Lagos", "Ikeja", "Ibadan", "Abeokuta", "Ogun State", "Oyo State"],
     highlights: [
@@ -239,6 +251,16 @@ export const LANDING_PAGES: LandingPage[] = [
         question: "Can you take me from Ibadan to Lagos airport for an early flight?",
         answer:
           "Yes. We run 24/7 and plan the departure time around your flight and expected traffic on the Lagos–Ibadan Expressway.",
+      },
+      {
+        question: "How long is the drive from Lagos airport to Lekki or Victoria Island?",
+        answer:
+          "From MMIA to Victoria Island, Ikoyi or Lekki Phase 1 usually takes about 45 minutes to 2 hours, depending on the time of day and traffic. Your driver picks the fastest route on the day.",
+      },
+      {
+        question: "Can I hire a car with a driver at Lagos airport for the whole day?",
+        answer:
+          "Yes. After your airport pickup you can keep the car and driver by the hour or for the full day for meetings, hotel check-in and errands around Lagos. Tell us your plans on WhatsApp and we quote before you book.",
       },
     ],
     related: ["/lagos-to-ibadan-car-hire", "/ibadan-airport-transfer", "/car-hire-lagos", "/corporate-car-hire"],
