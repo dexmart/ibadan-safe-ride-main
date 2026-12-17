@@ -1,4 +1,5 @@
 import type { Faq } from "./pages";
+import { RATES_TEXT } from "./site";
 
 // Top-level pages (Services, Fleet, Pricing, About, Contact).
 // Used by the pages themselves, the prerender script, sitemap.xml and llms.txt.
@@ -50,7 +51,7 @@ export const INFO_PAGES: Record<"services" | "fleet" | "pricing" | "about" | "co
     navLabel: "Our Fleet",
     title: "Our Fleet: Sedans, Prado SUVs & Buses | Safety Plus",
     description:
-      "See the Safety Plus fleet: Toyota Corolla and Camry sedans, Toyota Prado SUVs, minibuses and buses, each with a driver, air-conditioning and hourly rates.",
+      "See the Safety Plus fleet: Toyota Corolla and Camry sedans, Toyota Prado SUVs, Hummer buses and larger buses, each with a driver, air-conditioning and daily rates.",
     h1: "Our fleet: sedans, SUVs and buses with a driver",
     intro:
       "Real cars from our own fleet, cleaned and checked before every trip. Every vehicle is air-conditioned, insured and comes with a professional driver.",
@@ -58,7 +59,7 @@ export const INFO_PAGES: Record<"services" | "fleet" | "pricing" | "about" | "co
       {
         question: "What cars do you have?",
         answer:
-          "Toyota Corolla and Camry sedans for up to 4 passengers, Toyota Prado SUVs for up to 6, minibuses for 7 to 14 passengers and larger buses for groups.",
+          "Toyota Corolla and Camry sedans for up to 4 passengers, Toyota Prado SUVs for up to 6, Hummer buses for 7 to 14 passengers and larger buses for groups.",
       },
       {
         question: "Can I choose a specific car model?",
@@ -81,7 +82,7 @@ export const INFO_PAGES: Record<"services" | "fleet" | "pricing" | "about" | "co
     navLabel: "Pricing",
     title: "Car Rental Prices in Lagos & Ibadan (2026) | Safety Plus",
     description:
-      "Car rental with driver prices in Lagos and Ibadan: hourly and per-km rates for sedans, Prado SUVs and buses, plus a free price calculator.",
+      "Car rental with driver prices in Lagos and Ibadan: daily rates for sedans, Prado SUVs and Hummer buses, plus a free price calculator.",
     h1: "Car rental prices in Lagos and Ibadan",
     intro:
       "Clear starting rates for every vehicle, so you know roughly what a trip costs before you call. We always confirm the full price before you book.",
@@ -89,17 +90,17 @@ export const INFO_PAGES: Record<"services" | "fleet" | "pricing" | "about" | "co
       {
         question: "How much is car rental in Lagos per day?",
         answer:
-          "It depends on how many hours you need the car and how far you go. As a guide, a sedan with driver is about ₦7,500 an hour and an SUV about ₦3,500 an hour, plus distance. Send your route and times on WhatsApp and we give you a fixed price for the day before you book.",
+          `${RATES_TEXT} Send your route and dates on WhatsApp and we confirm the full price before you book.`,
       },
       {
         question: "How much does a car with driver from Lagos to Ibadan cost?",
         answer:
-          "Lagos to Ibadan is about 130 km. At our estimated sedan rate of ₦200 per km, the distance part is about ₦26,000 one way, plus time. SUVs cost more. Send your pickup and drop-off addresses and we confirm an exact price.",
+          `${RATES_TEXT} For a one-way Lagos to Ibadan trip, send your pickup and drop-off addresses on WhatsApp and we confirm the exact price.`,
       },
       {
         question: "What affects the price?",
         answer:
-          "The vehicle type, the distance, how long you keep the car and driver, waiting time, and whether the trip is one-way or a return.",
+          "The vehicle type, the number of days you keep the car and driver, your route, and whether the trip is one-way or a return.",
       },
       {
         question: "How can I pay?",

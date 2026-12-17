@@ -2,6 +2,8 @@
 // prerendered route (see scripts/prerender.mjs), an entry in sitemap.xml and
 // a line in llms.txt.
 
+import { RATES_TEXT } from "./site";
+
 export type Faq = { question: string; answer: string };
 
 export type LandingPage = {
@@ -91,7 +93,7 @@ export const LANDING_PAGES: LandingPage[] = [
       {
         question: "How much is car rental in Lagos per day?",
         answer:
-          "It depends on how many hours you need the car and how far you go. As a guide, a sedan with driver is about ₦7,500 an hour and an SUV about ₦3,500 an hour, plus distance. Send your route and times on WhatsApp and we give you a fixed price for the day before you book.",
+          `${RATES_TEXT} Send your route and dates on WhatsApp and we confirm the full price before you book.`,
       },
       {
         question: "Do you have executive or luxury cars in Lagos?",
@@ -171,7 +173,7 @@ export const LANDING_PAGES: LandingPage[] = [
       {
         question: "How much does it cost to hire a car with a driver in Ibadan?",
         answer:
-          "Our estimated rates start from ₦200 per km or ₦7,500 per hour for a sedan, and ₦300 per km or ₦3,500 per hour for an SUV. Use the price calculator on our home page for an instant estimate, or message us on WhatsApp for an exact quote.",
+          `${RATES_TEXT} Use the price calculator on our home page for an instant estimate, or message us on WhatsApp for an exact quote.`,
       },
       {
         question: "Can I hire a car in Ibadan for a full day?",
@@ -347,7 +349,7 @@ export const LANDING_PAGES: LandingPage[] = [
       {
         question: "How much is a private car from Lagos to Ibadan?",
         answer:
-          "The price depends on the vehicle and your exact pickup and drop-off points. Our estimated rates start from ₦200 per km for a sedan. Message us on WhatsApp for an exact quote.",
+          `${RATES_TEXT} For a one-way trip, message us on WhatsApp with your pickup and drop-off points for an exact quote.`,
       },
       {
         question: "Can the driver wait and bring me back the same day?",
@@ -467,7 +469,7 @@ export const LANDING_PAGES: LandingPage[] = [
     intro: [
       "Need a car that looks the part? Safety Plus Car Hire offers luxury car rental in Lagos with a professional driver. We send a polished Toyota Prado SUV or Toyota Camry sedan for VIP guests, business visitors, weddings and special days.",
       "Every car is cleaned before each trip and comes with a well-presented, background-checked driver who knows Lagos traffic. We pick up across Ikoyi, Victoria Island, Lekki, Ikeja GRA and the rest of Lagos, and at MMIA airport.",
-      "Our luxury car rental in Lagos suits a visiting executive with a day of meetings in Victoria Island, a family flying in for a wedding, a guest of honour at an event, or anyone who wants a quiet, comfortable ride across the city. You can book by the hour, for a full day or for several days.",
+      "Our luxury car rental in Lagos suits a visiting executive with a day of meetings in Victoria Island, a family flying in for a wedding, a guest of honour at an event, or anyone who wants a quiet, comfortable ride across the city. You can book for a full day or for several days.",
       "Tell us the occasion, pickup point and times on WhatsApp and we send a clear quote before you book.",
     ],
     image: "prado-black",
@@ -501,7 +503,7 @@ export const LANDING_PAGES: LandingPage[] = [
       {
         question: "How much is luxury car rental in Lagos?",
         answer:
-          "It depends on the car, the hours and the distance. As a guide, a Toyota Prado SUV with driver is about ₦3,500 an hour and a sedan about ₦7,500 an hour, plus distance. Send your times and stops on WhatsApp and we give you a fixed price before you book.",
+          `${RATES_TEXT} Send your dates and stops on WhatsApp and we confirm the full price before you book.`,
       },
       {
         question: "Can a luxury car pick up my guest from Lagos airport?",
@@ -571,7 +573,7 @@ export const LANDING_PAGES: LandingPage[] = [
       {
         question: "Can the car and driver stay with us for the whole day?",
         answer:
-          "Yes. You can hire the car and driver by the hour or for the full day, so they wait at the venue and take the couple or family to the reception and home afterwards. Tell us the programme when you book.",
+          "Yes. You can hire the car and driver for the full day, so they wait at the venue and take the couple or family to the reception and home afterwards. Tell us the programme when you book.",
       },
     ],
     related: ["/car-hire-ibadan", "/car-hire-lagos", "/chauffeur-service", "/interstate-car-hire-nigeria"],

@@ -1,7 +1,7 @@
 import InfoLayout from "@/components/InfoLayout";
 import BookingForm from "@/components/BookingForm";
 import { INFO_PAGES } from "@/seo/infoPages";
-import { SITE, absoluteUrl } from "@/seo/site";
+import { BUS_RATE, SEDAN_RATE, SUV_RATE, absoluteUrl, naira } from "@/seo/site";
 import hero from "@/assets/tush/prado-black.jpg";
 import sedan from "@/assets/tush/camry.jpg";
 import sedan2 from "@/assets/tush/corolla.jpg";
@@ -9,7 +9,6 @@ import suv from "@/assets/tush/prado-front.jpg";
 import bus from "@/assets/tush/bus.jpg";
 
 const page = INFO_PAGES.fleet;
-const naira = (n: number) => `₦${n.toLocaleString("en-NG")}`;
 
 const vehicles = [
   {
@@ -18,7 +17,7 @@ const vehicles = [
     seats: "Up to 4 passengers",
     bestFor: "Airport pickups, business meetings, Lagos to Ibadan for one or two people",
     images: [sedan, sedan2],
-    rate: SITE.rates[0],
+    rate: SEDAN_RATE,
   },
   {
     name: "Luxury SUVs",
@@ -26,23 +25,23 @@ const vehicles = [
     seats: "Up to 6 passengers",
     bestFor: "Families, VIP guests, weddings, long roads and extra luggage",
     images: [suv, hero],
-    rate: SITE.rates[1],
+    rate: SUV_RATE,
   },
   {
-    name: "Minibuses",
+    name: "Hummer buses",
     models: "Executive minibus",
     seats: "7 to 14 passengers",
     bestFor: "Staff transport, wedding guests, church and school groups",
     images: [bus],
-    rate: SITE.rates[2],
+    rate: BUS_RATE,
   },
   {
-    name: "Buses",
-    models: "Larger buses on request",
+    name: "Larger buses",
+    models: "On request",
     seats: "Large groups",
     bestFor: "Events, conferences and group interstate trips",
     images: [] as string[],
-    rate: SITE.rates[3],
+    rate: null,
   },
 ];
 
@@ -58,12 +57,14 @@ const FleetPage = () => (
         itemListElement: vehicles.map((v) => ({
           "@type": "Offer",
           itemOffered: { "@type": "Service", name: `${v.name} with driver (${v.models})` },
-          priceSpecification: {
-            "@type": "UnitPriceSpecification",
-            price: v.rate.perHour,
-            priceCurrency: "NGN",
-            unitText: "hour",
-          },
+          ...(v.rate && {
+            priceSpecification: {
+              "@type": "UnitPriceSpecification",
+              price: v.rate.perDay,
+              priceCurrency: "NGN",
+              unitText: "day",
+            },
+          }),
         })),
       },
     ]}
@@ -107,14 +108,20 @@ const FleetPage = () => (
                   <dd className="font-semibold text-right">{v.bestFor}</dd>
                 </div>
                 <div className="flex justify-between gap-6 py-4">
-                  <dt className="text-muted-foreground">From</dt>
-                  <dd className="font-display text-2xl font-black text-right">
-                    {naira(v.rate.perHour)}
-                    <span className="text-sm font-medium text-muted-foreground">/hr</span>
-                    <span className="block text-sm font-medium text-muted-foreground">
-                      or {naira(v.rate.perKm)} per km
-                    </span>
-                  </dd>
+                  <dt className="text-muted-foreground">Price</dt>
+                  {v.rate ? (
+                    <dd className="font-display text-2xl font-black text-right">
+                      {naira(v.rate.perDay)}
+                      <span className="text-sm font-medium text-muted-foreground">/day</span>
+                      {v.rate.perHour && (
+                        <span className="block text-sm font-medium text-muted-foreground">
+                          or {naira(v.rate.perHour)} per hour
+                        </span>
+                      )}
+                    </dd>
+                  ) : (
+                    <dd className="font-semibold text-right">Ask us on WhatsApp</dd>
+                  )}
                 </div>
               </dl>
             </div>

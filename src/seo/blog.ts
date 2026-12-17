@@ -3,6 +3,7 @@
 // [link text](/path) becomes an internal link.
 
 import type { Faq } from "./pages";
+import { BUS_RATE, RATES_TEXT, SEDAN_RATE, SUV_RATE, naira } from "./site";
 
 export type BlogBlock =
   | { type: "p"; text: string }
@@ -33,7 +34,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "Car rental in Lagos, Nigeria: with or without a driver, what it costs, the best cars for Lagos roads, areas covered and how to book. WhatsApp 0816 588 4235.",
     h1: "Car Rental in Lagos, Nigeria: What to Know Before You Book",
     datePublished: "2026-12-12",
-    dateModified: "2026-12-12",
+    dateModified: "2026-12-17",
     readingMinutes: 6,
     keywords: ["car rental in Lagos Nigeria", "car rental in Lagos", "car rental Lagos", "car hire Lagos", "rent a car in Lagos with driver", "Lagos car rental prices"],
     image: "camry",
@@ -44,7 +45,7 @@ export const BLOG_POSTS: BlogPost[] = [
       { type: "p", text: "Most people who rent a car in Lagos choose a car with a driver. A local driver knows the shortcuts, handles the traffic and waits while you go into meetings or shops, so you never look for parking. Self-drive is cheaper on paper, but you take on fuel, parking, insurance excess and the stress of driving in Lagos yourself." },
       { type: "p", text: "At Safety Plus Car Hire every rental comes with a professional, background-checked driver. You still choose the car, the stops and the hours." },
       { type: "h2", text: "How much does car rental in Lagos cost?" },
-      { type: "p", text: "The price depends on the car, how many hours you need it and how far you go. As a guide, a sedan with a driver is about ₦7,500 an hour and an SUV about ₦3,500 an hour, plus distance. See the full list on our [car rental prices](/car-rental-prices) page, or use the [price calculator](/#pricing) for a quick estimate. Send your route on WhatsApp and we confirm a fixed price before you book." },
+      { type: "p", text: `The price depends on the car and how many days you need it. ${RATES_TEXT} See the full list on our [car rental prices](/car-rental-prices) page, or use the [price calculator](/#pricing) for a quick estimate. Send your route on WhatsApp and we confirm a fixed price before you book.` },
       { type: "h2", text: "Which car should you rent in Lagos?" },
       { type: "ul", items: [
         "Sedan (Toyota Corolla or Camry): best for one to three people, errands and meetings around the city.",
@@ -81,7 +82,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         question: "How much is car rental in Lagos per day?",
         answer:
-          "It depends on the car, the hours and the distance. As a guide, a sedan with a driver is about ₦7,500 an hour and an SUV about ₦3,500 an hour, plus distance. Send your plan on WhatsApp for a fixed price for the day.",
+          `${RATES_TEXT} Send your plan on WhatsApp and we confirm the full price before you book.`,
       },
       {
         question: "Is self-drive car rental available in Lagos?",
@@ -103,7 +104,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "Lagos to Ibadan travel guide: distance, drive time, the expressway route, bus vs train vs private car, cost and tips. Book a car with driver 24/7.",
     h1: "Lagos to Ibadan: Distance, Travel Time, Route and the Best Way to Travel",
     datePublished: "2026-11-03",
-    dateModified: "2026-12-04",
+    dateModified: "2026-12-17",
     readingMinutes: 7,
     keywords: ["Lagos to Ibadan", "Lagos to Ibadan distance", "Lagos to Ibadan travel time", "Lagos to Ibadan car hire", "Lagos to Ibadan transport", "private car Lagos to Ibadan"],
     image: "prado-side",
@@ -130,7 +131,7 @@ export const BLOG_POSTS: BlogPost[] = [
         "Private car hire with a driver: door-to-door at the time you choose, with room for luggage and stops on request. This is the most comfortable and flexible option.",
       ] },
       { type: "h2", text: "What does private car hire from Lagos to Ibadan cost?" },
-      { type: "p", text: "The price depends on the vehicle, your exact pickup and drop-off points, and whether you need a one-way or return trip. Our estimated rates start from ₦200 per km for a sedan and ₦300 per km for an SUV. You can get an instant estimate with the [price calculator](/#pricing), or send us your route on WhatsApp for an exact quote." },
+      { type: "p", text: `The price depends on the vehicle, your exact pickup and drop-off points, and whether you need a one-way or return trip. ${RATES_TEXT} You can get an instant estimate for a full day with the [price calculator](/#pricing), or send us your route on WhatsApp for an exact quote.` },
       { type: "h2", text: "Tips for a smooth trip" },
       { type: "ul", items: [
         "Book at least 24 hours ahead, especially for weekends and holidays.",
@@ -237,10 +238,10 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: "car-hire-prices-lagos-ibadan",
     title: "Car Hire Prices in Lagos and Ibadan (2026 Guide)",
     description:
-      "What decides the price of car hire with a driver in Lagos and Ibadan: vehicle, distance, time and tolls, with estimated rates and tips.",
+      "What decides the price of car hire with a driver in Lagos and Ibadan: vehicle, number of days, route and tolls, with daily rates and tips.",
     h1: "Car Hire Prices in Lagos and Ibadan: What Affects the Cost",
     datePublished: "2026-11-03",
-    dateModified: "2026-11-03",
+    dateModified: "2026-12-17",
     readingMinutes: 4,
     keywords: ["car hire price Lagos", "car rental price Ibadan", "cost of hiring a car with driver in Nigeria"],
     image: "camry",
@@ -249,21 +250,20 @@ export const BLOG_POSTS: BlogPost[] = [
       { type: "p", text: "\"How much does it cost to hire a car with a driver?\" is the first question most customers ask. The honest answer is that it depends on a few clear factors. This guide explains them, so you know what to expect before you book." },
       { type: "h2", text: "What affects the price" },
       { type: "ul", items: [
-        "Vehicle type: a sedan costs less than an SUV, and a minibus or bus costs more again.",
-        "Distance: longer trips cost more, so intercity trips are usually priced by distance.",
-        "Time: city bookings for errands and meetings are often priced by the hour.",
-        "Waiting time: a driver who waits for you at a venue adds to the time.",
-        "Tolls and route: some Lagos routes have toll gates.",
+        "Vehicle type: a sedan costs less than a Prado SUV or a Hummer bus.",
+        "Number of days: you pay for each day you keep the car and driver.",
+        "Short bookings: you can hire a sedan by the hour for errands and meetings.",
+        "Route: tell us if the trip is inside one city or between cities.",
+        "Tolls: some Lagos routes have toll gates.",
         "Out-of-town and multi-day trips: ask how the driver's overnight stay is handled before you book.",
       ] },
-      { type: "h2", text: "Our estimated rates" },
+      { type: "h2", text: "Our daily rates" },
       { type: "ul", items: [
-        "Sedan (Toyota Corolla or Camry): ₦200 per km or ₦7,500 per hour.",
-        "SUV (Toyota Prado): ₦300 per km or ₦3,500 per hour.",
-        "Minibus: ₦400 per km or ₦5,000 per hour.",
-        "Bus: ₦500 per km or ₦6,500 per hour.",
+        `Sedan (Toyota Corolla or Camry): ${naira(SEDAN_RATE.perDay)} per day, or ${naira(SEDAN_RATE.perHour)} per hour.`,
+        `SUV (Toyota Prado): ${naira(SUV_RATE.perDay)} per day.`,
+        `Hummer bus (7 to 14 seats): ${naira(BUS_RATE.perDay)} per day.`,
       ] },
-      { type: "p", text: "For example, a 50 km trip in a sedan is estimated at ₦10,000 on the per-km rate. A 3-hour booking in an SUV is estimated at ₦10,500 on the hourly rate. Final prices can change with traffic, route and fuel costs, so we always confirm the price before your trip. Try the [price calculator](/#pricing) for your own route." },
+      { type: "p", text: `For example, a sedan for 3 hours is ${naira(SEDAN_RATE.perHour * 3)}, and a Prado for 2 days is ${naira(SUV_RATE.perDay * 2)}. Final prices can change with the route and fuel costs, so we always confirm the price before your trip. Try the [price calculator](/#pricing) for your own dates.` },
       { type: "h2", text: "How to save money" },
       { type: "ul", items: [
         "Book early, especially in December and around public holidays.",
@@ -277,12 +277,12 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         question: "How much does it cost to hire a car with a driver in Lagos?",
         answer:
-          "Safety Plus Car Hire estimates start from ₦200 per km or ₦7,500 per hour for a sedan, and ₦300 per km or ₦3,500 per hour for an SUV. The final price depends on route, time and traffic, and is confirmed before the trip.",
+          `${RATES_TEXT} We confirm the final price before the trip.`,
       },
       {
-        question: "Is it cheaper to hire a car by the hour or by distance?",
+        question: "Is it cheaper to hire a car by the hour or by the day?",
         answer:
-          "Hourly pricing suits city errands and meetings with stops. Distance pricing suits intercity trips such as Lagos to Ibadan. Ask for both and choose the lower one.",
+          `For a few hours, a sedan at ${naira(SEDAN_RATE.perHour)} per hour costs less. If you need the sedan for 11 hours or more, the day price of ${naira(SEDAN_RATE.perDay)} costs less. The Prado SUV and the Hummer bus are hired by the day.`,
       },
       {
         question: "Do car hire prices include the driver?",

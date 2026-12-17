@@ -2,11 +2,12 @@ import { Link } from "react-router-dom";
 import fleetPradoBlue from "@/assets/tush/prado-front.jpg";
 import fleetCamry from "@/assets/tush/camry.jpg";
 import fleetBus from "@/assets/tush/bus.jpg";
+import { BUS_RATE, SEDAN_RATE, SUV_RATE, naira } from "@/seo/site";
 
 const fleet = [
-  { image: fleetCamry, title: "Executive sedan", models: "Toyota Corolla, Camry", seats: "Up to 4", rate: "₦7,500", use: "Airport runs and business trips" },
-  { image: fleetPradoBlue, title: "Luxury SUV", models: "Toyota Prado", seats: "Up to 6", rate: "₦3,500", use: "Families, VIPs and long roads" },
-  { image: fleetBus, title: "Minibus & bus", models: "Executive minibus", seats: "7 to 14", rate: "₦5,000", use: "Weddings, teams and group travel" },
+  { image: fleetCamry, title: "Executive sedan", models: "Toyota Corolla, Camry", seats: "Up to 4", rate: SEDAN_RATE, use: "Airport runs and business trips" },
+  { image: fleetPradoBlue, title: "Luxury SUV", models: "Toyota Prado", seats: "Up to 6", rate: SUV_RATE, use: "Families, VIPs and long roads" },
+  { image: fleetBus, title: "Hummer bus", models: "Executive minibus", seats: "7 to 14", rate: BUS_RATE, use: "Weddings, teams and group travel" },
 ];
 
 const Fleet = () => {
@@ -17,7 +18,7 @@ const Fleet = () => {
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.02]">Our fleet</h2>
           <div className="max-w-md">
             <p className="text-lg text-muted-foreground mb-3">
-              Every car comes with a driver. Rates are per hour, before distance. Ask for a fixed trip price.
+              Every car comes with a driver. Prices are per day. You can also hire a sedan by the hour.
             </p>
             <Link to="/fleet" className="font-semibold underline underline-offset-4 mr-6">
               See the full fleet
@@ -48,10 +49,12 @@ const Fleet = () => {
                     <div className="font-semibold">{car.seats}</div>
                   </div>
                   <div className="text-right">
-                    <div className="text-xs text-muted-foreground">From</div>
+                    <div className="text-xs text-muted-foreground">
+                      {car.rate.perHour ? `or ${naira(car.rate.perHour)} per hour` : "With driver"}
+                    </div>
                     <div className="font-display text-2xl font-black">
-                      {car.rate}
-                      <span className="text-sm font-medium text-muted-foreground">/hr</span>
+                      {naira(car.rate.perDay)}
+                      <span className="text-sm font-medium text-muted-foreground">/day</span>
                     </div>
                   </div>
                 </div>

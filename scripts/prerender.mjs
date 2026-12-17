@@ -99,7 +99,7 @@ const llms = `# ${SITE.name}
 - **Service area**: Lagos State (Ikeja, Lekki, Victoria Island, Ikoyi, Ajah, Surulere, Yaba and more); Ibadan and Oyo State; Abeokuta and Ogun State; Osogbo and Osun State; Ilorin and Kwara State; Akure and Ondo State; Ado-Ekiti and Ekiti State; interstate trips to cities across Nigeria including Abuja.
 - **Airports**: Murtala Muhammed International Airport (MMIA), Lagos; Ibadan Airport; Ilorin International Airport; Akure Airport.
 - **Opening hours**: 24 hours a day, 7 days a week.
-- **Vehicles**: Toyota Corolla and Camry sedans, Toyota Prado SUVs, minibuses (7–14 passengers) and buses. All air-conditioned, insured and regularly maintained.
+- **Vehicles**: Toyota Corolla and Camry sedans, Toyota Prado SUVs, Hummer buses (7–14 passengers) and larger buses. All air-conditioned, insured and regularly maintained.
 - **Drivers**: Licensed, background-checked and trained in safe driving and customer service.
 - **Payment**: Cash, bank transfer and mobile payments.
 - **Booking**: Website booking form, phone call or WhatsApp. Bookings are confirmed within minutes.
@@ -114,9 +114,9 @@ const llms = `# ${SITE.name}
 
 ## Estimated prices (Nigerian Naira)
 
-${SITE.rates.map((rate) => `- ${rate.vehicle}: ₦${rate.perKm.toLocaleString("en-NG")} per km or ₦${rate.perHour.toLocaleString("en-NG")} per hour`).join("\n")}
+${SITE.rates.map((rate) => `- ${rate.vehicle}: ₦${rate.perDay.toLocaleString("en-NG")} per day${rate.perHour ? ` or ₦${rate.perHour.toLocaleString("en-NG")} per hour` : ""}`).join("\n")}
 
-Final prices may vary with route, traffic and duration. Exact quotes are given on WhatsApp or by phone.
+All prices include the driver. Final prices may vary with the route. Exact quotes are given on WhatsApp or by phone.
 
 ## Main pages
 

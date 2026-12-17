@@ -3,17 +3,16 @@ import InfoLayout from "@/components/InfoLayout";
 import PricingCalculator from "@/components/PricingCalculator";
 import BookingForm from "@/components/BookingForm";
 import { INFO_PAGES } from "@/seo/infoPages";
-import { SITE, absoluteUrl } from "@/seo/site";
+import { SITE, absoluteUrl, naira } from "@/seo/site";
 import hero from "@/assets/tush/prado-front.jpg";
 
 const page = INFO_PAGES.pricing;
-const naira = (n: number) => `₦${n.toLocaleString("en-NG")}`;
 
 const factors = [
-  ["Vehicle", "Sedans cost least, then Prado SUVs, minibuses and buses."],
-  ["Distance", "Charged per km for trips between cities, such as Lagos to Ibadan."],
-  ["Time", "Charged per hour when you keep the car and driver for errands, meetings or events."],
-  ["Waiting and returns", "Return trips and long waits are priced into your quote up front."],
+  ["Vehicle", "Sedans cost least. Prado SUVs and Hummer buses have the same day price."],
+  ["Number of days", "You pay for each day you keep the car and driver."],
+  ["Short bookings", "You can hire a sedan by the hour for errands and meetings."],
+  ["Route", "Tell us your route, one way or return, and we put everything in your quote up front."],
 ];
 
 const PricingPage = () => (
@@ -28,24 +27,28 @@ const PricingPage = () => (
         itemListElement: SITE.rates.flatMap((r) => [
           {
             "@type": "Offer",
-            itemOffered: { "@type": "Service", name: `${r.vehicle} with driver, hourly` },
+            itemOffered: { "@type": "Service", name: `${r.vehicle} with driver, per day` },
             priceSpecification: {
               "@type": "UnitPriceSpecification",
-              price: r.perHour,
+              price: r.perDay,
               priceCurrency: "NGN",
-              unitText: "hour",
+              unitText: "day",
             },
           },
-          {
-            "@type": "Offer",
-            itemOffered: { "@type": "Service", name: `${r.vehicle} with driver, per km` },
-            priceSpecification: {
-              "@type": "UnitPriceSpecification",
-              price: r.perKm,
-              priceCurrency: "NGN",
-              unitText: "km",
-            },
-          },
+          ...(r.perHour
+            ? [
+                {
+                  "@type": "Offer",
+                  itemOffered: { "@type": "Service", name: `${r.vehicle} with driver, per hour` },
+                  priceSpecification: {
+                    "@type": "UnitPriceSpecification",
+                    price: r.perHour,
+                    priceCurrency: "NGN",
+                    unitText: "hour",
+                  },
+                },
+              ]
+            : []),
         ]),
       },
     ]}
@@ -54,10 +57,10 @@ const PricingPage = () => (
     <section className="py-20 lg:py-28 bg-background">
       <div className="container mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-12">
         <div className="lg:col-span-5">
-          <h2 className="text-4xl sm:text-5xl font-black leading-[1.02] mb-6">Starting rates</h2>
+          <h2 className="text-4xl sm:text-5xl font-black leading-[1.02] mb-6">Daily rates</h2>
           <p className="text-lg text-muted-foreground mb-6">
-            Every rate includes the car and a professional driver. These are estimates. Your final price depends on
-            the route, traffic and how long you need the car.
+            Every price includes the car and a professional driver. We confirm the full price for your route before
+            you book.
           </p>
           <p className="text-muted-foreground">
             Not sure which car? See{" "}
@@ -72,16 +75,16 @@ const PricingPage = () => (
             <thead>
               <tr className="text-sm text-muted-foreground">
                 <th className="py-4 pr-4 font-medium">Vehicle</th>
-                <th className="py-4 px-4 font-medium text-right">Per hour</th>
-                <th className="py-4 pl-4 font-medium text-right">Per km</th>
+                <th className="py-4 px-4 font-medium text-right">Per day</th>
+                <th className="py-4 pl-4 font-medium text-right">Per hour</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border border-y border-border">
               {SITE.rates.map((r) => (
                 <tr key={r.vehicle}>
                   <td className="py-5 pr-4 font-semibold">{r.vehicle}</td>
-                  <td className="py-5 px-4 text-right font-display text-xl font-black">{naira(r.perHour)}</td>
-                  <td className="py-5 pl-4 text-right font-display text-xl font-black">{naira(r.perKm)}</td>
+                  <td className="py-5 px-4 text-right font-display text-xl font-black">{naira(r.perDay)}</td>
+                  <td className="py-5 pl-4 text-right font-display text-xl font-black">{r.perHour ? naira(r.perHour) : "–"}</td>
                 </tr>
               ))}
             </tbody>

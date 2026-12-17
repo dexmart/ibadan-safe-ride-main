@@ -5,7 +5,7 @@ import { CITY_PAGES } from "@/seo/pages";
 import heroImage from "@/assets/tush/prado-black.jpg";
 import ParallaxBg from "@/components/ParallaxBg";
 
-const VEHICLES = ["Sedan", "SUV (Prado)", "Minibus", "Bus"];
+const VEHICLES = ["Sedan", "SUV (Prado)", "Hummer bus", "Larger bus"];
 
 const Hero = () => {
   const [pickup, setPickup] = useState("");

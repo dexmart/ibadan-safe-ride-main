@@ -65,7 +65,7 @@ const BlogIndex = () => {
             </p>
             <p className="lg:col-span-2">
               New to car rental with a driver in Nigeria? Start with the Lagos to Ibadan guide for travel times and
-              costs, then read the price guide to see how vehicle type, distance and waiting time change a quote. For
+              costs, then read the price guide to see how the vehicle and the number of days change a quote. For
               flights into Lagos, the airport guide explains how a pre-booked pickup works and what to expect at
               arrivals.
             </p>

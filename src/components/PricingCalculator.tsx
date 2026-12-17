@@ -4,49 +4,41 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
+import { SITE, naira } from "@/seo/site";
+
+type Unit = "day" | "hour";
 
 const PricingCalculator = () => {
-  const [vehicleType, setVehicleType] = useState("");
-  const [distance, setDistance] = useState("");
-  const [duration, setDuration] = useState("");
-  const [estimatedPrice, setEstimatedPrice] = useState<number | null>(null);
+  const [vehicleId, setVehicleId] = useState("");
+  const [unit, setUnit] = useState<Unit>("day");
+  const [amount, setAmount] = useState("1");
 
-  const priceRates = {
-    sedan: { perKm: 200, perHour: 7500 },
-    suv: { perKm: 300, perHour: 3500 },
-    minibus: { perKm: 400, perHour: 5000 },
-    bus: { perKm: 500, perHour: 6500 },
-  };
+  const rate = SITE.rates.find((r) => r.id === vehicleId);
+  const byHour = unit === "hour" && Boolean(rate?.perHour);
+  const count = Math.max(0, Math.ceil(Number(amount) || 0));
 
-  const calculatePrice = () => {
-    if (!vehicleType || (!distance && !duration)) return;
+  // A long hourly booking never costs more than the same time at the day price.
+  const price = !rate
+    ? 0
+    : byHour && rate.perHour
+      ? Math.min(count * rate.perHour, Math.ceil(count / 24) * rate.perDay)
+      : count * rate.perDay;
 
-    const rates = priceRates[vehicleType as keyof typeof priceRates];
-    let price = 0;
+  const period = `${count} ${byHour ? "hour" : "day"}${count === 1 ? "" : "s"}`;
 
-    if (distance) {
-      price += parseFloat(distance) * rates.perKm;
-    }
-    if (duration) {
-      price += parseFloat(duration) * rates.perHour;
-    }
-
-    setEstimatedPrice(Math.round(price));
+  const chooseVehicle = (id: string) => {
+    setVehicleId(id);
+    if (!SITE.rates.find((r) => r.id === id)?.perHour) setUnit("day");
   };
 
   const bookWithEstimate = () => {
-    const vehicleLabel = vehicleType === "sedan" ? "Sedan" : 
-                        vehicleType === "suv" ? "SUV" : 
-                        vehicleType === "minibus" ? "Minibus" : "Bus";
-    
-    const message = `Hi! I'd like to book a ${vehicleLabel}.
+    const message = `Hi! I'd like to book a ${rate?.label}.
 
 Estimated details:
-Distance: ${distance || "N/A"} km
-Duration: ${duration || "N/A"} hours
-Estimated Price: ₦${estimatedPrice?.toLocaleString()}`;
-    
-    window.location.href = `https://wa.me/2348165884235?text=${encodeURIComponent(message)}`;
+Duration: ${period}
+Estimated Price: ${naira(price)}`;
+
+    window.location.href = `${SITE.whatsapp}?text=${encodeURIComponent(message)}`;
   };
 
   return (
@@ -57,7 +49,7 @@ Estimated Price: ₦${estimatedPrice?.toLocaleString()}`;
             What will it cost?
           </h2>
           <p className="text-lg text-muted-foreground max-w-md">
-            Pick a car and add your distance or hours for a rough price. We confirm the exact quote before you book.
+            Pick a car and the number of days. You can also hire a sedan by the hour. We confirm the exact price before you book.
           </p>
         </div>
 
@@ -65,61 +57,66 @@ Estimated Price: ₦${estimatedPrice?.toLocaleString()}`;
           <CardHeader>
             <CardTitle>Estimate Your Ride Cost</CardTitle>
             <CardDescription>
-              Select your vehicle type and trip details for a quick estimate
+              Choose your car and how long you need it
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
             <div className="space-y-2">
               <Label htmlFor="vehicle">Vehicle Type</Label>
-              <Select value={vehicleType} onValueChange={setVehicleType}>
+              <Select value={vehicleId} onValueChange={chooseVehicle}>
                 <SelectTrigger id="vehicle">
                   <SelectValue placeholder="Select vehicle type" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="sedan">Sedan (₦200/km, ₦7,500/hr)</SelectItem>
-                  <SelectItem value="suv">SUV (₦300/km, ₦3,500/hr)</SelectItem>
-                  <SelectItem value="minibus">Minibus (₦400/km, ₦5,000/hr)</SelectItem>
-                  <SelectItem value="bus">Bus (₦500/km, ₦6,500/hr)</SelectItem>
+                  {SITE.rates.map((r) => (
+                    <SelectItem key={r.id} value={r.id}>
+                      {r.label} ({naira(r.perDay)}/day{r.perHour ? `, ${naira(r.perHour)}/hr` : ""})
+                    </SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
             </div>
 
             <div className="grid sm:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="distance">Distance (km)</Label>
-                <Input
-                  id="distance"
-                  type="number"
-                  placeholder="e.g., 50"
-                  value={distance}
-                  onChange={(e) => setDistance(e.target.value)}
-                />
+                <Label htmlFor="unit">Hire by</Label>
+                <Select value={byHour ? "hour" : "day"} onValueChange={(value) => setUnit(value as Unit)}>
+                  <SelectTrigger id="unit">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="day">Day</SelectItem>
+                    <SelectItem value="hour" disabled={Boolean(rate) && !rate?.perHour}>
+                      Hour (sedan only)
+                    </SelectItem>
+                  </SelectContent>
+                </Select>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="duration">Duration (hours)</Label>
+                <Label htmlFor="amount">{byHour ? "Number of hours" : "Number of days"}</Label>
                 <Input
-                  id="duration"
+                  id="amount"
                   type="number"
-                  placeholder="e.g., 3"
-                  value={duration}
-                  onChange={(e) => setDuration(e.target.value)}
+                  min={1}
+                  step={1}
+                  inputMode="numeric"
+                  value={amount}
+                  onChange={(e) => setAmount(e.target.value)}
                 />
               </div>
             </div>
 
-            <Button onClick={calculatePrice} className="w-full h-12" variant="cta">
-              Calculate Estimate
-            </Button>
-
-            {estimatedPrice !== null && (
+            {price > 0 && (
               <div className="mt-6 p-6 bg-ink text-primary-foreground rounded-xl space-y-4">
                 <div className="text-center">
-                  <p className="text-sm text-primary-foreground/60 mb-2">Estimated price</p>
+                  <p className="text-sm text-primary-foreground/60 mb-2">
+                    {rate?.label} with driver, {period}
+                  </p>
                   <p className="font-display text-5xl font-black text-accent">
-                    ₦{estimatedPrice.toLocaleString()}
+                    {naira(price)}
                   </p>
                   <p className="text-xs text-primary-foreground/60 mt-2">
-                    *Final price may vary based on actual conditions
+                    We confirm the final price for your route before you book
                   </p>
                 </div>
                 <Button onClick={bookWithEstimate} variant="hero" className="w-full h-12">

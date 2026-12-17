@@ -24,14 +24,21 @@ export const SITE = {
   googleMapsUrl:
     "https://www.google.com/search?hl=en-GB&gl=ng&kgmid=/g/11mv4ly7y5&q=Safety+plus+car+hire+services",
   ogImage: "/og-image.jpg",
-  // Estimated rates, kept in sync with the price calculator.
+  // The one place for prices. The fleet, calculator, prices page, FAQs, blog and
+  // llms.txt all read from here. perHour is null when a car is hired by the day only.
   rates: [
-    { vehicle: "Sedan (e.g. Toyota Corolla, Camry)", perKm: 200, perHour: 7500 },
-    { vehicle: "SUV (e.g. Toyota Prado)", perKm: 300, perHour: 3500 },
-    { vehicle: "Minibus", perKm: 400, perHour: 5000 },
-    { vehicle: "Bus", perKm: 500, perHour: 6500 },
+    { id: "sedan", label: "Sedan", vehicle: "Sedan (Toyota Corolla, Camry)", perDay: 80000, perHour: 7500 },
+    { id: "suv", label: "Prado SUV", vehicle: "SUV (Toyota Prado)", perDay: 200000, perHour: null },
+    { id: "bus", label: "Hummer bus", vehicle: "Hummer bus (7 to 14 seats)", perDay: 200000, perHour: null },
   ],
 } as const;
 
 export const absoluteUrl = (path = "/") =>
   `${SITE.url}${path === "/" ? "/" : path}`;
+
+export const naira = (amount: number) => `₦${amount.toLocaleString("en-NG")}`;
+
+export const [SEDAN_RATE, SUV_RATE, BUS_RATE] = SITE.rates;
+
+// Price sentence used in FAQs, landing pages and blog posts.
+export const RATES_TEXT = `A sedan (Toyota Corolla or Camry) with driver is ${naira(SEDAN_RATE.perDay)} per day or ${naira(SEDAN_RATE.perHour)} per hour. A Toyota Prado SUV is ${naira(SUV_RATE.perDay)} per day and a Hummer bus is ${naira(BUS_RATE.perDay)} per day.`;

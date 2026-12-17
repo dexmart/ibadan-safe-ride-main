@@ -1,4 +1,5 @@
 import type { Faq } from "./pages";
+import { RATES_TEXT } from "./site";
 
 // Home page FAQs. Rendered in the FAQ section and as FAQPage structured data.
 export const HOME_FAQS: Faq[] = [
@@ -25,7 +26,7 @@ export const HOME_FAQS: Faq[] = [
   {
     question: "How much is car rental in Ibadan per day?",
     answer:
-      "It depends on how many hours you need the car and how far you go. As a guide, a sedan with driver is about ₦7,500 an hour and an SUV about ₦3,500 an hour, plus distance. Send your route and times on WhatsApp and we give you a fixed price for the day before you book.",
+      `${RATES_TEXT} Send your route and dates on WhatsApp and we confirm the full price before you book.`,
   },
   {
     question: "Are your vehicles air-conditioned?",
@@ -55,12 +56,12 @@ export const HOME_FAQS: Faq[] = [
   {
     question: "How much does car hire cost?",
     answer:
-      "Estimated rates start from ₦200 per km or ₦7,500 per hour for a sedan, ₦300 per km or ₦3,500 per hour for an SUV, ₦400 per km or ₦5,000 per hour for a minibus and ₦500 per km or ₦6,500 per hour for a bus. Use the price calculator for an instant estimate. Final prices may vary.",
+      `${RATES_TEXT} Use the price calculator for an instant estimate. We confirm the full price before you book.`,
   },
   {
     question: "How much is car rental in Lagos per day?",
     answer:
-      "It depends on how many hours you need the car and how far you go. As a guide, a sedan with driver is about ₦7,500 an hour and an SUV about ₦3,500 an hour, plus distance. Send your route and times on WhatsApp and we give you a fixed price for the day before you book.",
+      `${RATES_TEXT} Send your route and dates on WhatsApp and we confirm the full price before you book.`,
   },
   {
     question: "What payment methods do you accept?",
