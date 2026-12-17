@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
-import fleetPradoBlue from "@/assets/tush/prado-front.jpg";
-import fleetCamry from "@/assets/tush/camry.jpg";
-import fleetBus from "@/assets/tush/bus.jpg";
+import fleetPradoBlue from "@/assets/fleet/prado-front.webp";
+import fleetCamry from "@/assets/fleet/camry-gold.webp";
+import fleetBus from "@/assets/fleet/hummer-bus.webp";
 import { BUS_RATE, SEDAN_RATE, SUV_RATE, naira } from "@/seo/site";
 
 const fleet = [
@@ -32,7 +32,7 @@ const Fleet = () => {
         <div className="grid md:grid-cols-3 gap-5">
           {fleet.map((car) => (
             <article key={car.title} className="group rounded-2xl bg-card ring-1 ring-border overflow-hidden flex flex-col">
-              <div className="aspect-[4/3] overflow-hidden">
+              <div className="aspect-[16/9] overflow-hidden">
                 <img
                   src={car.image}
                   alt={`${car.title} (${car.models}) for hire in Ibadan and Lagos`}

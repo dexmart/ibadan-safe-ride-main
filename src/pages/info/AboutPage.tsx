@@ -6,7 +6,7 @@ import AreasServed from "@/components/AreasServed";
 import BookingForm from "@/components/BookingForm";
 import { INFO_PAGES } from "@/seo/infoPages";
 import { SITE, absoluteUrl } from "@/seo/site";
-import hero from "@/assets/tush/prado-side.jpg";
+import hero from "@/assets/fleet/prado-side.webp";
 
 const page = INFO_PAGES.about;
 

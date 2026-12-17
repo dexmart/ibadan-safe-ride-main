@@ -1,11 +1,11 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
-import airport from "@/assets/tush/prado-front.jpg";
-import lagosIbadan from "@/assets/tush/prado-side.jpg";
-import corporate from "@/assets/tush/prado-black.jpg";
-import wedding from "@/assets/tush/camry.jpg";
-import chauffeur from "@/assets/tush/corolla.jpg";
-import interstate from "@/assets/tush/bus.jpg";
+import airport from "@/assets/fleet/camry-gold.webp";
+import lagosIbadan from "@/assets/fleet/prado-side.webp";
+import corporate from "@/assets/fleet/camry-black.webp";
+import wedding from "@/assets/fleet/prado-front.webp";
+import chauffeur from "@/assets/fleet/prado-detail.webp";
+import interstate from "@/assets/fleet/hummer-bus.webp";
 
 const services = [
   { image: airport, title: "Airport transfers", text: "Meet-and-greet at Lagos MMIA, Ibadan, Ilorin and Akure airports. We track your flight.", to: "/lagos-airport-transfer" },
@@ -41,7 +41,7 @@ const Services = () => {
               to={s.to}
               className="group rounded-[1.5rem] bg-card ring-1 ring-border overflow-hidden flex flex-col hover:ring-ink transition-shadow"
             >
-              <div className="aspect-[4/3] overflow-hidden">
+              <div className="aspect-[16/9] overflow-hidden">
                 <img
                   src={s.image}
                   alt={`${s.title} with Safety Plus Car Hire`}

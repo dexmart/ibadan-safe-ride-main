@@ -7,7 +7,7 @@ import { CITY_PAGES, SERVICE_PAGES, type LandingPage } from "@/seo/pages";
 import { PAGE_IMAGES } from "@/lib/pageImages";
 import { serviceSchema } from "@/seo/schema";
 import { absoluteUrl } from "@/seo/site";
-import hero from "@/assets/tush/prado-side.jpg";
+import hero from "@/assets/fleet/hummer-bus.webp";
 
 const page = INFO_PAGES.services;
 
@@ -16,7 +16,7 @@ const PageCard = ({ item }: { item: LandingPage }) => (
     to={item.path}
     className="group rounded-[1.5rem] bg-card ring-1 ring-border overflow-hidden flex flex-col hover:ring-ink transition-shadow"
   >
-    <div className="aspect-[16/10] overflow-hidden">
+    <div className="aspect-[16/9] overflow-hidden">
       <img
         src={PAGE_IMAGES[item.image]}
         alt={item.imageAlt}

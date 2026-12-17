@@ -15,7 +15,7 @@ export type LandingPage = {
   h1: string;
   eyebrow: string;
   intro: string[];
-  image: "prado-black" | "prado-blue" | "prado-side" | "camry" | "corolla" | "bus" | "interior";
+  image: "prado-black" | "prado-blue" | "prado-side" | "camry" | "camry-black" | "bus" | "interior";
   imageAlt: string;
   serviceType: string;
   areaServed: string[];
@@ -217,8 +217,8 @@ export const LANDING_PAGES: LandingPage[] = [
       "We track your flight, so your driver is waiting even if you land early or late. Our vehicles are clean, air-conditioned and roomy enough for your luggage. We also handle drop-offs to MMIA from Ibadan and anywhere in Lagos, timed so you never miss a flight.",
       "Need more than a single ride? Our car hire at Lagos airport lets you keep the car and driver after pickup, by the hour or for the whole day, so you can check in at your hotel, go to a meeting on the island and still be dropped back at the airport. Send your flight number and plans on WhatsApp and we quote before you book.",
     ],
-    image: "corolla",
-    imageAlt: "Toyota Corolla for Lagos airport transfer and car hire at MMIA",
+    image: "camry-black",
+    imageAlt: "Black Toyota Camry for Lagos airport transfer and car hire at MMIA",
     serviceType: "Airport transfer",
     areaServed: ["Lagos", "Ikeja", "Ibadan", "Abeokuta", "Ogun State", "Oyo State"],
     highlights: [
@@ -393,7 +393,7 @@ export const LANDING_PAGES: LandingPage[] = [
       "Every chauffeur is licensed, background-checked and trained in safe driving and customer service. Book by the hour, by the day or for a longer engagement.",
     ],
     image: "interior",
-    imageAlt: "Clean car interior for chauffeur service",
+    imageAlt: "Black Toyota Prado for chauffeur service",
     serviceType: "Chauffeur service",
     areaServed: ["Ibadan", "Lagos", "Oyo State", "Lagos State"],
     highlights: [
@@ -822,8 +822,8 @@ export const LANDING_PAGES: LandingPage[] = [
       "Safety Plus Car Hire serves Ado-Ekiti and the towns of Ekiti State. Hire a clean, air-conditioned car with a professional driver for visits home, family events, business or travel.",
       "We run private trips from Ekiti to Akure, Osogbo, Ibadan and Lagos, including Lagos airport (MMIA). Book by the hour, by the day or for several days.",
     ],
-    image: "corolla",
-    imageAlt: "Toyota Corolla for car hire in Ado-Ekiti",
+    image: "camry-black",
+    imageAlt: "Black Toyota Camry for car hire in Ado-Ekiti",
     serviceType: "Car hire with driver",
     areaServed: ["Ado-Ekiti", "Ekiti State"],
     highlights: [

@@ -54,7 +54,7 @@ export const INFO_PAGES: Record<"services" | "fleet" | "pricing" | "about" | "co
       "See the Safety Plus fleet: Toyota Corolla and Camry sedans, Toyota Prado SUVs, Hummer buses and larger buses, each with a driver, air-conditioning and daily rates.",
     h1: "Our fleet: sedans, SUVs and buses with a driver",
     intro:
-      "Real cars from our own fleet, cleaned and checked before every trip. Every vehicle is air-conditioned, insured and comes with a professional driver.",
+      "A well-kept fleet, cleaned and checked before every trip. Every vehicle is air-conditioned, insured and comes with a professional driver.",
     faqs: [
       {
         question: "What cars do you have?",

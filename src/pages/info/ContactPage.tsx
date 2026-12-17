@@ -3,7 +3,7 @@ import Contact from "@/components/Contact";
 import BookingForm from "@/components/BookingForm";
 import { INFO_PAGES } from "@/seo/infoPages";
 import { SITE, absoluteUrl } from "@/seo/site";
-import hero from "@/assets/tush/prado-black.jpg";
+import hero from "@/assets/fleet/prado-front.webp";
 
 const page = INFO_PAGES.contact;
 

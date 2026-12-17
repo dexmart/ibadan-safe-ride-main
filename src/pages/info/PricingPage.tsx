@@ -4,7 +4,7 @@ import PricingCalculator from "@/components/PricingCalculator";
 import BookingForm from "@/components/BookingForm";
 import { INFO_PAGES } from "@/seo/infoPages";
 import { SITE, absoluteUrl, naira } from "@/seo/site";
-import hero from "@/assets/tush/prado-front.jpg";
+import hero from "@/assets/fleet/camry-black.webp";
 
 const page = INFO_PAGES.pricing;
 

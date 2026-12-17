@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Phone, Star, ArrowRight } from "lucide-react";
 import { CITY_PAGES } from "@/seo/pages";
-import heroImage from "@/assets/tush/prado-black.jpg";
+import heroImage from "@/assets/fleet/prado-front.webp";
 import ParallaxBg from "@/components/ParallaxBg";
 
 const VEHICLES = ["Sedan", "SUV (Prado)", "Hummer bus", "Larger bus"];

@@ -19,7 +19,7 @@ export type BlogPost = {
   dateModified: string;
   readingMinutes: number;
   keywords: string[];
-  image: "prado-black" | "prado-blue" | "prado-side" | "camry" | "corolla" | "bus" | "interior";
+  image: "prado-black" | "prado-blue" | "prado-side" | "camry" | "camry-black" | "bus" | "interior";
   imageAlt: string;
   body: BlogBlock[];
   faqs: Faq[];
@@ -181,8 +181,8 @@ export const BLOG_POSTS: BlogPost[] = [
     dateModified: "2026-11-03",
     readingMinutes: 5,
     keywords: ["Lagos airport to Ibadan", "MMIA airport pickup", "Lagos airport transfer to Abeokuta"],
-    image: "corolla",
-    imageAlt: "Toyota Corolla for a Lagos airport pickup",
+    image: "camry-black",
+    imageAlt: "Black Toyota Camry for a Lagos airport pickup",
     body: [
       { type: "p", text: "Murtala Muhammed International Airport (MMIA) in Ikeja is the main airport for Lagos and the South-West. Many travellers who land there are not staying in Lagos. They are going on to Ibadan, Abeokuta, Osogbo, Ilorin, Akure or Ekiti. This guide explains how to make that trip safely and without stress." },
       { type: "h2", text: "Your transport options from MMIA" },

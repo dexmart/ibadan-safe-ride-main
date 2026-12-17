@@ -1,5 +1,5 @@
-import aboutImage from "@/assets/tush/prado-side.jpg";
-import interiorImage from "@/assets/tush/prado-black.jpg";
+import aboutImage from "@/assets/fleet/prado-front.webp";
+import interiorImage from "@/assets/fleet/prado-detail.webp";
 
 const promises = [
   ["Vetted drivers", "Courteous, background-checked and on time, with local knowledge of every route we drive."],
@@ -44,11 +44,11 @@ const About = () => {
               src={aboutImage}
               alt="Clean Toyota Prado SUV for hire in Ibadan"
               loading="lazy"
-              className="col-span-2 rounded-[1.5rem] w-full aspect-[4/3] object-cover"
+              className="col-span-2 rounded-[1.5rem] w-full aspect-[16/9] object-cover"
             />
             <img
               src={interiorImage}
-              alt="Black Toyota Prado from the Safety Plus fleet"
+              alt="Black Toyota Prado for hire with a driver"
               loading="lazy"
               className="rounded-[1.5rem] w-full aspect-[4/3] object-cover"
             />

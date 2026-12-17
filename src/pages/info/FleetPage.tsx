@@ -2,11 +2,12 @@ import InfoLayout from "@/components/InfoLayout";
 import BookingForm from "@/components/BookingForm";
 import { INFO_PAGES } from "@/seo/infoPages";
 import { BUS_RATE, SEDAN_RATE, SUV_RATE, absoluteUrl, naira } from "@/seo/site";
-import hero from "@/assets/tush/prado-black.jpg";
-import sedan from "@/assets/tush/camry.jpg";
-import sedan2 from "@/assets/tush/corolla.jpg";
-import suv from "@/assets/tush/prado-front.jpg";
-import bus from "@/assets/tush/bus.jpg";
+import hero from "@/assets/fleet/prado-side.webp";
+import sedan from "@/assets/fleet/camry-gold.webp";
+import sedan2 from "@/assets/fleet/camry-black.webp";
+import suv from "@/assets/fleet/prado-front.webp";
+import bus from "@/assets/fleet/hummer-bus.webp";
+import coach from "@/assets/fleet/coach.webp";
 
 const page = INFO_PAGES.fleet;
 
@@ -40,7 +41,7 @@ const vehicles = [
     models: "On request",
     seats: "Large groups",
     bestFor: "Events, conferences and group interstate trips",
-    images: [] as string[],
+    images: [coach],
     rate: null,
   },
 ];
@@ -75,7 +76,7 @@ const FleetPage = () => (
         {vehicles.map((v, i) => (
           <article key={v.name} className="grid lg:grid-cols-12 gap-8 lg:gap-14 items-center">
             <div
-              className={`lg:col-span-7 grid gap-4 ${v.images.length > 1 ? "grid-cols-2" : ""} ${
+              className={`lg:col-span-7 grid gap-4 ${
                 i % 2 ? "lg:order-2" : ""
               }`}
             >
@@ -84,9 +85,9 @@ const FleetPage = () => (
                   <img
                     key={k}
                     src={img}
-                    alt={`${v.models} from the Safety Plus fleet`}
+                    alt={`${v.name} for hire with a driver (${v.models})`}
                     loading="lazy"
-                    className="w-full aspect-[4/3] object-cover rounded-[1.5rem]"
+                    className={`w-full object-cover rounded-[1.5rem] ${img === hero ? "aspect-[4/3]" : "aspect-[16/9]"}`}
                   />
                 ))
               ) : (
@@ -129,7 +130,7 @@ const FleetPage = () => (
         ))}
         <p className="text-muted-foreground max-w-3xl">
           Every vehicle comes with a professional driver, air-conditioning and insurance. Rates are estimates. We
-          confirm the exact price for your route before you book.
+          confirm the exact price for your route before you book. Pictures are for illustration, so the exact car can look different.
         </p>
       </div>
     </section>

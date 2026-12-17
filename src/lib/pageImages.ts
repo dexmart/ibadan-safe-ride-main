@@ -1,18 +1,17 @@
-// Real Safety Plus car photos, retouched (light, colour, sharpness) in src/assets/tush.
-import pradoBlack from "@/assets/tush/prado-black.jpg";
-import pradoFront from "@/assets/tush/prado-front.jpg";
-import pradoSide from "@/assets/tush/prado-side.jpg";
-import camry from "@/assets/tush/camry.jpg";
-import corolla from "@/assets/tush/corolla.jpg";
-import bus from "@/assets/tush/bus.jpg";
+// Car pictures in src/assets/fleet. Illustrative pictures based on the fleet, number plates covered.
+import pradoFront from "@/assets/fleet/prado-front.webp";
+import pradoSide from "@/assets/fleet/prado-side.webp";
+import camry from "@/assets/fleet/camry-gold.webp";
+import camryBlack from "@/assets/fleet/camry-black.webp";
+import bus from "@/assets/fleet/hummer-bus.webp";
 
 // Images that landing pages and blog posts can pick by key.
 export const PAGE_IMAGES = {
-  "prado-black": pradoBlack,
+  "prado-black": pradoFront,
   "prado-blue": pradoFront,
   "prado-side": pradoSide,
   camry,
-  corolla,
+  "camry-black": camryBlack,
   bus,
   interior: pradoFront,
 } as const;
