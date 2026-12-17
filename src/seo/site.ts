@@ -26,7 +26,7 @@ export const SITE = {
   ogImage: "/og-image.jpg",
   // Estimated rates, kept in sync with the price calculator.
   rates: [
-    { vehicle: "Sedan (e.g. Toyota Corolla, Camry)", perKm: 200, perHour: 2500 },
+    { vehicle: "Sedan (e.g. Toyota Corolla, Camry)", perKm: 200, perHour: 7500 },
     { vehicle: "SUV (e.g. Toyota Prado)", perKm: 300, perHour: 3500 },
     { vehicle: "Minibus", perKm: 400, perHour: 5000 },
     { vehicle: "Bus", perKm: 500, perHour: 6500 },

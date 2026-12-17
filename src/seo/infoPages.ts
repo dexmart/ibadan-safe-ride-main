@@ -89,7 +89,7 @@ export const INFO_PAGES: Record<"services" | "fleet" | "pricing" | "about" | "co
       {
         question: "How much is car rental in Lagos per day?",
         answer:
-          "It depends on how many hours you need the car and how far you go. As a guide, a sedan with driver is about ₦2,500 an hour and an SUV about ₦3,500 an hour, plus distance. Send your route and times on WhatsApp and we give you a fixed price for the day before you book.",
+          "It depends on how many hours you need the car and how far you go. As a guide, a sedan with driver is about ₦7,500 an hour and an SUV about ₦3,500 an hour, plus distance. Send your route and times on WhatsApp and we give you a fixed price for the day before you book.",
       },
       {
         question: "How much does a car with driver from Lagos to Ibadan cost?",

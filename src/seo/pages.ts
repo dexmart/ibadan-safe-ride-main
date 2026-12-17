@@ -91,7 +91,7 @@ export const LANDING_PAGES: LandingPage[] = [
       {
         question: "How much is car rental in Lagos per day?",
         answer:
-          "It depends on how many hours you need the car and how far you go. As a guide, a sedan with driver is about ₦2,500 an hour and an SUV about ₦3,500 an hour, plus distance. Send your route and times on WhatsApp and we give you a fixed price for the day before you book.",
+          "It depends on how many hours you need the car and how far you go. As a guide, a sedan with driver is about ₦7,500 an hour and an SUV about ₦3,500 an hour, plus distance. Send your route and times on WhatsApp and we give you a fixed price for the day before you book.",
       },
       {
         question: "Do you have executive or luxury cars in Lagos?",
@@ -171,7 +171,7 @@ export const LANDING_PAGES: LandingPage[] = [
       {
         question: "How much does it cost to hire a car with a driver in Ibadan?",
         answer:
-          "Our estimated rates start from ₦200 per km or ₦2,500 per hour for a sedan, and ₦300 per km or ₦3,500 per hour for an SUV. Use the price calculator on our home page for an instant estimate, or message us on WhatsApp for an exact quote.",
+          "Our estimated rates start from ₦200 per km or ₦7,500 per hour for a sedan, and ₦300 per km or ₦3,500 per hour for an SUV. Use the price calculator on our home page for an instant estimate, or message us on WhatsApp for an exact quote.",
       },
       {
         question: "Can I hire a car in Ibadan for a full day?",
@@ -501,7 +501,7 @@ export const LANDING_PAGES: LandingPage[] = [
       {
         question: "How much is luxury car rental in Lagos?",
         answer:
-          "It depends on the car, the hours and the distance. As a guide, a Toyota Prado SUV with driver is about ₦3,500 an hour and a sedan about ₦2,500 an hour, plus distance. Send your times and stops on WhatsApp and we give you a fixed price before you book.",
+          "It depends on the car, the hours and the distance. As a guide, a Toyota Prado SUV with driver is about ₦3,500 an hour and a sedan about ₦7,500 an hour, plus distance. Send your times and stops on WhatsApp and we give you a fixed price before you book.",
       },
       {
         question: "Can a luxury car pick up my guest from Lagos airport?",

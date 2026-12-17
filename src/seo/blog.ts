@@ -44,7 +44,7 @@ export const BLOG_POSTS: BlogPost[] = [
       { type: "p", text: "Most people who rent a car in Lagos choose a car with a driver. A local driver knows the shortcuts, handles the traffic and waits while you go into meetings or shops, so you never look for parking. Self-drive is cheaper on paper, but you take on fuel, parking, insurance excess and the stress of driving in Lagos yourself." },
       { type: "p", text: "At Safety Plus Car Hire every rental comes with a professional, background-checked driver. You still choose the car, the stops and the hours." },
       { type: "h2", text: "How much does car rental in Lagos cost?" },
-      { type: "p", text: "The price depends on the car, how many hours you need it and how far you go. As a guide, a sedan with a driver is about ₦2,500 an hour and an SUV about ₦3,500 an hour, plus distance. See the full list on our [car rental prices](/car-rental-prices) page, or use the [price calculator](/#pricing) for a quick estimate. Send your route on WhatsApp and we confirm a fixed price before you book." },
+      { type: "p", text: "The price depends on the car, how many hours you need it and how far you go. As a guide, a sedan with a driver is about ₦7,500 an hour and an SUV about ₦3,500 an hour, plus distance. See the full list on our [car rental prices](/car-rental-prices) page, or use the [price calculator](/#pricing) for a quick estimate. Send your route on WhatsApp and we confirm a fixed price before you book." },
       { type: "h2", text: "Which car should you rent in Lagos?" },
       { type: "ul", items: [
         "Sedan (Toyota Corolla or Camry): best for one to three people, errands and meetings around the city.",
@@ -81,7 +81,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         question: "How much is car rental in Lagos per day?",
         answer:
-          "It depends on the car, the hours and the distance. As a guide, a sedan with a driver is about ₦2,500 an hour and an SUV about ₦3,500 an hour, plus distance. Send your plan on WhatsApp for a fixed price for the day.",
+          "It depends on the car, the hours and the distance. As a guide, a sedan with a driver is about ₦7,500 an hour and an SUV about ₦3,500 an hour, plus distance. Send your plan on WhatsApp for a fixed price for the day.",
       },
       {
         question: "Is self-drive car rental available in Lagos?",
@@ -258,7 +258,7 @@ export const BLOG_POSTS: BlogPost[] = [
       ] },
       { type: "h2", text: "Our estimated rates" },
       { type: "ul", items: [
-        "Sedan (Toyota Corolla or Camry): ₦200 per km or ₦2,500 per hour.",
+        "Sedan (Toyota Corolla or Camry): ₦200 per km or ₦7,500 per hour.",
         "SUV (Toyota Prado): ₦300 per km or ₦3,500 per hour.",
         "Minibus: ₦400 per km or ₦5,000 per hour.",
         "Bus: ₦500 per km or ₦6,500 per hour.",
@@ -277,7 +277,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         question: "How much does it cost to hire a car with a driver in Lagos?",
         answer:
-          "Safety Plus Car Hire estimates start from ₦200 per km or ₦2,500 per hour for a sedan, and ₦300 per km or ₦3,500 per hour for an SUV. The final price depends on route, time and traffic, and is confirmed before the trip.",
+          "Safety Plus Car Hire estimates start from ₦200 per km or ₦7,500 per hour for a sedan, and ₦300 per km or ₦3,500 per hour for an SUV. The final price depends on route, time and traffic, and is confirmed before the trip.",
       },
       {
         question: "Is it cheaper to hire a car by the hour or by distance?",

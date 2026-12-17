@@ -12,7 +12,7 @@ const PricingCalculator = () => {
   const [estimatedPrice, setEstimatedPrice] = useState<number | null>(null);
 
   const priceRates = {
-    sedan: { perKm: 200, perHour: 2500 },
+    sedan: { perKm: 200, perHour: 7500 },
     suv: { perKm: 300, perHour: 3500 },
     minibus: { perKm: 400, perHour: 5000 },
     bus: { perKm: 500, perHour: 6500 },
@@ -76,7 +76,7 @@ Estimated Price: ₦${estimatedPrice?.toLocaleString()}`;
                   <SelectValue placeholder="Select vehicle type" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="sedan">Sedan (₦200/km, ₦2,500/hr)</SelectItem>
+                  <SelectItem value="sedan">Sedan (₦200/km, ₦7,500/hr)</SelectItem>
                   <SelectItem value="suv">SUV (₦300/km, ₦3,500/hr)</SelectItem>
                   <SelectItem value="minibus">Minibus (₦400/km, ₦5,000/hr)</SelectItem>
                   <SelectItem value="bus">Bus (₦500/km, ₦6,500/hr)</SelectItem>

@@ -4,7 +4,7 @@ import fleetCamry from "@/assets/tush/camry.jpg";
 import fleetBus from "@/assets/tush/bus.jpg";
 
 const fleet = [
-  { image: fleetCamry, title: "Executive sedan", models: "Toyota Corolla, Camry", seats: "Up to 4", rate: "₦2,500", use: "Airport runs and business trips" },
+  { image: fleetCamry, title: "Executive sedan", models: "Toyota Corolla, Camry", seats: "Up to 4", rate: "₦7,500", use: "Airport runs and business trips" },
   { image: fleetPradoBlue, title: "Luxury SUV", models: "Toyota Prado", seats: "Up to 6", rate: "₦3,500", use: "Families, VIPs and long roads" },
   { image: fleetBus, title: "Minibus & bus", models: "Executive minibus", seats: "7 to 14", rate: "₦5,000", use: "Weddings, teams and group travel" },
 ];
