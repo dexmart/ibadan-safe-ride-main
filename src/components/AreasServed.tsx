@@ -7,7 +7,7 @@ const AreasServed = () => {
       <div className="container mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-12">
         <div className="lg:col-span-5">
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.02] mb-6">
-            Car hire across South-West Nigeria
+            Car hire and car rental in Lagos, Ibadan and the South-West
           </h2>
           <p className="text-lg text-primary-foreground/70 max-w-md mb-8">
             We pick you up in seven cities and drive anywhere in Nigeria from there, with airport

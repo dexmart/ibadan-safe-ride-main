@@ -63,7 +63,7 @@ export const LANDING_PAGES: LandingPage[] = [
     image: "prado-black",
     imageAlt: "Black Toyota Prado SUV for car rental in Lagos with a driver",
     serviceType: "Car hire with driver",
-    areaServed: ["Lagos", "Lagos State"],
+    areaServed: ["Lagos", "Ikeja", "Lekki", "Victoria Island", "Ikoyi", "Lagos State"],
     highlights: [
       { title: "Island and mainland", text: "Pickups across Lagos Island, Lekki, VI, Ikoyi, Ikeja and the mainland." },
       { title: "Airport pickups at MMIA", text: "Meet-and-greet at Murtala Muhammed International Airport, Ikeja." },
