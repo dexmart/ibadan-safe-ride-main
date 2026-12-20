@@ -49,9 +49,9 @@ export const INFO_PAGES: Record<"services" | "fleet" | "pricing" | "about" | "co
   fleet: {
     path: "/fleet",
     navLabel: "Our Fleet",
-    title: "Our Fleet: Sedans, Prado SUVs & Buses | Safety Plus",
+    title: "Cars & Buses for Hire in Lagos & Ibadan | Safety Plus",
     description:
-      "See the Safety Plus fleet: Toyota Corolla and Camry sedans, Toyota Prado SUVs, Hummer buses and larger buses, each with a driver, air-conditioning and daily rates.",
+      "Corolla and Camry sedans, Prado SUVs and Hummer buses for hire with a driver in Lagos and Ibadan, all air-conditioned. WhatsApp or call 0816 588 4235.",
     h1: "Our fleet: sedans, SUVs and buses with a driver",
     intro:
       "A well-kept fleet, cleaned and checked before every trip. Every vehicle is air-conditioned, insured and comes with a professional driver.",
