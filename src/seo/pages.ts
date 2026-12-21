@@ -717,14 +717,15 @@ export const LANDING_PAGES: LandingPage[] = [
     kind: "city",
     path: "/car-hire-ilorin",
     navLabel: "Car Hire in Ilorin",
-    title: "Car Hire & Car Rental in Ilorin with Driver | Safety Plus",
+    title: "Car Hire and Car Rental in Ilorin, Kwara State | Safety Plus",
     description:
-      "Car rental with a driver in Ilorin: GRA, Tanke, Fate, Unilorin and Ilorin airport. Trips to Ibadan, Lagos and Abuja, 24/7. Call 0816 588 4235.",
-    h1: "Car Hire in Ilorin, With a Professional Driver",
+      "Car hire and car rental in Ilorin with a driver: GRA, Tanke, Fate, Unilorin and Ilorin airport. Trips to Ibadan and Lagos. WhatsApp or call 0816 588 4235.",
+    h1: "Car Hire and Car Rental in Ilorin, With a Driver",
     eyebrow: "Ilorin, Kwara State",
     intro: [
       "Safety Plus Car Hire serves Ilorin and Kwara State. Hire a clean, air-conditioned car with a courteous driver for meetings, errands, events or travel, from a few hours to several days.",
       "We pick up and drop off at Ilorin International Airport, and we run private trips from Ilorin to Ibadan, Lagos, Osogbo and Abuja. Book by phone, WhatsApp or the form below.",
+      "Looking for car rental in Ilorin? Every car comes with a driver who knows the city, so you do not have to worry about parking, fuel stops or finding your way. Send your pickup point, date and how long you need the car on WhatsApp, and we confirm the car and price before you book.",
     ],
     image: "prado-black",
     imageAlt: "Black Toyota Prado for car hire in Ilorin",
@@ -757,6 +758,16 @@ export const LANDING_PAGES: LandingPage[] = [
         question: "Can I book a car from Ilorin to Lagos or Ibadan?",
         answer:
           "Yes. We run private one-way and return trips from Ilorin to Ibadan and Lagos. Contact us for a quote.",
+      },
+      {
+        question: "How much is car rental in Ilorin?",
+        answer:
+          `Our standard rates: ${RATES_TEXT} Trips from Ilorin to other cities are quoted by route, so send your pickup point and dates on WhatsApp and we confirm the full price before you book.`,
+      },
+      {
+        question: "Can I hire a car in Ilorin for a few hours or a full day?",
+        answer:
+          "Yes. You can book a sedan with a driver by the hour for errands or meetings, or keep the car and driver for a full day or several days in Ilorin.",
       },
     ],
     related: ["/car-hire-ibadan", "/car-hire-osogbo", "/car-hire-lagos", "/interstate-car-hire-nigeria"],
