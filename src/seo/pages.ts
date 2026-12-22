@@ -776,14 +776,15 @@ export const LANDING_PAGES: LandingPage[] = [
     kind: "city",
     path: "/car-hire-akure",
     navLabel: "Car Hire in Akure",
-    title: "Car Hire & Car Rental in Akure with Driver | Safety Plus",
+    title: "Car Hire and Car Rental in Akure, Ondo State | Safety Plus",
     description:
-      "Car rental with a driver in Akure: Alagbaka, Oba-Ile, Ijapo Estate, FUTA and more. Akure airport runs and trips to Ibadan and Lagos, 24/7.",
-    h1: "Car Hire in Akure and Ondo State",
+      "Car hire and car rental in Akure with a driver: Alagbaka, Oba-Ile, Ijapo, FUTA and Akure airport. Trips to Ibadan and Lagos. WhatsApp or call 0816 588 4235.",
+    h1: "Car Hire and Car Rental in Akure, With a Driver",
     eyebrow: "Akure, Ondo State",
     intro: [
       "Safety Plus Car Hire serves Akure and Ondo State. Hire a clean, air-conditioned car with a professional driver for business, family events, errands or a full day around the city.",
       "We pick up and drop off at Akure Airport, and we run private trips from Akure to Ibadan, Lagos, Ado-Ekiti, Osogbo and other cities. Our drivers are licensed, background-checked and experienced on long routes.",
+      "Looking for car rental in Akure? Every car comes with a driver who knows the city, so you do not have to worry about parking, fuel stops or finding your way. Send your pickup point, date and how long you need the car on WhatsApp, and we confirm the car and price before you book.",
     ],
     image: "prado-side",
     imageAlt: "Toyota Prado for car hire in Akure",
@@ -816,6 +817,16 @@ export const LANDING_PAGES: LandingPage[] = [
         question: "Do you pick up from Akure Airport?",
         answer:
           "Yes. We pick up and drop off at Akure Airport. Send us your flight details when you book.",
+      },
+      {
+        question: "How much is car rental in Akure?",
+        answer:
+          `Our standard rates: ${RATES_TEXT} Trips from Akure to other cities are quoted by route, so send your pickup point and dates on WhatsApp and we confirm the full price before you book.`,
+      },
+      {
+        question: "Can I hire a car in Akure for a few hours or a full day?",
+        answer:
+          "Yes. You can book a sedan with a driver by the hour for errands or meetings, or keep the car and driver for a full day or several days in Akure.",
       },
     ],
     related: ["/car-hire-ekiti", "/car-hire-ibadan", "/car-hire-lagos", "/interstate-car-hire-nigeria"],
