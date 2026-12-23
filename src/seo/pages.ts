@@ -147,15 +147,16 @@ export const LANDING_PAGES: LandingPage[] = [
     kind: "city",
     path: "/car-hire-ibadan",
     navLabel: "Car Hire in Ibadan",
-    title: "Car Hire and Car Rental in Ibadan With Driver | Safety Plus",
+    title: "Car Hire in Ibadan, Nigeria | Car Rental | Safety Plus",
     description:
-      "Car hire and car rental with a driver anywhere in Ibadan: Bodija, Ring Road, UI, Jericho, Oluyole and more. Book 24/7 on WhatsApp or call 0816 588 4235.",
-    h1: "Car Hire and Car Rental in Ibadan, With a Professional Driver",
+      "Ibadan car hire service with a driver: car rental anywhere in Ibadan, Nigeria, from Bodija and UI to Ring Road and Oluyole. WhatsApp or call 0816 588 4235.",
+    h1: "Car Hire and Car Rental in Ibadan, Nigeria, With a Professional Driver",
     eyebrow: "Ibadan, Oyo State",
     intro: [
       "Safety Plus Car Hire is based in Ibadan. We move people around the city safely, every day. Whether you need a car for a few hours, a full day or a whole week, we send a clean, air-conditioned vehicle and a courteous, background-checked driver to wherever you are.",
       "We cover every part of Ibadan, from Bodija and Agodi GRA to Ring Road, Challenge, Akobo and the University of Ibadan, and we are available 24 hours a day, 7 days a week. Book by phone, WhatsApp or the form below and we confirm within minutes.",
       "Every car rental in Ibadan comes with a driver, so you don't have to worry about parking, fuel or finding your way around the city. Send your pickup point, stops and times on WhatsApp and we reply with a clear quote before you book.",
+      "Looking for car hire in Ibadan for a visit, a wedding, a business trip or a run to Lagos? Our Ibadan car hire service covers all of these, and the same driver can stay with you for the whole booking.",
     ],
     image: "camry",
     imageAlt: "Toyota Camry available for car hire in Ibadan",
@@ -199,6 +200,11 @@ export const LANDING_PAGES: LandingPage[] = [
         question: "Which cars can I rent in Ibadan?",
         answer:
           "You can book Toyota Corolla and Camry sedans, Toyota Prado SUVs, and minibuses or buses for groups. Tell us how many people are travelling and we suggest the right car. WhatsApp +234 816 588 4235 to book.",
+      },
+      {
+        question: "How do I book an Ibadan car hire service?",
+        answer:
+          "Send us a WhatsApp message or call +234 816 588 4235 with your pickup point in Ibadan, where you are going, the date and time, and how many people are travelling. We reply with the car, the driver and a clear quote, then confirm your booking.",
       },
     ],
     related: ["/ibadan-airport-transfer", "/lagos-to-ibadan-car-hire", "/chauffeur-service", "/wedding-car-hire"],
@@ -383,14 +389,15 @@ export const LANDING_PAGES: LandingPage[] = [
     kind: "service",
     path: "/chauffeur-service",
     navLabel: "Chauffeur Service",
-    title: "Chauffeur Service in Ibadan & Lagos | Safety Plus",
+    title: "Chauffeur Hire and Service in Ibadan & Lagos | Safety Plus",
     description:
-      "Chauffeur-driven cars in Ibadan and Lagos for executives, visitors and families. Background-checked drivers, clean cars, 24/7. Call 0816 588 4235.",
-    h1: "Chauffeur Service in Ibadan and Lagos",
+      "Chauffeur hire in Ibadan and Lagos by the hour, day or week. Background-checked chauffeurs, clean cars, 24/7. WhatsApp or call 0816 588 4235 to book.",
+    h1: "Chauffeur Hire and Chauffeur Service in Ibadan and Lagos",
     eyebrow: "Chauffeur-driven cars",
     intro: [
       "Sit back while a professional chauffeur handles the driving. Safety Plus Car Hire provides chauffeur-driven sedans and SUVs in Ibadan and Lagos for executives, visiting guests, families and anyone who wants a calm, safe ride.",
       "Every chauffeur is licensed, background-checked and trained in safe driving and customer service. Book by the hour, by the day or for a longer engagement.",
+      "Chauffeur hire with us is simple: tell us where and when on WhatsApp, and we send a car and driver to your home, hotel, office or the airport. We take bookings 24 hours a day, including early flights and late events.",
     ],
     image: "interior",
     imageAlt: "Black Toyota Prado for chauffeur service",
@@ -414,6 +421,16 @@ export const LANDING_PAGES: LandingPage[] = [
         question: "Can I book a chauffeur for several days?",
         answer:
           "Yes. We offer multi-day chauffeur hire in Ibadan, Lagos and for trips across Nigeria. Contact us for extended booking rates.",
+      },
+      {
+        question: "How much does chauffeur hire cost?",
+        answer:
+          `${RATES_TEXT} Message us on WhatsApp with your dates and route for an exact quote.`,
+      },
+      {
+        question: "Can I hire a chauffeur at any time of day?",
+        answer:
+          "Yes. We take chauffeur bookings 24 hours a day, 7 days a week, including early airport runs and late events. Same-day bookings are often possible, subject to availability. Call or WhatsApp +234 816 588 4235.",
       },
     ],
     related: ["/corporate-car-hire", "/car-hire-ibadan", "/car-hire-lagos", "/wedding-car-hire"],
