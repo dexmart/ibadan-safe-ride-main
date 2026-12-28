@@ -12,6 +12,9 @@ export const SITE = {
   cities: ["Lagos", "Ibadan", "Abeokuta", "Osogbo", "Ilorin", "Akure", "Ekiti"],
   phone: "+2348165884235",
   phoneDisplay: "+234 816 588 4235",
+  // The number on the Google profile. The owner confirmed on 2026-12-28 that both are his.
+  phone2: "+2348077774818",
+  phone2Display: "+234 807 777 4818",
   whatsapp: "https://wa.me/2348165884235",
   email: "Safetyplusventure@gmail.com",
   locality: "Ibadan",

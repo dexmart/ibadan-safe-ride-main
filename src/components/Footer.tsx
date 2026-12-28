@@ -2,7 +2,7 @@ import { Phone, Mail, MapPin, MessageCircle } from "lucide-react";
 import { Link } from "react-router-dom";
 import logo from "@/assets/logo.png";
 import { CITY_PAGES, SERVICE_PAGES } from "@/seo/pages";
-import { GOOGLE_REVIEWS } from "@/seo/site";
+import { GOOGLE_REVIEWS, SITE } from "@/seo/site";
 
 const Footer = () => {
   return (
@@ -34,6 +34,13 @@ const Footer = () => {
               >
                 <Phone className="w-4 h-4" />
                 +234 816 588 4235
+              </a>
+              <a
+                href={`tel:${SITE.phone2}`}
+                className="flex items-center gap-2 text-primary-foreground/65 hover:text-accent transition-colors"
+              >
+                <Phone className="w-4 h-4" />
+                {SITE.phone2Display}
               </a>
               <a
                 href="mailto:Safetyplusventure@gmail.com"

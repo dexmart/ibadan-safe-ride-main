@@ -19,7 +19,7 @@ export const businessSchema = () => ({
   url: absoluteUrl("/"),
   logo: absoluteUrl("/logo.png"),
   image: absoluteUrl(SITE.ogImage),
-  telephone: SITE.phone,
+  telephone: [SITE.phone, SITE.phone2],
   email: SITE.email,
   priceRange: "₦₦",
   currenciesAccepted: "NGN",

@@ -1,7 +1,9 @@
 import { Phone, Mail, MessageCircle } from "lucide-react";
+import { SITE } from "@/seo/site";
 
 const channels = [
   { icon: Phone, label: "Call us, 24/7", value: "+234 816 588 4235", href: "tel:+2348165884235" },
+  { icon: Phone, label: "Second phone number", value: SITE.phone2Display, href: `tel:${SITE.phone2}` },
   { icon: MessageCircle, label: "WhatsApp", value: "Message us now", href: "https://wa.me/2348165884235", external: true },
   { icon: Mail, label: "Email", value: "Safetyplusventure@gmail.com", href: "mailto:Safetyplusventure@gmail.com" },
 ];
@@ -17,7 +19,7 @@ const Contact = () => {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-4">
+        <div className="grid md:grid-cols-2 gap-4">
           {channels.map((c) => (
             <a
               key={c.label}

@@ -110,7 +110,7 @@ const llms = `# ${SITE.name}
 
 ## Contact
 
-- Phone: ${SITE.phoneDisplay}
+- Phone: ${SITE.phoneDisplay} or ${SITE.phone2Display}
 - WhatsApp: ${SITE.whatsapp}
 - Email: ${SITE.email}
 - Website: ${SITE.url}/
