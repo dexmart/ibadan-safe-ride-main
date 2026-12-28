@@ -13,7 +13,7 @@ import {
   receiptNumber, statusOf, today, totalOf, useData, whatsappNumber,
   type Data, type Invoice, type Item, type Payment, type SaveResult, type Settings,
 } from "./store";
-import { absoluteUrl } from "@/seo/site";
+import { PRICE_COVERS, absoluteUrl } from "@/seo/site";
 import { TERMS_PATH } from "@/seo/terms";
 
 type Save = (next: Data) => Promise<boolean>;
@@ -180,7 +180,8 @@ const DocumentForm = ({ data, save, go, back, existing, withPayment }: {
   data: Data; save: Save; go: (view: string) => void; back: () => void; existing?: Invoice; withPayment?: boolean;
 }) => {
   const [form, setForm] = useState<Invoice>(() => existing ?? {
-    id: newId(), number: "", date: today(), customer: "", phone: "", items: [blankItem()], deposit: 0, notes: "", payments: [],
+    id: newId(), number: "", date: today(), customer: "", phone: "", items: [blankItem()], deposit: 0,
+    notes: withPayment ? "" : PRICE_COVERS, payments: [],
   });
   const [paidAll, setPaidAll] = useState(true);
   const [paidAmount, setPaidAmount] = useState(0);

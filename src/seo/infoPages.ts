@@ -1,5 +1,5 @@
 import type { Faq } from "./pages";
-import { RATES_TEXT } from "./site";
+import { HOURS_PER_DAY, PRICE_COVERS, RATES_TEXT } from "./site";
 
 // Top-level pages (Services, Fleet, Pricing, About, Contact).
 // Used by the pages themselves, the prerender script, sitemap.xml and llms.txt.
@@ -98,9 +98,14 @@ export const INFO_PAGES: Record<"services" | "fleet" | "pricing" | "about" | "co
           `${RATES_TEXT} For a one-way Lagos to Ibadan trip, send your pickup and drop-off addresses on WhatsApp and we confirm the exact price.`,
       },
       {
+        question: "Does the price include fuel and tolls?",
+        answer:
+          `${PRICE_COVERS} You pay the real toll cost on your route. One day is up to ${HOURS_PER_DAY} hours.`,
+      },
+      {
         question: "What affects the price?",
         answer:
-          "The vehicle type, the number of days you keep the car and driver, your route, and whether the trip is one-way or a return.",
+          "The vehicle type, the number of days you keep the car and driver, your route and its tolls, and whether the trip is one-way or a return.",
       },
       {
         question: "How can I pay?",

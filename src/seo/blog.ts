@@ -3,7 +3,7 @@
 // [link text](/path) becomes an internal link.
 
 import type { Faq } from "./pages";
-import { BUS_RATE, RATES_TEXT, SEDAN_RATE, SUV_RATE, naira } from "./site";
+import { BUS_RATE, HOURS_PER_DAY, PRICE_COVERS, RATES_TEXT, SEDAN_RATE, SUV_RATE, naira } from "./site";
 
 export type BlogBlock =
   | { type: "p"; text: string }
@@ -248,7 +248,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "What decides the price of car hire with a driver in Lagos and Ibadan: vehicle, number of days, route and tolls, with daily rates and tips.",
     h1: "Car Hire Prices in Lagos and Ibadan: What Affects the Cost",
     datePublished: "2026-11-03",
-    dateModified: "2026-12-17",
+    dateModified: "2026-12-28",
     readingMinutes: 4,
     keywords: ["car hire price Lagos", "car rental price Ibadan", "cost of hiring a car with driver in Nigeria"],
     image: "camry",
@@ -261,7 +261,7 @@ export const BLOG_POSTS: BlogPost[] = [
         "Number of days: you pay for each day you keep the car and driver.",
         "Short bookings: you can hire a sedan by the hour for errands and meetings.",
         "Route: tell us if the trip is inside one city or between cities.",
-        "Tolls: some Lagos routes have toll gates.",
+        "Tolls: some routes have toll gates. Toll fees are not included in our prices, so you pay the real cost.",
         "Out-of-town and multi-day trips: ask how the driver's overnight stay is handled before you book.",
       ] },
       { type: "h2", text: "Our daily rates" },
@@ -270,7 +270,7 @@ export const BLOG_POSTS: BlogPost[] = [
         `SUV (Toyota Prado): ${naira(SUV_RATE.perDay)} per day.`,
         `Hummer bus (7 to 14 seats): ${naira(BUS_RATE.perDay)} per day.`,
       ] },
-      { type: "p", text: `For example, a sedan for 3 hours is ${naira(SEDAN_RATE.perHour * 3)}, and a Prado for 2 days is ${naira(SUV_RATE.perDay * 2)}. Final prices can change with the route and fuel costs, so we always confirm the price before your trip. Try the [price calculator](/#pricing) for your own dates.` },
+      { type: "p", text: `For example, a sedan for 3 hours is ${naira(SEDAN_RATE.perHour * 3)}, and a Prado for 2 days is ${naira(SUV_RATE.perDay * 2)}. ${PRICE_COVERS} One day is up to ${HOURS_PER_DAY} hours. The route can change the price, so we always confirm it before you book. Try the [price calculator](/#pricing) for your own dates.` },
       { type: "h2", text: "How to save money" },
       { type: "ul", items: [
         "Book early, especially in December and around public holidays.",
@@ -289,12 +289,12 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         question: "Is it cheaper to hire a car by the hour or by the day?",
         answer:
-          `For a few hours, a sedan at ${naira(SEDAN_RATE.perHour)} per hour costs less. If you need the sedan for 11 hours or more, the day price of ${naira(SEDAN_RATE.perDay)} costs less. The Prado SUV and the Hummer bus are hired by the day.`,
+          `For a few hours, a sedan at ${naira(SEDAN_RATE.perHour)} per hour costs less. If you need the sedan for 11 or 12 hours, the day price of ${naira(SEDAN_RATE.perDay)} costs less. The Prado SUV and the Hummer bus are hired by the day.`,
       },
       {
         question: "Do car hire prices include the driver?",
         answer:
-          "Yes. All Safety Plus Car Hire bookings include a professional driver.",
+          "Yes. Every Safety Plus Car Hire booking includes a professional driver and fuel. Toll fees are not included.",
       },
     ],
     related: ["/car-hire-lagos", "/car-hire-ibadan", "/lagos-to-ibadan-car-hire", "/interstate-car-hire-nigeria"],

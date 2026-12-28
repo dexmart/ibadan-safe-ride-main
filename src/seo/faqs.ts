@@ -1,5 +1,5 @@
 import type { Faq } from "./pages";
-import { RATES_TEXT } from "./site";
+import { HOURS_PER_DAY, PRICE_COVERS, RATES_TEXT } from "./site";
 
 // Home page FAQs. Rendered in the FAQ section and as FAQPage structured data.
 export const HOME_FAQS: Faq[] = [
@@ -62,6 +62,11 @@ export const HOME_FAQS: Faq[] = [
     question: "How much is car rental in Lagos per day?",
     answer:
       `${RATES_TEXT} Send your route and dates on WhatsApp and we confirm the full price before you book.`,
+  },
+  {
+    question: "Does the price include fuel and tolls?",
+    answer:
+      `${PRICE_COVERS} You pay the real toll cost on your route. One day is up to ${HOURS_PER_DAY} hours.`,
   },
   {
     question: "What payment methods do you accept?",

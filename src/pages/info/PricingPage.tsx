@@ -3,16 +3,16 @@ import InfoLayout from "@/components/InfoLayout";
 import PricingCalculator from "@/components/PricingCalculator";
 import BookingForm from "@/components/BookingForm";
 import { INFO_PAGES } from "@/seo/infoPages";
-import { SITE, absoluteUrl, naira } from "@/seo/site";
+import { HOURS_PER_DAY, PRICE_COVERS, SITE, absoluteUrl, naira } from "@/seo/site";
 import hero from "@/assets/fleet/camry-black.webp";
 
 const page = INFO_PAGES.pricing;
 
 const factors = [
   ["Vehicle", "Sedans cost least. Prado SUVs and Hummer buses have the same day price."],
-  ["Number of days", "You pay for each day you keep the car and driver."],
+  ["Number of days", `You pay for each day you keep the car and driver. One day is up to ${HOURS_PER_DAY} hours.`],
   ["Short bookings", "You can hire a sedan by the hour for errands and meetings."],
-  ["Route", "Tell us your route, one way or return, and we put everything in your quote up front."],
+  ["Route", "Tell us your route, one way or return. Fuel is in the price. You pay the toll fees on the road."],
 ];
 
 const PricingPage = () => (
@@ -59,7 +59,7 @@ const PricingPage = () => (
         <div className="lg:col-span-5">
           <h2 className="text-4xl sm:text-5xl font-black leading-[1.02] mb-6">Daily rates</h2>
           <p className="text-lg text-muted-foreground mb-6">
-            Every price includes the car and a professional driver. We confirm the full price for your route before
+            {PRICE_COVERS} One day is up to {HOURS_PER_DAY} hours. We confirm the full price for your route before
             you book.
           </p>
           <p className="text-muted-foreground">

@@ -120,7 +120,7 @@ const llms = `# ${SITE.name}
 
 ${SITE.rates.map((rate) => `- ${rate.vehicle}: ₦${rate.perDay.toLocaleString("en-NG")} per day${rate.perHour ? ` or ₦${rate.perHour.toLocaleString("en-NG")} per hour` : ""}`).join("\n")}
 
-All prices include the driver. Final prices may vary with the route. Exact quotes are given on WhatsApp or by phone.
+All prices include the driver and fuel. Toll fees are not included. One day is up to 12 hours. Final prices may vary with the route. Exact quotes are given on WhatsApp or by phone.
 
 ## Main pages
 

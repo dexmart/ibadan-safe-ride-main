@@ -40,5 +40,9 @@ export const naira = (amount: number) => `₦${amount.toLocaleString("en-NG")}`;
 
 export const [SEDAN_RATE, SUV_RATE, BUS_RATE] = SITE.rates;
 
+// The owner confirmed these rules on 2026-12-28. New invoices start with PRICE_COVERS as the note.
+export const HOURS_PER_DAY = 12;
+export const PRICE_COVERS = "The price includes the driver and fuel. Toll fees are not included.";
+
 // Price sentence used in FAQs, landing pages and blog posts.
-export const RATES_TEXT = `A sedan (Toyota Corolla or Camry) with driver is ${naira(SEDAN_RATE.perDay)} per day or ${naira(SEDAN_RATE.perHour)} per hour. A Toyota Prado SUV is ${naira(SUV_RATE.perDay)} per day and a Hummer bus is ${naira(BUS_RATE.perDay)} per day.`;
+export const RATES_TEXT = `A sedan (Toyota Corolla or Camry) with driver is ${naira(SEDAN_RATE.perDay)} per day or ${naira(SEDAN_RATE.perHour)} per hour. A Toyota Prado SUV is ${naira(SUV_RATE.perDay)} per day and a Hummer bus is ${naira(BUS_RATE.perDay)} per day. ${PRICE_COVERS}`;

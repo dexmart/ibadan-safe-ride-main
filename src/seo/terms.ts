@@ -1,4 +1,4 @@
-import { naira, SEDAN_RATE, SITE } from "./site";
+import { HOURS_PER_DAY, naira, SEDAN_RATE, SITE } from "./site";
 
 // The rules of a booking. They follow the Federal Competition and Consumer Protection
 // Act 2018: section 120 (a customer can cancel for a fair fee), 127 (no one-sided rules),
@@ -13,6 +13,7 @@ export const TERMS_DESCRIPTION =
 export const TERMS_SUMMARY = [
   "You can cancel free of charge up to 2 hours before pickup.",
   "A later cancellation costs up to 20% of the first-day price. If you do not come, it is up to 50%.",
+  "The price includes the driver and fuel. You pay the toll fees.",
   "Extra time, extra stops and a longer route cost more. We tell you the price first.",
   "Pay only to the account on our invoice, or to the person that we name in writing.",
   "Keep your valuables with you, and check the car before you leave it.",
@@ -38,9 +39,9 @@ export const TERMS: { title: string; points: string[] }[] = [
       "A request is not a booking. The booking starts when we confirm the car, date and price in writing, and you pay the deposit on the invoice, if there is one.",
       "A quote is good for 7 days, unless it gives a different date. After we confirm, the price changes only if you change the trip.",
       "Every car comes with our driver. We do not offer self-drive.",
-      "The quote gives the start and end time. If it does not, one day means up to 12 hours from the agreed pickup time.",
-      "The quote says if fuel, tolls, parking and the driver’s overnight stay are included. If something is not clear, ask us before you pay.",
-      "If the quote does not include tolls, parking, entry fees or an overnight stay, you pay the real cost. We tell you before we spend it.",
+      `The quote gives the start and end time. If it does not, one day means up to ${HOURS_PER_DAY} hours from the agreed pickup time.`,
+      "The price includes the driver and the fuel for the agreed trip. Toll fees are not included, and you pay the real cost.",
+      "The quote says if parking, entry fees and the driver’s overnight stay are included. If they are not, you pay the real cost. We tell you before we spend it.",
       "Check the names, dates, times and addresses that we send you. Tell us immediately if something is wrong.",
     ],
   },

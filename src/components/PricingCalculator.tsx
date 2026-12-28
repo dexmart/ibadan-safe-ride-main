@@ -4,7 +4,7 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
-import { SITE, naira } from "@/seo/site";
+import { HOURS_PER_DAY, PRICE_COVERS, SITE, naira } from "@/seo/site";
 
 type Unit = "day" | "hour";
 
@@ -17,11 +17,11 @@ const PricingCalculator = () => {
   const byHour = unit === "hour" && Boolean(rate?.perHour);
   const count = Math.max(0, Math.ceil(Number(amount) || 0));
 
-  // A long hourly booking never costs more than the same time at the day price.
+  // Each full 12 hours costs one day. The hours after that never cost more than one more day.
   const price = !rate
     ? 0
     : byHour && rate.perHour
-      ? Math.min(count * rate.perHour, Math.ceil(count / 24) * rate.perDay)
+      ? Math.floor(count / HOURS_PER_DAY) * rate.perDay + Math.min((count % HOURS_PER_DAY) * rate.perHour, rate.perDay)
       : count * rate.perDay;
 
   const period = `${count} ${byHour ? "hour" : "day"}${count === 1 ? "" : "s"}`;
@@ -116,7 +116,8 @@ Estimated Price: ${naira(price)}`;
                     {naira(price)}
                   </p>
                   <p className="text-xs text-primary-foreground/60 mt-2">
-                    We confirm the final price for your route before you book
+                    {PRICE_COVERS} One day is up to {HOURS_PER_DAY} hours.
+                    We confirm the final price for your route before you book.
                   </p>
                 </div>
                 <Button onClick={bookWithEstimate} variant="hero" className="w-full h-12">
