@@ -18,7 +18,7 @@ const Fleet = () => {
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.02]">Our fleet</h2>
           <div className="max-w-md">
             <p className="text-lg text-muted-foreground mb-3">
-              Every car comes with a driver. Prices are per day and include fuel, but not toll fees. You can also hire a sedan by the hour.
+              Every car comes with a driver. Prices are per day for trips inside one state. They include fuel, but not toll fees. A trip between states has a different price. You can also hire a sedan by the hour.
             </p>
             <Link to="/fleet" className="font-semibold underline underline-offset-4 mr-6">
               See the full fleet

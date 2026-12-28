@@ -1,5 +1,5 @@
 import type { Faq } from "./pages";
-import { HOURS_PER_DAY, OFFICES, PRICE_COVERS, RATES_TEXT, officeAddress } from "./site";
+import { HOURS_PER_DAY, OFFICES, PRICE_COVERS, RATES_TEXT, STATE_PRICES, officeAddress } from "./site";
 
 // Home page FAQs. Rendered in the FAQ section and as FAQPage structured data.
 export const HOME_FAQS: Faq[] = [
@@ -46,12 +46,22 @@ export const HOME_FAQS: Faq[] = [
   {
     question: "Do you provide airport transfers?",
     answer:
-      "Yes, we specialize in airport transfers, including Murtala Muhammed International Airport (MMIA) in Lagos and Ibadan Airport. We monitor flight times to ensure timely pickups even if your flight is delayed.",
+      "Yes, we specialize in airport transfers, including Murtala Muhammed International Airport (MMIA) in Lagos and Ibadan Airport. Our security team checks your flight time, so we can change the pickup time if your flight is late.",
   },
   {
     question: "Are your drivers licensed and trained?",
     answer:
-      "Absolutely! All our drivers are professionally licensed, background-checked, and trained in safe driving practices and customer service.",
+      "Yes. All our drivers have a valid driver's licence and a background check. Different training partners train them in safe driving and customer service.",
+  },
+  {
+    question: "Do you check the safety of the areas you drive to?",
+    answer:
+      "Yes. Our security team does a security check on the areas where we work. Tell us your full route when you book, so we can check it.",
+  },
+  {
+    question: "Is the price the same in every state?",
+    answer:
+      `${STATE_PRICES} Send your route on WhatsApp and we confirm the full price before you book.`,
   },
   {
     question: "Can I hire a car for multiple days?",

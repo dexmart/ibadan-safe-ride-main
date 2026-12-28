@@ -1,5 +1,5 @@
 import type { Faq } from "./pages";
-import { GOOGLE_REVIEWS, HOURS_PER_DAY, PRICE_COVERS, OFFICES, RATES_TEXT, officeAddress } from "./site";
+import { GOOGLE_REVIEWS, HOURS_PER_DAY, PRICE_COVERS, OFFICES, RATES_TEXT, SITE, officeAddress } from "./site";
 
 // Top-level pages (Services, Fleet, Pricing, About, Contact).
 // Used by the pages themselves, the prerender script, sitemap.xml and llms.txt.
@@ -32,7 +32,7 @@ export const INFO_PAGES: Record<"services" | "fleet" | "pricing" | "about" | "co
       {
         question: "Which service should I book for a flight?",
         answer:
-          "Book an airport transfer. We cover Murtala Muhammed International Airport (MMIA) in Lagos, Ibadan Airport, Ilorin and Akure airports, and we track your flight so the driver is there when you land.",
+          "Book an airport transfer. We cover Murtala Muhammed International Airport (MMIA) in Lagos, Ibadan Airport, and the Ilorin, Akure and Abuja airports, and we track your flight so the driver is there when you land.",
       },
       {
         question: "Can I book a car and driver for a full day?",
@@ -95,7 +95,7 @@ export const INFO_PAGES: Record<"services" | "fleet" | "pricing" | "about" | "co
       {
         question: "How much does a car with driver from Lagos to Ibadan cost?",
         answer:
-          `${RATES_TEXT} For a one-way Lagos to Ibadan trip, send your pickup and drop-off addresses on WhatsApp and we confirm the exact price.`,
+          `Lagos and Ibadan are in different states, so this trip has its own price. Send your pickup and drop-off addresses on WhatsApp and tell us if you need a return trip. We confirm the full price before you book. ${PRICE_COVERS}`,
       },
       {
         question: "Does the price include fuel and tolls?",
@@ -105,7 +105,7 @@ export const INFO_PAGES: Record<"services" | "fleet" | "pricing" | "about" | "co
       {
         question: "What affects the price?",
         answer:
-          "The vehicle type, the number of days you keep the car and driver, your route and its tolls, and whether the trip is one-way or a return.",
+          "The vehicle type, the number of days you keep the car and driver, and the tolls on your route. A trip from one state to another has a different price from a trip inside one state.",
       },
       {
         question: "How can I pay?",
@@ -136,7 +136,11 @@ export const INFO_PAGES: Record<"services" | "fleet" | "pricing" | "about" | "co
       {
         question: "Are your drivers vetted?",
         answer:
-          "Yes. All our drivers are licensed, background-checked and trained in safe driving and customer service.",
+          "Yes. All our drivers have a valid driver's licence and a background check. Different training partners train them in safe driving and customer service.",
+      },
+      {
+        question: "Is Safety Plus Car Hire a registered business?",
+        answer: `Yes. Our registration number with the Corporate Affairs Commission (CAC) is RC ${SITE.rcNumber}.`,
       },
       {
         question: "What do customers say about you?",

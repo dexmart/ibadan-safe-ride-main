@@ -4,7 +4,7 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
-import { HOURS_PER_DAY, PRICE_COVERS, SITE, naira } from "@/seo/site";
+import { HOURS_PER_DAY, PRICE_COVERS, SITE, STATE_PRICES, naira } from "@/seo/site";
 
 type Unit = "day" | "hour";
 
@@ -51,6 +51,7 @@ Estimated Price: ${naira(price)}`;
           <p className="text-lg text-muted-foreground max-w-md">
             Pick a car and the number of days. You can also hire a sedan by the hour. We confirm the exact price before you book.
           </p>
+          <p className="mt-4 text-muted-foreground max-w-md">{STATE_PRICES}</p>
         </div>
 
         <Card className="lg:col-span-7 rounded-2xl shadow-none">
@@ -117,7 +118,7 @@ Estimated Price: ${naira(price)}`;
                   </p>
                   <p className="text-xs text-primary-foreground/60 mt-2">
                     {PRICE_COVERS} One day is up to {HOURS_PER_DAY} hours.
-                    We confirm the final price for your route before you book.
+                    This estimate is for a trip inside one state. We confirm the final price for your route before you book.
                   </p>
                 </div>
                 <Button onClick={bookWithEstimate} variant="hero" className="w-full h-12">

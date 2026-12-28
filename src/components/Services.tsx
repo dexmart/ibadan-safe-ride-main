@@ -8,7 +8,7 @@ import chauffeur from "@/assets/fleet/prado-detail.webp";
 import interstate from "@/assets/fleet/hummer-bus.webp";
 
 const services = [
-  { image: airport, title: "Airport transfers", text: "Meet-and-greet at Lagos MMIA, Ibadan, Ilorin and Akure airports. We track your flight.", to: "/lagos-airport-transfer" },
+  { image: airport, title: "Airport transfers", text: "Meet-and-greet at Lagos MMIA, Ibadan, Ilorin, Akure and Abuja airports. We track your flight.", to: "/lagos-airport-transfer" },
   { image: lagosIbadan, title: "Lagos to Ibadan", text: "Door-to-door, private and on your schedule.", to: "/lagos-to-ibadan-car-hire" },
   { image: corporate, title: "Corporate travel", text: "Executive cars and drivers for meetings and guests.", to: "/corporate-car-hire" },
   { image: wedding, title: "Weddings & events", text: "Clean cars with smart drivers for the big day.", to: "/wedding-car-hire" },

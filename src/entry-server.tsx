@@ -3,7 +3,7 @@ import { StaticRouter } from "react-router-dom/server";
 import { HelmetProvider, type HelmetServerState } from "react-helmet-async";
 import App from "./App";
 
-export { OFFICES, SITE, officeAddress } from "./seo/site";
+export { OFFICES, SITE, STATE_PRICES, officeAddress } from "./seo/site";
 export { LANDING_PAGES } from "./seo/pages";
 export { HOME_FAQS } from "./seo/faqs";
 export { BLOG_POSTS } from "./seo/blog";

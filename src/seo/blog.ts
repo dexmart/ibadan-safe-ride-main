@@ -3,7 +3,7 @@
 // [link text](/path) becomes an internal link.
 
 import type { Faq } from "./pages";
-import { BUS_RATE, HOURS_PER_DAY, PRICE_COVERS, RATES_TEXT, SEDAN_RATE, SUV_RATE, naira } from "./site";
+import { BUS_RATE, HOURS_PER_DAY, PRICE_COVERS, RATES_TEXT, SEDAN_RATE, STATE_PRICES, SUV_RATE, naira } from "./site";
 
 export type BlogBlock =
   | { type: "p"; text: string }
@@ -133,7 +133,7 @@ export const BLOG_POSTS: BlogPost[] = [
         "Private car hire with a driver: door-to-door at the time you choose, with room for luggage and stops on request. This is the most comfortable and flexible option.",
       ] },
       { type: "h2", text: "What does private car hire from Lagos to Ibadan cost?" },
-      { type: "p", text: `The price depends on the vehicle, your exact pickup and drop-off points, and whether you need a one-way or return trip. ${RATES_TEXT} You can get an instant estimate for a full day with the [price calculator](/#pricing), or send us your route on WhatsApp for an exact quote.` },
+      { type: "p", text: `The price depends on the vehicle, your exact pickup and drop-off points, and whether you need a one-way or return trip. Lagos and Ibadan are in different states, so this trip has its own price, not our normal day price. ${PRICE_COVERS} Send us your route on WhatsApp and we confirm the full price before you book.` },
       { type: "h2", text: "Tips for a smooth trip" },
       { type: "ul", items: [
         "Book at least 24 hours ahead, especially for weekends and holidays.",
@@ -260,7 +260,7 @@ export const BLOG_POSTS: BlogPost[] = [
         "Vehicle type: a sedan costs less than a Prado SUV or a Hummer bus.",
         "Number of days: you pay for each day you keep the car and driver.",
         "Short bookings: you can hire a sedan by the hour for errands and meetings.",
-        "Route: tell us if the trip is inside one city or between cities.",
+        "Route: tell us if the trip is inside one state or between states. A trip between states has a different price.",
         "Tolls: some routes have toll gates. Toll fees are not included in our prices, so you pay the real cost.",
         "Out-of-town and multi-day trips: ask how the driver's overnight stay is handled before you book.",
       ] },
@@ -270,7 +270,7 @@ export const BLOG_POSTS: BlogPost[] = [
         `SUV (Toyota Prado): ${naira(SUV_RATE.perDay)} per day.`,
         `Hummer bus (7 to 14 seats): ${naira(BUS_RATE.perDay)} per day.`,
       ] },
-      { type: "p", text: `For example, a sedan for 3 hours is ${naira(SEDAN_RATE.perHour * 3)}, and a Prado for 2 days is ${naira(SUV_RATE.perDay * 2)}. ${PRICE_COVERS} One day is up to ${HOURS_PER_DAY} hours. The route can change the price, so we always confirm it before you book. Try the [price calculator](/#pricing) for your own dates.` },
+      { type: "p", text: `For example, a sedan for 3 hours is ${naira(SEDAN_RATE.perHour * 3)}, and a Prado for 2 days is ${naira(SUV_RATE.perDay * 2)}. ${PRICE_COVERS} One day is up to ${HOURS_PER_DAY} hours. ${STATE_PRICES} We always confirm the price before you book. Try the [price calculator](/#pricing) for your own dates.` },
       { type: "h2", text: "How to save money" },
       { type: "ul", items: [
         "Book early, especially in December and around public holidays.",

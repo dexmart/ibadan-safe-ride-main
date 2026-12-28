@@ -25,7 +25,7 @@ export const TERMS: { title: string; points: string[] }[] = [
   {
     title: "Your agreement with us",
     points: [
-      `These terms are between you and ${SITE.name}. “You” means the person who books, and each passenger in the car.`,
+      `These terms are between you and ${SITE.name} (RC ${SITE.rcNumber}). “You” means the person who books, and each passenger in the car.`,
       "You accept these terms when you confirm a booking or pay for it, after we show them to you.",
       "If you book for other people, tell them these rules. You are responsible for payment of the booking.",
       "You must be 18 or older to book.",
@@ -41,6 +41,7 @@ export const TERMS: { title: string; points: string[] }[] = [
       "Every car comes with our driver. We do not offer self-drive.",
       `The quote gives the start and end time. If it does not, one day means up to ${HOURS_PER_DAY} hours from the agreed pickup time.`,
       "The price includes the driver and the fuel for the agreed trip. Toll fees are not included, and you pay the real cost.",
+      "Our listed prices are for trips inside one state. A trip from one state to another has a different price, and the quote shows it.",
       "The quote says if parking, entry fees and the driver’s overnight stay are included. If they are not, you pay the real cost. We tell you before we spend it.",
       "Check the names, dates, times and addresses that we send you. Tell us immediately if something is wrong.",
     ],

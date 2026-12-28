@@ -142,7 +142,7 @@ const Footer = () => {
 
         <div className="border-t border-primary-foreground/20 pt-8 text-center text-sm text-primary-foreground/60">
           <p>
-            &copy; {new Date().getFullYear()} Safety Plus Car Hire. All Rights Reserved. |{" "}
+            &copy; {new Date().getFullYear()} Safety Plus Car Hire. RC {SITE.rcNumber}. All Rights Reserved. |{" "}
             <Link to="/privacy" className="text-primary-foreground underline underline-offset-2 hover:text-accent">Privacy Policy</Link>{" "}
             |{" "}
             <Link to="/terms" className="text-primary-foreground underline underline-offset-2 hover:text-accent">Terms of Service</Link>{" "}

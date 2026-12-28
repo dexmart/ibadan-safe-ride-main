@@ -29,6 +29,7 @@ export const businessSchema = () => ({
   image: absoluteUrl(SITE.ogImage),
   telephone: [SITE.phone, SITE.phone2],
   email: SITE.email,
+  identifier: { "@type": "PropertyValue", name: "RC number (Corporate Affairs Commission, Nigeria)", value: SITE.rcNumber },
   priceRange: "₦₦",
   currenciesAccepted: "NGN",
   paymentAccepted: "Cash, Bank Transfer, Mobile Payment",

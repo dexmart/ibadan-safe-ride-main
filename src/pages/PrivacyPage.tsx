@@ -15,7 +15,7 @@ const PrivacyPage = () => (
   >
     <LegalSection title="Who we are">
       <p>
-        {SITE.name} is a car hire business. Our head office is at {officeAddress(OFFICES[0])}, Nigeria. We decide how your personal data
+        {SITE.name} (RC {SITE.rcNumber}) is a car hire business. Our head office is at {officeAddress(OFFICES[0])}, Nigeria. We decide how your personal data
         is used, so the law calls us the “data controller”. Personal data is information about you, such as your name.
       </p>
       <p>

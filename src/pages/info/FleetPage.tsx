@@ -1,7 +1,7 @@
 import InfoLayout from "@/components/InfoLayout";
 import BookingForm from "@/components/BookingForm";
 import { INFO_PAGES } from "@/seo/infoPages";
-import { BUS_RATE, PRICE_COVERS, SEDAN_RATE, SUV_RATE, absoluteUrl, naira } from "@/seo/site";
+import { BUS_RATE, PRICE_COVERS, SEDAN_RATE, STATE_PRICES, SUV_RATE, absoluteUrl, naira } from "@/seo/site";
 import hero from "@/assets/fleet/prado-side.webp";
 import sedan from "@/assets/fleet/camry-gold.webp";
 import sedan2 from "@/assets/fleet/camry-black.webp";
@@ -129,7 +129,7 @@ const FleetPage = () => (
           </article>
         ))}
         <p className="text-muted-foreground max-w-3xl">
-          Every vehicle comes with a professional driver, air-conditioning and insurance. {PRICE_COVERS} Rates are estimates. We
+          Every vehicle comes with a professional driver, air-conditioning and insurance. {PRICE_COVERS} {STATE_PRICES} We
           confirm the exact price for your route before you book. Pictures are for illustration, so the exact car can look different.
         </p>
       </div>

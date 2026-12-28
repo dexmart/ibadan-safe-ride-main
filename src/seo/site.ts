@@ -5,6 +5,8 @@ export const SITE = {
   url: "https://www.safetypluscarhire.com",
   name: "Safety Plus Car Hire",
   alternateName: "Safety Plus Car Hire Services",
+  // Company registration number (CAC), from the owner on 2026-12-28.
+  rcNumber: "2785710",
   tagline: "Your Safe Ride, Anytime in Lagos, Ibadan & South-West Nigeria",
   description:
     "Safety Plus Car Hire is a 24/7 car hire and chauffeur service in Lagos, Ibadan, Abeokuta, Osogbo, Ilorin, Akure, Ekiti and Abuja, Nigeria. We provide car hire with a professional driver, airport transfers (Lagos MMIA, Ibadan, Ilorin, Akure and Abuja airports), Lagos to Ibadan trips, corporate rides, wedding cars and interstate travel across Nigeria.",
@@ -68,5 +70,9 @@ export const GOOGLE_REVIEWS = {
 export const HOURS_PER_DAY = 12;
 export const PRICE_COVERS = "The price includes the driver and fuel. Toll fees are not included.";
 
+// The owner on 2026-12-28: one price in all states, but a different price between states.
+export const STATE_PRICES =
+  "These prices are for trips inside one state, and they are the same in every state we serve. A trip from one state to another has a different price.";
+
 // Price sentence used in FAQs, landing pages and blog posts.
-export const RATES_TEXT = `A sedan (Toyota Corolla or Camry) with driver is ${naira(SEDAN_RATE.perDay)} per day or ${naira(SEDAN_RATE.perHour)} per hour. A Toyota Prado SUV is ${naira(SUV_RATE.perDay)} per day and a Hummer bus is ${naira(BUS_RATE.perDay)} per day. ${PRICE_COVERS}`;
+export const RATES_TEXT = `A sedan (Toyota Corolla or Camry) with driver is ${naira(SEDAN_RATE.perDay)} per day or ${naira(SEDAN_RATE.perHour)} per hour. A Toyota Prado SUV is ${naira(SUV_RATE.perDay)} per day and a Hummer bus is ${naira(BUS_RATE.perDay)} per day. ${PRICE_COVERS} ${STATE_PRICES}`;

@@ -2,7 +2,7 @@
 // prerendered route (see scripts/prerender.mjs), an entry in sitemap.xml and
 // a line in llms.txt.
 
-import { OFFICES, RATES_TEXT, officeAddress } from "./site";
+import { OFFICES, PRICE_COVERS, RATES_TEXT, officeAddress } from "./site";
 
 export type Faq = { question: string; answer: string };
 
@@ -355,7 +355,7 @@ export const LANDING_PAGES: LandingPage[] = [
       {
         question: "How much is a private car from Lagos to Ibadan?",
         answer:
-          `${RATES_TEXT} For a one-way trip, message us on WhatsApp with your pickup and drop-off points for an exact quote.`,
+          `Lagos and Ibadan are in different states, so this trip has its own price. Send your pickup and drop-off addresses on WhatsApp and tell us if you need a return trip. We confirm the full price before you book. ${PRICE_COVERS}`,
       },
       {
         question: "Can the driver wait and bring me back the same day?",
@@ -779,7 +779,7 @@ export const LANDING_PAGES: LandingPage[] = [
       {
         question: "How much is car rental in Ilorin?",
         answer:
-          `Our standard rates: ${RATES_TEXT} Trips from Ilorin to other cities are quoted by route, so send your pickup point and dates on WhatsApp and we confirm the full price before you book.`,
+          `${RATES_TEXT} Send your pickup point and dates on WhatsApp and we confirm the full price before you book.`,
       },
       {
         question: "Can I hire a car in Ilorin for a few hours or a full day?",
@@ -838,7 +838,7 @@ export const LANDING_PAGES: LandingPage[] = [
       {
         question: "How much is car rental in Akure?",
         answer:
-          `Our standard rates: ${RATES_TEXT} Trips from Akure to other cities are quoted by route, so send your pickup point and dates on WhatsApp and we confirm the full price before you book.`,
+          `${RATES_TEXT} Send your pickup point and dates on WhatsApp and we confirm the full price before you book.`,
       },
       {
         question: "Can I hire a car in Akure for a few hours or a full day?",
@@ -950,7 +950,7 @@ export const LANDING_PAGES: LandingPage[] = [
       {
         question: "How much is car rental in Abuja?",
         answer:
-          `Our standard rates: ${RATES_TEXT} Trips from Abuja to other cities are quoted by route, so send your pickup point and dates on WhatsApp and we confirm the full price before you book.`,
+          `${RATES_TEXT} Send your pickup point and dates on WhatsApp and we confirm the full price before you book.`,
       },
     ],
     related: ["/car-hire-ilorin", "/car-hire-lagos", "/car-hire-ibadan", "/interstate-car-hire-nigeria"],
