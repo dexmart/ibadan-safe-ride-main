@@ -36,7 +36,7 @@ export const HOME_FAQS: Faq[] = [
   {
     question: "What is your cancellation policy?",
     answer:
-      "You can cancel or reschedule your booking up to 2 hours before the scheduled pickup time without any charges. Cancellations within 2 hours may incur a small fee.",
+      "You can cancel or reschedule your booking up to 2 hours before the scheduled pickup time without any charges. A later cancellation can cost up to 20% of the first-day price. Our Terms of Service page has the full rules.",
   },
   {
     question: "Do you provide airport transfers?",
@@ -66,7 +66,7 @@ export const HOME_FAQS: Faq[] = [
   {
     question: "What payment methods do you accept?",
     answer:
-      "We accept cash, bank transfers, and mobile payments. Payment can be made before or after your trip, depending on your preference.",
+      "We accept cash, bank transfers, and mobile payments. Your invoice says when to pay. We normally ask for full payment before the trip starts.",
   },
   {
     question: "Is insurance included?",
@@ -76,6 +76,6 @@ export const HOME_FAQS: Faq[] = [
   {
     question: "How far in advance should I book?",
     answer:
-      "We recommend booking at least 24 hours in advance for guaranteed availability. However, we often accommodate same-day bookings based on vehicle availability.",
+      "We recommend booking at least 24 hours in advance for the best choice of cars. However, we often accommodate same-day bookings based on vehicle availability.",
   },
 ];

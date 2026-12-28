@@ -10,7 +10,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
 const ssrDir = join(root, "dist-ssr");
 
-const { render, SITE, LANDING_PAGES, HOME_FAQS, BLOG_POSTS, INFO_PAGE_LIST, PRIVACY_DESCRIPTION, PRIVACY_PATH, PRIVACY_UPDATED } = await import(
+const { render, SITE, LANDING_PAGES, HOME_FAQS, BLOG_POSTS, INFO_PAGE_LIST, PRIVACY_DESCRIPTION, PRIVACY_PATH, PRIVACY_UPDATED, TERMS_DESCRIPTION, TERMS_PATH, TERMS_UPDATED } = await import(
   pathToFileURL(join(ssrDir, "entry-server.js")).href
 );
 
@@ -46,6 +46,7 @@ const routes = [
     lastmod: post.dateModified,
   })),
   { path: PRIVACY_PATH, priority: "0.3", lastmod: PRIVACY_UPDATED },
+  { path: TERMS_PATH, priority: "0.3", lastmod: TERMS_UPDATED },
 ];
 
 console.log("Prerendering pages:");
@@ -128,6 +129,7 @@ ${INFO_PAGE_LIST.map((page) => `- [${page.navLabel}](${SITE.url}${page.path}): $
 - [Areas We Serve](${SITE.url}/areas-we-serve): Every neighbourhood, city and route we cover.
 - [FAQ](${SITE.url}/faq): All customer questions and answers, grouped by city and service.
 - [Privacy Policy](${SITE.url}${PRIVACY_PATH}): ${PRIVACY_DESCRIPTION}
+- [Terms of Service](${SITE.url}${TERMS_PATH}): ${TERMS_DESCRIPTION}
 ${LANDING_PAGES.map((page) => `- [${page.navLabel}](${SITE.url}${page.path}): ${page.description}`).join("\n")}
 
 ## Blog and travel guides

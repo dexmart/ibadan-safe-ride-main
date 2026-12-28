@@ -5,6 +5,8 @@ import logoUrl from "@/assets/receipts/logo.png?url";
 import {
   balanceOf, longDate, money, paidOf, paidUpTo, statusOf, totalOf, type Invoice, type Payment, type Settings,
 } from "./store";
+import { absoluteUrl } from "@/seo/site";
+import { TERMS_PATH } from "@/seo/terms";
 
 type Colour = [number, number, number];
 const INK: Colour = [18, 18, 18];
@@ -12,6 +14,10 @@ const GREY: Colour = [92, 92, 92];
 const LINE: Colour = [218, 214, 204];
 const YELLOW: Colour = [255, 196, 0];
 const TINT: Colour = [255, 248, 224];
+
+const TERMS_LINK = absoluteUrl(TERMS_PATH).replace("https://www.", "");
+const TERMS_NOTE =
+  "You accept them when you pay. They include cancellation fees, extra time, damage to the car, and a limit on what we pay if something goes wrong. Cancel free of charge up to 2 hours before pickup.";
 
 const LEFT = 42;
 const RIGHT = 553;
@@ -107,17 +113,26 @@ class Sheet {
 
   // Label on the left and value on the right, in one bordered table.
   rows(rows: [string, string, boolean?][]) {
-    const height = 27;
+    const height = 25;
     this.room(rows.length * height + 10);
     const top = this.y;
     rows.forEach(([label, value, strong], i) => {
       if (strong) this.doc.setFillColor(...TINT).rect(LEFT + 0.5, top + i * height, WIDTH - 1, height, "F");
       if (i) this.rule(top + i * height);
-      this.text(label, LEFT + 12, top + i * height + 17.5, { colour: strong ? INK : GREY, bold: strong });
-      this.text(value, RIGHT - 12, top + i * height + 17.5, { bold: true, align: "right" });
+      this.text(label, LEFT + 12, top + i * height + 16.5, { colour: strong ? INK : GREY, bold: strong });
+      this.text(value, RIGHT - 12, top + i * height + 16.5, { bold: true, align: "right" });
     });
     this.doc.setDrawColor(...LINE).setLineWidth(0.8).roundedRect(LEFT, top, WIDTH, rows.length * height, 4, 4, "S");
     this.y = top + rows.length * height + 26;
+  }
+
+  terms() {
+    const height = 50;
+    this.room(height - 14); // This is the last block, so it can go nearer to the footer.
+    this.doc.setFillColor(...TINT).setDrawColor(...YELLOW).setLineWidth(1).roundedRect(LEFT, this.y, WIDTH, height, 6, 6, "FD");
+    this.text(`Before you pay, read our Terms: ${TERMS_LINK}`, LEFT + 12, this.y + 16, { size: 9.5, bold: true });
+    this.text(TERMS_NOTE, LEFT + 12, this.y + 30, { size: 8.5, width: WIDTH - 24 });
+    this.doc.link(LEFT, this.y, WIDTH, height, { url: absoluteUrl(TERMS_PATH) });
   }
 
   signature({ signature, signedBy, name }: Settings) {
@@ -206,7 +221,10 @@ export const invoicePdf = async (invoice: Invoice, settings: Settings) => {
     sheet.text("Notes", LEFT, sheet.y, { size: 12, bold: true });
     sheet.y += 17;
     sheet.y += sheet.text(invoice.notes, LEFT, sheet.y, { colour: GREY, width: WIDTH });
+    sheet.y -= 4;
   }
+  // The law (FCCPA 2018, section 128) says that the customer must see the rules before they pay.
+  if (balance > 0) sheet.terms();
   sheet.footer(`Thank you for choosing ${settings.name}.`);
   return sheet.file(`Safety-Plus-invoice-${invoice.number}.pdf`);
 };

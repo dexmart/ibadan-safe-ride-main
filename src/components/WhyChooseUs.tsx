@@ -24,7 +24,7 @@ const features = [
   {
     icon: Plane,
     title: "Fast Airport Pickups",
-    description: "Always on time for your flights",
+    description: "We plan your pickup around your flight",
   },
 ];
 

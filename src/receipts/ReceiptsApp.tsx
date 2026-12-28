@@ -13,6 +13,8 @@ import {
   receiptNumber, statusOf, today, totalOf, useData, whatsappNumber,
   type Data, type Invoice, type Item, type Payment, type SaveResult, type Settings,
 } from "./store";
+import { absoluteUrl } from "@/seo/site";
+import { TERMS_PATH } from "@/seo/terms";
 
 type Save = (next: Data) => Promise<boolean>;
 const PROBLEMS: Record<Exclude<SaveResult, "saved" | "busy">, string> = {
@@ -352,7 +354,9 @@ const DocumentView = ({ data, save, go, back, invoice }: {
   const deposit = invoice.deposit && !invoice.payments.length ? `\nDeposit to confirm the booking: ${money(invoice.deposit)}` : "";
   const invoiceMessage =
     `Hello ${invoice.customer},\n\nHere is your invoice ${invoice.number} from ${settings.name}.\n` +
-    (balance > 0 ? `Amount to pay: ${money(balance)}${deposit}${account}` : "It is fully paid.") + "\n\nThank you.";
+    (balance > 0
+      ? `Amount to pay: ${money(balance)}${deposit}${account}\n\nPlease read our Terms of Service before you pay: ${absoluteUrl(TERMS_PATH)}`
+      : "It is fully paid.") + "\n\nThank you.";
   // A new key makes a new PDF when the record or the business details change.
   const version = JSON.stringify([invoice, settings]);
 

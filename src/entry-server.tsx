@@ -8,6 +8,7 @@ export { LANDING_PAGES } from "./seo/pages";
 export { HOME_FAQS } from "./seo/faqs";
 export { BLOG_POSTS } from "./seo/blog";
 export { PRIVACY_DESCRIPTION, PRIVACY_PATH, PRIVACY_UPDATED } from "./seo/privacy";
+export { TERMS_DESCRIPTION, TERMS_PATH, TERMS_UPDATED } from "./seo/terms";
 export { INFO_PAGE_LIST } from "./seo/infoPages";
 
 // Used by scripts/prerender.mjs to turn each route into static HTML.

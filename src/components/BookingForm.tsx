@@ -161,7 +161,8 @@ const BookingForm = () => {
                   Send my booking on WhatsApp
                 </Button>
                 <p className="text-sm text-muted-foreground sm:col-span-2">
-                  We use these details to give you a price and plan your trip. See our{" "}
+                  We use these details to give you a price and plan your trip. Before you pay, read our{" "}
+                  <Link to="/terms" className="font-medium text-foreground underline underline-offset-2">Terms of Service</Link> and{" "}
                   <Link to="/privacy" className="font-medium text-foreground underline underline-offset-2">Privacy Policy</Link>.
                 </p>
               </form>

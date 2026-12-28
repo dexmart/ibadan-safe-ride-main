@@ -139,6 +139,8 @@ const Footer = () => {
           <p>
             &copy; {new Date().getFullYear()} Safety Plus Car Hire. All Rights Reserved. |{" "}
             <Link to="/privacy" className="text-primary-foreground underline underline-offset-2 hover:text-accent">Privacy Policy</Link>{" "}
+            |{" "}
+            <Link to="/terms" className="text-primary-foreground underline underline-offset-2 hover:text-accent">Terms of Service</Link>{" "}
             | Built by{" "}
             <a
               href="https://rellatech.io/?utm_source=safetypluscarhire&utm_medium=referral&utm_campaign=client_footer" 

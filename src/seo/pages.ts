@@ -189,7 +189,7 @@ export const LANDING_PAGES: LandingPage[] = [
       {
         question: "Can I book a car in Ibadan on the same day?",
         answer:
-          "Often, yes. We recommend booking 24 hours ahead for guaranteed availability, but we regularly accommodate same-day requests. Call or WhatsApp +234 816 588 4235.",
+          "Often, yes. We recommend booking 24 hours ahead for the best choice of cars, but we regularly accommodate same-day requests. Call or WhatsApp +234 816 588 4235.",
       },
       {
         question: "Can I rent a car in Ibadan without a driver?",
@@ -220,7 +220,7 @@ export const LANDING_PAGES: LandingPage[] = [
     eyebrow: "Murtala Muhammed International Airport, Ikeja",
     intro: [
       "Landing in Lagos and heading to Ibadan, Abeokuta or somewhere in Lagos? Safety Plus Car Hire picks you up at Murtala Muhammed International Airport (MMIA) in Ikeja, international or domestic terminal, and drives you straight to your door.",
-      "We track your flight, so your driver is waiting even if you land early or late. Our vehicles are clean, air-conditioned and roomy enough for your luggage. We also handle drop-offs to MMIA from Ibadan and anywhere in Lagos, timed so you never miss a flight.",
+      "We track your flight, so your driver is waiting even if you land early or late. Our vehicles are clean, air-conditioned and roomy enough for your luggage. We also handle drop-offs to MMIA from Ibadan and anywhere in Lagos, and we plan an early pickup time for your flight.",
       "Need more than a single ride? Our car hire at Lagos airport lets you keep the car and driver after pickup, by the hour or for the whole day, so you can check in at your hotel, go to a meeting on the island and still be dropped back at the airport. Send your flight number and plans on WhatsApp and we quote before you book.",
     ],
     image: "camry-black",
@@ -407,7 +407,7 @@ export const LANDING_PAGES: LandingPage[] = [
       { title: "Vetted chauffeurs", text: "Licensed, background-checked and courteous." },
       { title: "Executive vehicles", text: "Toyota Camry sedans and Toyota Prado SUVs." },
       { title: "Flexible bookings", text: "Hourly, full-day and multi-day chauffeur hire." },
-      { title: "Discreet and punctual", text: "On time, every time, with your schedule in mind." },
+      { title: "Discreet and punctual", text: "We plan each pickup around your schedule." },
     ],
     areasHeading: "Where our chauffeurs drive",
     areas: ["Ibadan", "Lagos", "Abeokuta", "Ogbomoso", "Osogbo", "Ile-Ife", "Ilorin", "Akure", "Abuja"],

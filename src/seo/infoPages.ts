@@ -109,7 +109,7 @@ export const INFO_PAGES: Record<"services" | "fleet" | "pricing" | "about" | "co
       {
         question: "Can I cancel a booking?",
         answer:
-          "You can cancel or reschedule up to 2 hours before pickup at no charge. Cancellations within 2 hours may incur a small fee.",
+          "You can cancel or reschedule up to 2 hours before pickup at no charge. A later cancellation can cost up to 20% of the first-day price. Our Terms of Service page has the full rules.",
       },
     ],
   },
@@ -162,7 +162,7 @@ export const INFO_PAGES: Record<"services" | "fleet" | "pricing" | "about" | "co
       {
         question: "How far in advance should I book?",
         answer:
-          "We recommend at least 24 hours ahead for guaranteed availability, but we often handle same-day bookings when a car is free.",
+          "We recommend at least 24 hours ahead for the best choice of cars, but we often handle same-day bookings when a car is free.",
       },
       {
         question: "Do you answer at night?",
