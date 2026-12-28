@@ -53,6 +53,8 @@ for (const route of routes) {
   write(file, renderPage(route.path));
 }
 write("404.html", renderPage("/404"));
+// Private receipts tool: works at /receipts, but stays out of sitemap.xml and llms.txt.
+write("receipts.html", renderPage("/receipts"));
 
 // 2. sitemap.xml
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>

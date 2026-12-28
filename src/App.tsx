@@ -7,6 +7,7 @@ import BlogIndex from "./pages/BlogIndex";
 import BlogPostPage from "./pages/BlogPostPage";
 import FaqPage from "./pages/FaqPage";
 import NotFound from "./pages/NotFound";
+import ReceiptsPage from "./pages/ReceiptsPage";
 import ServicesPage from "./pages/info/ServicesPage";
 import FleetPage from "./pages/info/FleetPage";
 import PricingPage from "./pages/info/PricingPage";
@@ -43,6 +44,7 @@ const App = () => (
       {BLOG_POSTS.map((post) => (
         <Route key={post.slug} path={`/blog/${post.slug}`} element={<BlogPostPage post={post} />} />
       ))}
+      <Route path="/receipts" element={<ReceiptsPage />} />
       {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
       <Route path="*" element={<NotFound />} />
     </Routes>
