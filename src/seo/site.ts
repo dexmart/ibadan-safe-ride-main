@@ -40,6 +40,14 @@ export const naira = (amount: number) => `₦${amount.toLocaleString("en-NG")}`;
 
 export const [SEDAN_RATE, SUV_RATE, BUS_RATE] = SITE.rates;
 
+// Copied from the Google profile. Check the numbers again before you change `checked`.
+export const GOOGLE_REVIEWS = {
+  rating: "4.9",
+  count: 174,
+  checked: "December 2026",
+  url: "https://www.google.com/search?hl=en-GB&gl=ng&kgmid=/g/11mv4ly7y5&q=Safety+plus+car+hire+services",
+};
+
 // The owner confirmed these rules on 2026-12-28. New invoices start with PRICE_COVERS as the note.
 export const HOURS_PER_DAY = 12;
 export const PRICE_COVERS = "The price includes the driver and fuel. Toll fees are not included.";

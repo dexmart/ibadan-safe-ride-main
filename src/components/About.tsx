@@ -2,9 +2,9 @@ import aboutImage from "@/assets/fleet/prado-front.webp";
 import interiorImage from "@/assets/fleet/prado-detail.webp";
 
 const promises = [
-  ["Vetted drivers", "Courteous, background-checked and on time, with local knowledge of every route we drive."],
+  ["Vetted drivers", "Courteous and background-checked, with local knowledge of the routes we drive."],
   ["Clean, air-conditioned cars", "Every car is inspected and cleaned before each trip."],
-  ["Clear prices", "You get the full quote before you book. No surprises at drop-off."],
+  ["Clear prices", "We confirm the price before you book. Fuel is included, and you pay the toll fees."],
 ];
 
 const About = () => {
@@ -18,14 +18,14 @@ const About = () => {
             </h2>
             <div className="space-y-5 text-lg text-muted-foreground leading-relaxed max-w-xl">
               <p>
-                At Safety Plus Car Hire, we make every trip safe, smooth and stress-free. Our drivers are
+                At Safety Plus Car Hire, we work to make every trip safe and smooth. Our drivers are
                 courteous and professional, our cars are clean and air-conditioned, and our prices are
                 transparent.
               </p>
               <p>
                 We serve Lagos, Ibadan, Abeokuta, Osogbo, Ilorin, Akure and Ekiti every day. Whether it's an
-                airport transfer, a business trip, a Lagos to Ibadan journey or a weekend getaway, we'll get
-                you there on time with comfort and care.
+                airport transfer, a business trip, a Lagos to Ibadan journey or a weekend getaway, we
+                plan your trip with care.
               </p>
             </div>
 

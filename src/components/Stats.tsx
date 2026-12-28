@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from "react";
+import { CITY_PAGES } from "@/seo/pages";
+import { GOOGLE_REVIEWS } from "@/seo/site";
 
 const stats = [
-  { value: 131, suffix: "+", label: "five-star Google reviews" },
-  { value: 500, suffix: "+", label: "customers driven" },
+  { value: GOOGLE_REVIEWS.rating, suffix: "/5", label: "average Google rating", fixed: true },
+  { value: GOOGLE_REVIEWS.count, suffix: "", label: "Google reviews" },
   { value: 24, suffix: "/7", label: "bookings and pickups", fixed: true },
-  { value: 7, suffix: "", label: "South-West cities, plus interstate" },
+  { value: CITY_PAGES.length, suffix: "", label: "main areas, plus trips across Nigeria" },
 ];
 
 // Shows the final number in the prerendered HTML (for search engines),
@@ -55,7 +57,7 @@ const Stats = () => {
         {stats.map((stat) => (
           <div key={stat.label} className="lg:px-8 first:lg:pl-0">
             <div className="font-display text-4xl sm:text-6xl font-black leading-none tabular-nums">
-              {"fixed" in stat ? `${stat.value}${stat.suffix}` : <Counter value={stat.value} suffix={stat.suffix} start={inView} />}
+              {"fixed" in stat ? `${stat.value}${stat.suffix}` : <Counter value={Number(stat.value)} suffix={stat.suffix} start={inView} />}
             </div>
             <p className="mt-2 text-sm sm:text-base font-medium text-muted-foreground">{stat.label}</p>
           </div>

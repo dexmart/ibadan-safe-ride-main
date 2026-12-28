@@ -1,7 +1,8 @@
-import { Phone, Mail, MapPin, MessageCircle, Shield } from "lucide-react";
+import { Phone, Mail, MapPin, MessageCircle } from "lucide-react";
 import { Link } from "react-router-dom";
 import logo from "@/assets/logo.png";
 import { CITY_PAGES, SERVICE_PAGES } from "@/seo/pages";
+import { GOOGLE_REVIEWS } from "@/seo/site";
 
 const Footer = () => {
   return (
@@ -19,13 +20,13 @@ const Footer = () => {
               />
             </div>
             <p className="text-primary-foreground/65 text-sm">
-              Your trusted partner for safe and reliable car hire, chauffeur service and airport transfers in Lagos, Ibadan, Abeokuta, Osogbo, Ilorin, Akure, Ekiti and across Nigeria.
+              Car hire with a professional driver, chauffeur service and airport transfers in Lagos, Ibadan, Abeokuta, Osogbo, Ilorin, Akure, Ekiti and across Nigeria.
             </p>
           </div>
 
           {/* Contact */}
           <div className="lg:col-span-2">
-            <h4 className="font-display font-bold mb-4">Contact Us</h4>
+            <h2 className="font-display text-base font-bold mb-4">Contact Us</h2>
             <div className="space-y-3 text-sm">
               <a
                 href="tel:+2348165884235"
@@ -50,7 +51,7 @@ const Footer = () => {
 
           {/* Quick Links */}
           <div>
-            <h4 className="font-display font-bold mb-4">Quick Links</h4>
+            <h2 className="font-display text-base font-bold mb-4">Quick Links</h2>
             <div className="space-y-2 text-sm">
               {[
                 ["Services", "/services"],
@@ -70,7 +71,7 @@ const Footer = () => {
 
           {/* Cities */}
           <div>
-            <h4 className="font-display font-bold mb-4">Cities We Serve</h4>
+            <h2 className="font-display text-base font-bold mb-4">Cities We Serve</h2>
             <div className="space-y-2 text-sm">
               {CITY_PAGES.map((page) => (
                 <Link
@@ -89,7 +90,7 @@ const Footer = () => {
 
           {/* Services */}
           <div>
-            <h4 className="font-display font-bold mb-4">Services</h4>
+            <h2 className="font-display text-base font-bold mb-4">Services</h2>
             <div className="space-y-2 text-sm">
               {SERVICE_PAGES.map((page) => (
                 <Link
@@ -105,7 +106,7 @@ const Footer = () => {
 
           {/* Social */}
           <div>
-            <h4 className="font-display font-bold mb-4">Connect With Us</h4>
+            <h2 className="font-display text-base font-bold mb-4">Connect With Us</h2>
             <div className="space-y-3 text-sm">
               <a
                 href="https://wa.me/2348165884235"
@@ -117,7 +118,7 @@ const Footer = () => {
                 WhatsApp
               </a>
               <a
-                href="https://www.google.com/search?sca_esv=6d56a4b81d83c992&hl=en-GB&gl=ng&output=search&kgmid=/g/11mv4ly7y5&q=Safety+plus+car+hire+services&shndl=30&shem=ptotplc,shrtsdl&source=sh/x/loc/act/m1/4&kgs=df511c4ac0cb653d&utm_source=ptotplc,shrtsdl,sh/x/loc/act/m1/4"
+                href={GOOGLE_REVIEWS.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 text-primary-foreground/65 hover:text-accent transition-colors"
@@ -125,12 +126,6 @@ const Footer = () => {
                 <MapPin className="w-4 h-4" />
                 Find Us on Google Maps
               </a>
-            </div>
-            <div className="mt-4 pt-4 border-t border-primary-foreground/20">
-              <div className="flex items-center gap-2 text-primary-foreground/60 text-xs">
-                <Shield className="w-4 h-4" />
-                <span>Trusted & Verified Service</span>
-              </div>
             </div>
           </div>
         </div>
@@ -146,7 +141,7 @@ const Footer = () => {
               href="https://rellatech.io/?utm_source=safetypluscarhire&utm_medium=referral&utm_campaign=client_footer" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="text-accent hover:underline"
+              className="text-accent underline underline-offset-2"
             >
               Rellatech
             </a>

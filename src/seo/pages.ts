@@ -88,7 +88,7 @@ export const LANDING_PAGES: LandingPage[] = [
       {
         question: "Do your drivers know Lagos?",
         answer:
-          "Yes. Our drivers are experienced with Lagos roads and traffic and plan routes to get you to your destination on time.",
+          "Yes. Our drivers are experienced with Lagos roads and traffic and plan the route around them.",
       },
       {
         question: "How much is car rental in Lagos per day?",
@@ -128,7 +128,7 @@ export const LANDING_PAGES: LandingPage[] = [
       {
         question: "How long does it take to drive between the Lagos mainland and the island?",
         answer:
-          "It depends on the time of day. Ikeja to Victoria Island or Lekki can take under an hour early in the morning or late at night, and two hours or more at rush hour. When you book, tell us your first appointment and we suggest a pickup time that gets you there on time.",
+          "It depends on the time of day. Ikeja to Victoria Island or Lekki can take under an hour early in the morning or late at night, and two hours or more at rush hour. When you book, tell us your first appointment and we suggest a pickup time that allows for traffic.",
       },
       {
         question: "Is car hire in Lagos available at night and on weekends?",
@@ -284,7 +284,7 @@ export const LANDING_PAGES: LandingPage[] = [
     eyebrow: "Ibadan Airport (IBA), Alakia",
     intro: [
       "Safety Plus Car Hire provides reliable transfers to and from Ibadan Airport in Alakia. We pick you up at arrivals and take you anywhere in Ibadan, from Bodija and Jericho to Oluyole, Akobo and the University of Ibadan.",
-      "Need to catch a flight? We get you to the airport on time, with room for your luggage and a driver who knows the fastest route across the city.",
+      "Need to catch a flight? We plan the pickup around your flight, with room for your luggage and a driver who knows the fastest route across the city.",
     ],
     image: "prado-blue",
     imageAlt: "Toyota Prado SUV for Ibadan Airport transfers",
@@ -551,7 +551,7 @@ export const LANDING_PAGES: LandingPage[] = [
     eyebrow: "Weddings, parties and special occasions",
     intro: [
       "Make your big day run smoothly. Safety Plus Car Hire provides clean, elegant cars for the couple and family, plus minibuses and buses for guests, at weddings, engagements, owambe parties, birthdays, burials and other family events in Ibadan and Lagos.",
-      "Our drivers are punctual and well presented, and we plan timings with you so everyone gets to the church, mosque, venue and reception on time.",
+      "Our drivers are punctual and well presented, and we plan the timings for the church, mosque, venue and reception with you.",
       "For wedding car rental in Lagos we cover venues on the island and the mainland, including Lekki, Victoria Island, Ikoyi, Ikeja GRA and Surulere. Guests flying in can be picked up at Lagos airport and taken to their hotel, then to the ceremony. Send your date, venues and programme on WhatsApp and we will reply with the cars available and a quote.",
     ],
     image: "prado-black",
@@ -606,7 +606,7 @@ export const LANDING_PAGES: LandingPage[] = [
     eyebrow: "Long-distance trips from Ibadan and Lagos",
     intro: [
       "Travel between cities in a private car with a professional driver. Safety Plus Car Hire runs long-distance trips from Ibadan and Lagos to cities across the South-West and beyond, including Abeokuta, Ogbomoso, Osogbo, Ile-Ife, Ilorin, Akure, Benin City and Abuja.",
-      "Our drivers are experienced on Nigerian highways and our vehicles are maintained for long journeys, so you arrive safe, rested and on time.",
+      "Our drivers are experienced on Nigerian highways and our vehicles are maintained for long journeys, so you can rest on the way.",
     ],
     image: "bus",
     imageAlt: "Executive bus for interstate trips in Nigeria",

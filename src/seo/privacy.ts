@@ -33,7 +33,7 @@ export const PRIVACY_USES = [
 export const PRIVACY_SHARING = [
   ["Your driver", "gets your name, phone number and trip details, to pick you up."],
   ["WhatsApp (Meta)", "carries the messages between you and us. WhatsApp also has its own privacy policy."],
-  ["Google", "gives us our email service and the fonts on this website. Your browser asks Google for the fonts, so Google gets your IP address."],
+  ["Google", "gives us our email service, so it carries the emails that you send us."],
   ["Vercel and Neon", "host our website and our private database of invoices and receipts."],
   ["Banks and payment companies", "process your payment."],
   ["The police, a court or a government office", "gets data only when the law tells us to give it."],

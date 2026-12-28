@@ -1,5 +1,5 @@
 import type { Faq } from "./pages";
-import { HOURS_PER_DAY, PRICE_COVERS, RATES_TEXT } from "./site";
+import { GOOGLE_REVIEWS, HOURS_PER_DAY, PRICE_COVERS, RATES_TEXT } from "./site";
 
 // Top-level pages (Services, Fleet, Pricing, About, Contact).
 // Used by the pages themselves, the prerender script, sitemap.xml and llms.txt.
@@ -123,7 +123,7 @@ export const INFO_PAGES: Record<"services" | "fleet" | "pricing" | "about" | "co
     navLabel: "About Us",
     title: "About Safety Plus Car Hire | Ibadan & Lagos",
     description:
-      "Safety Plus Car Hire is a 24/7 car rental and chauffeur service in Ibadan and Lagos with vetted drivers, clean cars and 131+ five-star Google reviews.",
+      `Safety Plus Car Hire is a 24/7 car rental and chauffeur service in Ibadan and Lagos with vetted drivers and a ${GOOGLE_REVIEWS.rating} rating on Google.`,
     h1: "About Safety Plus Car Hire",
     intro:
       "We are a car hire and chauffeur service based in Ibadan, driving customers across Lagos, Ibadan and the South-West every day and night.",
@@ -141,7 +141,7 @@ export const INFO_PAGES: Record<"services" | "fleet" | "pricing" | "about" | "co
       {
         question: "What do customers say about you?",
         answer:
-          "We have 131+ five-star reviews on Google. Customers mention punctual pickups, clean cars, polite drivers and fair, transparent prices.",
+          `Our average rating on Google is ${GOOGLE_REVIEWS.rating} out of 5, from ${GOOGLE_REVIEWS.count} reviews (${GOOGLE_REVIEWS.checked}). You can read every review on our Google profile.`,
       },
       {
         question: "Are you open 24 hours?",

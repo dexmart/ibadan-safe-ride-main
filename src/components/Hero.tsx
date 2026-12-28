@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Phone, Star, ArrowRight } from "lucide-react";
 import { CITY_PAGES } from "@/seo/pages";
+import { GOOGLE_REVIEWS } from "@/seo/site";
 import heroImage from "@/assets/fleet/prado-front.webp";
 import ParallaxBg from "@/components/ParallaxBg";
 
@@ -19,7 +20,7 @@ const Hero = () => {
     window.open(`https://wa.me/2348165884235?text=${encodeURIComponent(message)}`, "_blank");
   };
 
-  const field = "w-full bg-transparent text-foreground placeholder:text-foreground/35 text-base font-medium outline-none";
+  const field = "w-full bg-transparent text-foreground placeholder:text-foreground/65 text-base font-medium outline-none";
 
   return (
     <section id="hero" className="relative pt-16 sm:pt-20 bg-ink overflow-hidden">
@@ -29,7 +30,7 @@ const Hero = () => {
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-end">
             <div className="lg:col-span-8">
               <a
-                href="https://www.google.com/search?hl=en-GB&gl=ng&kgmid=/g/11mv4ly7y5&q=Safety+plus+car+hire+services"
+                href={GOOGLE_REVIEWS.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full bg-primary-foreground/10 text-primary-foreground pl-3 pr-4 py-2 text-sm font-medium mb-8"
@@ -39,7 +40,7 @@ const Hero = () => {
                     <Star key={i} className="w-3.5 h-3.5 fill-current" />
                   ))}
                 </span>
-                131+ reviews on Google
+                {GOOGLE_REVIEWS.rating} from {GOOGLE_REVIEWS.count} Google reviews
               </a>
 
               <h1 className="text-[2.6rem] leading-[0.95] sm:text-6xl xl:text-[5.25rem] font-black mb-8">
@@ -59,20 +60,20 @@ const Hero = () => {
             className="mt-10 lg:mt-12 rounded-[1.5rem] bg-background p-2 grid gap-2 lg:grid-cols-[1fr_1fr_0.8fr_0.8fr_auto] shadow-[0_20px_60px_-25px_rgba(0,0,0,0.45)]"
             aria-label="Get a quote on WhatsApp"
           >
-            <label className="rounded-2xl px-5 py-3 hover:bg-secondary transition-colors">
-              <span className="block text-xs font-semibold text-foreground/50 mb-0.5">Pickup</span>
+            <label className="rounded-2xl px-5 py-3 hover:bg-secondary focus-within:ring-2 focus-within:ring-ink transition-colors">
+              <span className="block text-xs font-semibold text-foreground/70 mb-0.5">Pickup</span>
               <input className={field} placeholder="Ikeja, Lagos" value={pickup} onChange={(e) => setPickup(e.target.value)} />
             </label>
-            <label className="rounded-2xl px-5 py-3 hover:bg-secondary transition-colors">
-              <span className="block text-xs font-semibold text-foreground/50 mb-0.5">Destination</span>
+            <label className="rounded-2xl px-5 py-3 hover:bg-secondary focus-within:ring-2 focus-within:ring-ink transition-colors">
+              <span className="block text-xs font-semibold text-foreground/70 mb-0.5">Destination</span>
               <input className={field} placeholder="Bodija, Ibadan" value={destination} onChange={(e) => setDestination(e.target.value)} />
             </label>
-            <label className="rounded-2xl px-5 py-3 hover:bg-secondary transition-colors">
-              <span className="block text-xs font-semibold text-foreground/50 mb-0.5">Date</span>
+            <label className="rounded-2xl px-5 py-3 hover:bg-secondary focus-within:ring-2 focus-within:ring-ink transition-colors">
+              <span className="block text-xs font-semibold text-foreground/70 mb-0.5">Date</span>
               <input type="date" className={field} value={date} onChange={(e) => setDate(e.target.value)} />
             </label>
-            <label className="rounded-2xl px-5 py-3 hover:bg-secondary transition-colors">
-              <span className="block text-xs font-semibold text-foreground/50 mb-0.5">Vehicle</span>
+            <label className="rounded-2xl px-5 py-3 hover:bg-secondary focus-within:ring-2 focus-within:ring-ink transition-colors">
+              <span className="block text-xs font-semibold text-foreground/70 mb-0.5">Vehicle</span>
               <select className={field} value={vehicle} onChange={(e) => setVehicle(e.target.value)}>
                 {VEHICLES.map((v) => (
                   <option key={v}>{v}</option>

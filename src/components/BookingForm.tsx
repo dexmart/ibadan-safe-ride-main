@@ -55,7 +55,7 @@ const BookingForm = () => {
               {[
                 ["Tell us the trip", "Pickup, destination, date and time."],
                 ["Get your price", "We reply with the car, driver and full quote."],
-                ["Ride", "Your driver arrives early and calls ahead."],
+                ["Ride", "Your driver contacts you before pickup."],
               ].map(([title, text], i) => (
                 <li key={title} className="flex gap-5">
                   <span className="font-display text-4xl font-black text-accent leading-none w-8">{i + 1}</span>
