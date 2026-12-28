@@ -120,6 +120,18 @@ class Sheet {
     this.y = top + rows.length * height + 26;
   }
 
+  signature({ signature, signedBy, name }: Settings) {
+    const width = 210;
+    const left = RIGHT - width;
+    const { width: w, height: h } = this.doc.getImageProperties(signature);
+    const scale = Math.min((width - 30) / w, 50 / h);
+    this.doc.addImage(signature, "PNG", left + (width - w * scale) / 2, this.y + 56 - h * scale, w * scale, h * scale);
+    this.doc.setDrawColor(...INK).setLineWidth(0.8).line(left, this.y + 60, RIGHT, this.y + 60);
+    const centre = { align: "center" as const, width };
+    const used = signedBy ? this.text(signedBy, left + width / 2, this.y + 74, { size: 10.5, bold: true, ...centre }) : 0;
+    this.text(`For ${name}`, left + width / 2, this.y + 74 + used, { size: 8.5, colour: GREY, ...centre });
+  }
+
   footer(text: string) {
     const pages = this.doc.getNumberOfPages();
     for (let page = 1; page <= pages; page++) {
@@ -223,8 +235,9 @@ export const receiptPdf = async (invoice: Invoice, payment: Payment, settings: S
     ["Paid to date", money(paid)],
     ["Balance left to pay", money(total - paid)],
   ]);
-  sheet.room(20);
+  sheet.room(settings.signature ? 105 : 20);
   sheet.text("Thank you for your payment.", LEFT, sheet.y, { size: 12, bold: true });
+  if (settings.signature) sheet.signature(settings);
   sheet.footer("This receipt confirms the payment. It is not a tax invoice.");
   return sheet.file(`Safety-Plus-receipt-${payment.number}.pdf`);
 };

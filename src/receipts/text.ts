@@ -13,7 +13,7 @@ const WORDS = [
   "airport", "international", "domestic", "pickup", "drop-off", "luggage", "suitcase", "return", "service", "wedding",
   "driver", "hotel", "phase", "estate", "house", "beside", "opposite", "street", "transport", "transfer", "vehicle",
   "chauffeur", "corporate", "funeral", "burial", "conference", "deposit", "balance", "payment", "receipt", "invoice",
-  "continue", "journey", "waiting", "rental", "reservation", "mall", "plaza", "church", "university", "hospital",
+  "continue", "journey", "waiting", "rental", "reservation", "mall", "plaza", "church", "university", "hospital", "state",
   "receive", "accommodate", "separate", "vehicles", "Friday", "Saturday", "Sunday", "January", "February", "December",
 ];
 

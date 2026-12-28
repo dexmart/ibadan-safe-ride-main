@@ -4,16 +4,24 @@ import { ArrowLeft, Download, FileText, Plus, Receipt, Send, Settings as Setting
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Login } from "./Login";
+import { SignaturePad } from "./SignaturePad";
 import { MoneyField, NameField, PlainField, SelectField, SpellingField } from "./fields";
 import { tidyName, tidyText } from "./text";
 import {
-  EMPTY, PAYMENT_METHODS, applySetup, balanceOf, invoiceNumber, isData, longDate, money, newId, paidOf, readSetup,
+  EMPTY, PAYMENT_METHODS, balanceOf, invoiceNumber, isData, longDate, money, newId, paidOf, readSetup,
   receiptNumber, statusOf, today, totalOf, useData, whatsappNumber,
-  type Data, type Invoice, type Item, type Payment, type Settings,
+  type Data, type Invoice, type Item, type Payment, type SaveResult, type Settings,
 } from "./store";
 
-type Save = (next: Data) => boolean;
-const SAVE_ERROR = "This phone did not save the record. Free some space, then try again.";
+type Save = (next: Data) => Promise<boolean>;
+const PROBLEMS: Record<Exclude<SaveResult, "saved" | "busy">, string> = {
+  full: "This phone did not save the record. Free some space, then try again.",
+  "no-internet": "There is no internet connection. Stay on this page, then try again.",
+  changed: "The records changed on another phone. Check them, then save again.",
+  login: "Please log in again. Then save again.",
+  failed: "The record did not save. Stay on this page, then try again.",
+};
 const loadPdf = () => import("./pdf");
 
 const Page = ({ title, back, children }: { title: string; back?: () => void; children: ReactNode }) => (
@@ -103,7 +111,7 @@ const DocumentButtons = ({ make, message, phone }: { make: () => Promise<File>; 
       <Button asChild variant="outline" className={`h-11 ${file ? "" : "pointer-events-none opacity-50"}`}>
         <a href={url || undefined} target="_blank" rel="noopener"><FileText /> Open PDF</a>
       </Button>
-      <Button type="button" variant="outline" className="h-11" disabled={!file} onClick={download}><Download /> Download</Button>
+      <Button type="button" variant="outline" className="h-11" disabled={!file} onClick={download}><Download /> Download PDF</Button>
     </div>
   );
 };
@@ -182,7 +190,7 @@ const DocumentForm = ({ data, save, go, back, existing, withPayment }: {
     setForm((old) => ({ ...old, items: old.items.map((item, i) => (i === index ? { ...item, ...change } : item)) }));
   const total = totalOf(form);
 
-  const submit = (event: React.FormEvent) => {
+  const submit = async (event: React.FormEvent) => {
     event.preventDefault();
     const found: Record<string, string> = {};
     if (!form.customer.trim()) found.customer = "Write the customer's name.";
@@ -211,6 +219,8 @@ const DocumentForm = ({ data, save, go, back, existing, withPayment }: {
       notes: tidyText(form.notes),
       items: form.items.map((item) => ({ ...item, description: tidyText(item.description) })),
     };
+    // A save can arrive although its answer was lost. Do not make the same document two times.
+    if (!existing && data.invoices.some((invoice) => invoice.id === form.id)) return go(`doc-${form.id}`);
     const { settings } = data;
     const next: Data = { ...data, settings: { ...settings } };
     if (existing) {
@@ -225,7 +235,7 @@ const DocumentForm = ({ data, save, go, back, existing, withPayment }: {
       next.settings.nextInvoice += 1;
       if (withPayment) next.settings.nextReceipt += 1;
     }
-    if (!save(next)) return void toast.error(SAVE_ERROR);
+    if (!(await save(next))) return;
     go(`doc-${form.id}`);
   };
 
@@ -320,18 +330,18 @@ const DocumentView = ({ data, save, go, back, invoice }: {
       invoices: data.invoices.map((other) => (other.id === invoice.id ? { ...invoice, payments } : other)),
     });
 
-  const addPayment = (event: React.FormEvent) => {
+  const addPayment = async (event: React.FormEvent) => {
     event.preventDefault();
     if (!date) return setError("Choose the payment date.");
     if (!amount || amount > balance) return setError(`Write an amount from ₦1 to ${money(balance)}.`);
     const payment = { id: newId(), number: receiptNumber(settings.nextReceipt), date, amount, method };
-    if (!replace([...invoice.payments, payment], settings.nextReceipt + 1)) return void toast.error(SAVE_ERROR);
+    if (!(await replace([...invoice.payments, payment], settings.nextReceipt + 1))) return;
     setAdding(false);
     toast.success(`Receipt ${payment.number} is ready.`);
   };
 
-  const remove = () => {
-    if (!save({ ...data, invoices: data.invoices.filter((other) => other.id !== invoice.id) })) return void toast.error(SAVE_ERROR);
+  const remove = async () => {
+    if (!(await save({ ...data, invoices: data.invoices.filter((other) => other.id !== invoice.id) }))) return;
     toast.success(`${invoice.number} is deleted.`);
     go("");
   };
@@ -358,6 +368,12 @@ const DocumentView = ({ data, save, go, back, invoice }: {
               </div>
               <strong className="text-xl">{money(payment.amount)}</strong>
             </div>
+            {!settings.signature && (
+              <p className="rounded-lg bg-accent/20 p-3 text-sm">
+                This receipt has no signature on it.{" "}
+                <button type="button" className="font-semibold underline" onClick={() => go("settings")}>Add your signature</button>
+              </p>
+            )}
             <DocumentButtons key={version} phone={invoice.phone}
               make={async () => (await loadPdf()).receiptPdf(invoice, payment, settings)}
               message={`Hello ${invoice.customer},\n\nWe received your payment of ${money(payment.amount)}. Here is your receipt ${payment.number} from ${settings.name}.\n\nThank you.`} />
@@ -440,14 +456,16 @@ const DocumentView = ({ data, save, go, back, invoice }: {
 
 // ---------- Business details and backup ----------
 
-const SettingsView = ({ data, save, back, first }: { data: Data; save: Save; back?: () => void; first?: boolean }) => {
+const SettingsView = ({ data, save, back, first, logout }: {
+  data: Data; save: Save; back?: () => void; first?: boolean; logout?: () => void;
+}) => {
   const [form, setForm] = useState<Settings>(data.settings);
   const [code, setCode] = useState("");
   const [error, setError] = useState("");
   const [restore, setRestore] = useState<Data | null>(null);
   const set = (change: Partial<Settings>) => setForm((old) => ({ ...old, ...change }));
 
-  const submit = (event: React.FormEvent) => {
+  const submit = async (event: React.FormEvent) => {
     event.preventDefault();
     if (!form.name.trim()) return setError("Write the business name.");
     // The next number can go up, but never back to a number that is already on a document.
@@ -458,22 +476,23 @@ const SettingsView = ({ data, save, back, first }: { data: Data; save: Save; bac
       address: tidyText(form.address),
       bankName: tidyName(form.bankName),
       accountName: tidyName(form.accountName),
+      signedBy: tidyName(form.signedBy),
       accountNumber: form.accountNumber.replace(/\s/g, ""),
       nextInvoice: Math.max(form.nextInvoice, used(data.invoices.map((i) => i.number)) + 1),
       nextReceipt: Math.max(form.nextReceipt, used(data.invoices.flatMap((i) => i.payments.map((p) => p.number))) + 1),
     };
-    if (!save({ ...data, settings })) return void toast.error(SAVE_ERROR);
+    if (!(await save({ ...data, settings }))) return;
     setForm(settings);
     setError("");
     toast.success("Your details are saved.");
     if (!first) back?.();
   };
 
-  const useCode = () => {
+  const applyCode = async () => {
     const setup = readSetup(code);
     if (!setup) return void toast.error("This setup link is not correct. Copy the full link.");
-    const settings = applySetup(data.settings, setup);
-    if (!save({ ...data, settings })) return void toast.error(SAVE_ERROR);
+    const settings = { ...data.settings, ...setup };
+    if (!(await save({ ...data, settings }))) return;
     setForm(settings);
     toast.success("Your business details are ready.");
   };
@@ -505,7 +524,7 @@ const SettingsView = ({ data, save, back, first }: { data: Data; save: Save; bac
         {first && (
           <Panel>
             <PlainField label="Paste your setup link" value={code} onChange={setCode} hint="The link fills in your business details for you." />
-            <Button type="button" variant="hero" className="h-12 w-full text-base" disabled={!code.trim()} onClick={useCode}>Use the setup link</Button>
+            <Button type="button" variant="hero" className="h-12 w-full text-base" disabled={!code.trim()} onClick={applyCode}>Use the setup link</Button>
           </Panel>
         )}
         <form onSubmit={submit} noValidate className="space-y-4">
@@ -515,6 +534,12 @@ const SettingsView = ({ data, save, back, first }: { data: Data; save: Save; bac
             <SpellingField label="Address" rows={3} value={form.address} onChange={(address) => set({ address })} />
             <PlainField label="Phone" type="tel" inputMode="tel" value={form.phone} onChange={(phone) => set({ phone })} />
             <PlainField label="RC number (optional)" inputMode="numeric" value={form.rc} onChange={(rc) => set({ rc })} />
+          </Panel>
+          <Panel>
+            <h2 className="text-lg font-bold">Your signature on receipts</h2>
+            <p className="text-muted-foreground">Sign in the box with your finger. Then save your details.</p>
+            <SignaturePad value={form.signature} onChange={(signature) => set({ signature })} />
+            <NameField label="Name under the signature" value={form.signedBy} onChange={(signedBy) => set({ signedBy })} />
           </Panel>
           <Panel>
             <h2 className="text-lg font-bold">Bank account on your invoices</h2>
@@ -538,7 +563,9 @@ const SettingsView = ({ data, save, back, first }: { data: Data; save: Save; bac
         <Panel>
           <h2 className="text-lg font-bold">Backup</h2>
           <p className="text-muted-foreground">
-            Your records are only on this phone. Save a backup each week, and send the file to your email.
+            {logout
+              ? "Your records are saved online. You can also keep your own copy."
+              : "Your records are only on this phone. Save a backup each week, and send the file to your email."}
           </p>
           <div className="grid gap-2 sm:grid-cols-2">
             {!first && <Button type="button" variant="outline" className="h-12" onClick={backup}><Download /> Save a backup</Button>}
@@ -551,12 +578,12 @@ const SettingsView = ({ data, save, back, first }: { data: Data; save: Save; bac
           {restore && (
             <div className="space-y-3 rounded-lg bg-accent/20 p-3">
               <p className="font-semibold">
-                The backup has {restore.invoices.length} records. This phone has {data.invoices.length}. The backup will replace them.
+                The backup has {restore.invoices.length} records. The app has {data.invoices.length} now. The backup will replace them.
               </p>
               <div className="grid grid-cols-2 gap-2">
                 <Button type="button" variant="outline" className="h-11" onClick={() => setRestore(null)}>Cancel</Button>
-                <Button type="button" className="h-11" onClick={() => {
-                  if (!save(restore)) return void toast.error(SAVE_ERROR);
+                <Button type="button" className="h-11" onClick={async () => {
+                  if (!(await save(restore))) return;
                   setForm(restore.settings);
                   setRestore(null);
                   toast.success("Your records are back.");
@@ -565,6 +592,7 @@ const SettingsView = ({ data, save, back, first }: { data: Data; save: Save; bac
             </div>
           )}
         </Panel>
+        {logout && <Button type="button" variant="outline" className="h-12 w-full" onClick={logout}>Log out on this phone</Button>}
       </div>
     </Page>
   );
@@ -573,23 +601,46 @@ const SettingsView = ({ data, save, back, first }: { data: Data; save: Save; bac
 // ---------- Shell ----------
 
 const ReceiptsApp = () => {
-  const { data, save } = useData();
+  const store = useData();
+  const { data, mode } = store;
+  const ready = mode === "online" || mode === "local";
+  const report = (result: SaveResult) => {
+    if (result !== "saved" && result !== "busy") toast.error(PROBLEMS[result]);
+    return result === "saved";
+  };
+  const save: Save = async (next) => report(await store.save(next));
+  const saveRef = useRef(save);
+  saveRef.current = save;
   const { hash } = useLocation();
   const navigate = useNavigate();
   const view = hash.slice(1);
   const go = (next: string) => navigate({ hash: next }, { replace: /^(new|edit)-/.test(view) });
   const back = () => navigate({ hash: "" }, { replace: true });
 
+  const logout = async () => {
+    if (await store.logout()) back();
+    else toast.error("The log out did not work. Check your internet connection.");
+  };
+  const addWaiting = async () => {
+    if (report(await store.addWaiting())) toast.success("The records are online.");
+  };
+
   // A setup link fills the business details once, then leaves the address bar.
   const setupDone = useRef(false);
   useEffect(() => {
-    if (!view.startsWith("setup=") || setupDone.current) return;
+    if (!ready || !view.startsWith("setup=") || setupDone.current) return;
     setupDone.current = true;
     const setup = readSetup(view);
-    if (setup && save({ ...data, settings: applySetup(data.settings, setup) })) toast.success("Your business details are ready.");
-    else toast.error("This setup link is not correct. Ask for a new one.");
+    // A link never changes details that are already saved.
+    if (data.settings.name) toast.info("Your business details are already saved.");
+    else if (!setup) toast.error("This setup link is not correct. Ask for a new one.");
+    else {
+      saveRef.current({ ...data, settings: { ...data.settings, ...setup } }).then((saved) => {
+        if (saved) toast.success("Your business details are ready.");
+      });
+    }
     navigate({ hash: "" }, { replace: true });
-  }, [view, data, save, navigate]);
+  }, [ready, view, data, navigate]);
 
   useEffect(() => { window.scrollTo(0, 0); }, [view]);
 
@@ -599,7 +650,7 @@ const ReceiptsApp = () => {
 
   let screen: ReactNode;
   if (!data.settings.name) screen = <SettingsView key="first" data={data} save={save} first />;
-  else if (view === "settings") screen = <SettingsView key="settings" data={data} save={save} back={back} />;
+  else if (view === "settings") screen = <SettingsView key="settings" data={data} save={save} back={back} logout={mode === "online" ? logout : undefined} />;
   else if (view === "new-receipt") screen = <DocumentForm key={view} {...shared} back={back} withPayment />;
   else if (view === "new-invoice") screen = <DocumentForm key={view} {...shared} back={back} />;
   else if (invoice && view.startsWith("edit-")) screen = <DocumentForm key={view} {...shared} existing={invoice} back={() => go(`doc-${invoice.id}`)} />;
@@ -613,14 +664,34 @@ const ReceiptsApp = () => {
           <button type="button" onClick={() => go("")} className="font-display text-lg font-black">
             Safety Plus <span className="text-accent">Receipts</span>
           </button>
-          {data.settings.name && (
+          {store.saving && <span role="status" className="ml-auto mr-3 text-sm">Saving…</span>}
+          {ready && data.settings.name && (
             <button type="button" onClick={() => go("settings")} aria-label="Business details and backup" className="grid h-11 w-11 place-items-center rounded-full hover:bg-white/10">
               <SettingsIcon className="h-5 w-5" />
             </button>
           )}
         </div>
       </header>
-      {screen}
+      {mode === "loading" && <p className="p-8 text-center text-muted-foreground">Opening your receipts…</p>}
+      {mode === "failed" && (
+        <div role="alert" className="space-y-4 p-8 text-center">
+          <p>Your records did not open. Check your internet connection.</p>
+          <Button type="button" variant="cta" className="h-12" onClick={store.refresh}>Try again</Button>
+        </div>
+      )}
+      {mode === "login" && <Login login={store.login} />}
+      {ready && store.waiting.length > 0 && (
+        <div className="mx-auto max-w-2xl px-4 pt-6">
+          <Panel>
+            <p className="font-semibold">This phone has {store.waiting.length} older records that are not online.</p>
+            <Button type="button" variant="cta" className="h-12 w-full" disabled={store.saving} onClick={addWaiting}>Put them online</Button>
+          </Panel>
+        </div>
+      )}
+      {/* Stays in place behind the login, so a half-written form is not lost. */}
+      {(ready || (mode === "login" && data.settings.name)) && (
+        <fieldset disabled={store.saving} className={ready ? "contents" : "hidden"}>{screen}</fieldset>
+      )}
     </>
   );
 };

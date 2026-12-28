@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
-// Everything is saved in this browser only. Nothing is sent to a server.
+// Records are saved online through /api/receipts, behind one login.
+// Until the online storage is set up in Vercel, they stay in this browser.
 
 export type Item = { date: string; description: string; amount: number };
 export type Payment = { id: string; number: string; date: string; amount: number; method: string };
@@ -23,6 +24,8 @@ export type Settings = {
   bankName: string;
   accountName: string;
   accountNumber: string;
+  signedBy: string;
+  signature: string; // PNG data URL, drawn by the owner
   nextInvoice: number;
   nextReceipt: number;
 };
@@ -35,7 +38,8 @@ const KEY = "safety-plus-receipts";
 export const EMPTY: Data = {
   version: 1,
   settings: {
-    name: "", address: "", phone: "", rc: "", bankName: "", accountName: "", accountNumber: "", nextInvoice: 1, nextReceipt: 1,
+    name: "", address: "", phone: "", rc: "", bankName: "", accountName: "", accountNumber: "", signedBy: "", signature: "",
+    nextInvoice: 1, nextReceipt: 1,
   },
   invoices: [],
 };
@@ -64,31 +68,152 @@ const load = (): Data => {
   return EMPTY;
 };
 
-export const useData = () => {
-  const [data, setData] = useState<Data>(load);
+const saveLocal = (data: Data) => {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(data));
+    return true;
+  } catch {
+    return false;
+  }
+};
 
-  useEffect(() => {
-    const onStorage = (event: StorageEvent) => {
-      if (event.key === KEY) setData(load());
-    };
-    window.addEventListener("storage", onStorage);
-    // Ask the browser not to clear the records when space is low.
-    navigator.storage?.persist?.().catch(() => undefined);
-    return () => window.removeEventListener("storage", onStorage);
+const API = "/api/receipts";
+type Answer = { status: number; error?: string; data?: Data | null; revision?: number };
+
+const ask = async (method: "GET" | "POST" | "PUT" | "DELETE", body?: unknown): Promise<Answer> => {
+  try {
+    const response = await fetch(API, {
+      method,
+      ...(body !== undefined && { headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }),
+      signal: AbortSignal.timeout?.(20_000),
+    });
+    return { ...(await response.json()), status: response.status };
+  } catch {
+    return { status: 0 }; // No internet, or no answer in time.
+  }
+};
+
+const isNotReady = (answer: Answer) => answer.status === 503 && answer.error === "not_configured";
+
+export type Mode = "loading" | "failed" | "login" | "online" | "local";
+export type SaveResult = "saved" | "busy" | "full" | "no-internet" | "changed" | "login" | "failed";
+
+export const useData = () => {
+  const [mode, setMode] = useState<Mode>("loading");
+  const [data, setData] = useState<Data>(EMPTY);
+  const [saving, setSaving] = useState(false);
+  const [waiting, setWaiting] = useState<Invoice[]>([]);
+  const revision = useRef(0);
+  const busy = useRef(false);
+
+  const put = useCallback(async (next: Data): Promise<SaveResult> => {
+    const body = { data: next, revision: revision.current, saveId: newId() };
+    let answer = await ask("PUT", body);
+    // The save can arrive although its answer is lost. The same saveId makes a second try safe.
+    if (answer.status === 0 || answer.status >= 500) answer = await ask("PUT", body);
+    if (answer.status === 200) {
+      revision.current = answer.revision ?? revision.current + 1;
+      setData(next);
+      return "saved";
+    }
+    if (answer.status === 409 && answer.data) {
+      revision.current = answer.revision ?? 0;
+      setData(normalise(answer.data));
+      return "changed";
+    }
+    if (answer.status === 401) {
+      setMode("login");
+      return "login";
+    }
+    return answer.status === 0 ? "no-internet" : "failed";
   }, []);
 
-  // Returns false when the phone refuses to save, so the screen can say so.
-  const save = useCallback((next: Data) => {
-    try {
-      localStorage.setItem(KEY, JSON.stringify(next));
-    } catch {
-      return false;
+  const receive = useCallback(async (answer: Answer) => {
+    if (answer.status !== 200) {
+      setMode((old) => (answer.status === 401 ? "login" : old === "online" ? old : isNotReady(answer) ? "local" : "failed"));
+      return;
     }
-    setData(next);
+    // An old answer can arrive after a newer save.
+    if ((answer.revision ?? 0) < revision.current) return;
+    revision.current = answer.revision ?? 0;
+    const online = answer.data ? normalise(answer.data) : EMPTY;
+    const local = load();
+    if (!answer.data && local.settings.name) {
+      // First login: move what this phone already has to the online storage.
+      busy.current = true;
+      if ((await put(local)) === "saved") localStorage.removeItem(KEY);
+      else setData(EMPTY);
+      busy.current = false;
+    } else {
+      setData(online);
+      setWaiting(local.invoices.filter((invoice) => !online.invoices.some((other) => other.id === invoice.id)));
+    }
+    setMode("online");
+  }, [put]);
+
+  const refresh = useCallback(async () => {
+    const answer = await ask("GET");
+    if (isNotReady(answer)) setData(load());
+    if (!busy.current) await receive(answer);
+  }, [receive]);
+
+  useEffect(() => { refresh(); }, [refresh]);
+  useEffect(() => {
+    // Shows changes from another phone when the owner comes back to the app.
+    const onShow = () => { if (document.visibilityState === "visible" && mode === "online") refresh(); };
+    document.addEventListener("visibilitychange", onShow);
+    return () => document.removeEventListener("visibilitychange", onShow);
+  }, [mode, refresh]);
+
+  const save = useCallback(async (next: Data): Promise<SaveResult> => {
+    if (busy.current) return "busy";
+    if (mode === "local") {
+      if (!saveLocal(next)) return "full";
+      setData(next);
+      return "saved";
+    }
+    busy.current = true;
+    setSaving(true);
+    const result = await put(next);
+    busy.current = false;
+    setSaving(false);
+    return result;
+  }, [mode, put]);
+
+  const login = useCallback(async (password: string) => {
+    const answer = await ask("POST", { password });
+    if (answer.status === 200) await receive(answer);
+    return answer.status;
+  }, [receive]);
+
+  const logout = useCallback(async () => {
+    const answer = await ask("DELETE");
+    if (answer.status !== 200) return false;
+    setData(EMPTY);
+    setMode("login");
     return true;
   }, []);
 
-  return { data, save };
+  // Adds records that an earlier version of this page kept on this phone only.
+  const addWaiting = useCallback(async () => {
+    const local = load();
+    const result = await save({
+      ...data,
+      settings: {
+        ...data.settings,
+        nextInvoice: Math.max(data.settings.nextInvoice, local.settings.nextInvoice),
+        nextReceipt: Math.max(data.settings.nextReceipt, local.settings.nextReceipt),
+      },
+      invoices: [...data.invoices, ...waiting],
+    });
+    if (result === "saved") {
+      localStorage.removeItem(KEY);
+      setWaiting([]);
+    }
+    return result;
+  }, [data, save, waiting]);
+
+  return { mode, data, saving, waiting, save, login, logout, refresh, addWaiting };
 };
 
 export const newId = () =>
@@ -128,26 +253,19 @@ export const whatsappNumber = (phone: string) => {
 };
 
 // A setup code carries the business details, so they never sit in the public website code.
+// It never carries a bank account or a signature: a false link must not change who gets the money.
+const SETUP_KEYS = ["name", "address", "phone", "rc", "nextInvoice", "nextReceipt"] as const;
+
 export const readSetup = (text: string): Partial<Settings> | null => {
   const code = text.trim().split("setup=").pop() ?? "";
   try {
     const bytes = Uint8Array.from(atob(code.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
     const parsed = JSON.parse(new TextDecoder().decode(bytes));
-    if (!parsed || typeof parsed.name !== "string") return null;
+    if (!parsed || typeof parsed.name !== "string" || !parsed.name) return null;
     return Object.fromEntries(
-      Object.keys(EMPTY.settings)
-        .filter((key) => typeof parsed[key] === typeof EMPTY.settings[key as keyof Settings])
-        .map((key) => [key, parsed[key]]),
+      SETUP_KEYS.filter((key) => typeof parsed[key] === typeof EMPTY.settings[key]).map((key) => [key, parsed[key]]),
     );
   } catch {
     return null;
   }
 };
-
-export const applySetup = (settings: Settings, setup: Partial<Settings>): Settings => ({
-  ...settings,
-  ...setup,
-  // A second use of the link must never make a number repeat.
-  nextInvoice: Math.max(settings.nextInvoice, setup.nextInvoice ?? 1),
-  nextReceipt: Math.max(settings.nextReceipt, setup.nextReceipt ?? 1),
-});
