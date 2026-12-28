@@ -137,7 +137,9 @@ const Footer = () => {
 
         <div className="border-t border-primary-foreground/20 pt-8 text-center text-sm text-primary-foreground/60">
           <p>
-            &copy; {new Date().getFullYear()} Safety Plus Car Hire. All Rights Reserved. | Built by{" "}
+            &copy; {new Date().getFullYear()} Safety Plus Car Hire. All Rights Reserved. |{" "}
+            <Link to="/privacy" className="text-primary-foreground underline underline-offset-2 hover:text-accent">Privacy Policy</Link>{" "}
+            | Built by{" "}
             <a
               href="https://rellatech.io/?utm_source=safetypluscarhire&utm_medium=referral&utm_campaign=client_footer" 
               target="_blank" 

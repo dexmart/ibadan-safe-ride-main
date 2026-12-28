@@ -1,5 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
+import { Link } from "react-router-dom";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
@@ -159,6 +160,10 @@ const BookingForm = () => {
                 <Button type="submit" variant="hero" size="lg" className="w-full rounded-xl h-14 text-base sm:col-span-2 mt-2">
                   Send my booking on WhatsApp
                 </Button>
+                <p className="text-sm text-muted-foreground sm:col-span-2">
+                  We use these details to give you a price and plan your trip. See our{" "}
+                  <Link to="/privacy" className="font-medium text-foreground underline underline-offset-2">Privacy Policy</Link>.
+                </p>
               </form>
             </Form>
           </div>

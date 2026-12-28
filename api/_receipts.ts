@@ -10,6 +10,7 @@ const COOKIE = "__Host-receipts";
 const LOGIN_DAYS = 90;
 const MAX_BYTES = 3_000_000;
 const KEEP_VERSIONS = 200;
+const KEEP_DAYS = 30; // The privacy page promises this. Deleted customers must not stay in old versions.
 const MIN_PASSWORD = 10;
 const TRIES_PER_PHONE = 8;
 const TRIES_IN_TOTAL = 200;
@@ -68,6 +69,15 @@ export const createHandler = ({ query, password }: Config) => {
     return tables;
   };
 
+  // Removes old versions, but never the newest one.
+  const removeOld = () =>
+    query(
+      `DELETE FROM receipts_versions
+       WHERE revision < (SELECT max(revision) FROM receipts_versions)
+         AND (revision <= (SELECT max(revision) FROM receipts_versions) - $1::int
+           OR saved_at < now() - make_interval(days => $2::int))`,
+      [KEEP_VERSIONS, KEEP_DAYS]);
+
   const latest = async () => {
     const [row] = await query("SELECT revision, data FROM receipts_versions ORDER BY revision DESC LIMIT 1");
     return { revision: Number(row?.revision ?? 0), data: row?.data ?? null };
@@ -104,7 +114,7 @@ export const createHandler = ({ query, password }: Config) => {
       const repeated = await query("SELECT 1 FROM receipts_versions WHERE revision = $1::int AND save_id = $2::text", [next, saveId]);
       if (!repeated.length) return reply(409, { error: "changed_elsewhere", ...(await latest()) });
     }
-    await query("DELETE FROM receipts_versions WHERE revision <= $1::int", [next - KEEP_VERSIONS]);
+    await removeOld();
     return reply(200, { revision: next });
   };
 
@@ -113,6 +123,7 @@ export const createHandler = ({ query, password }: Config) => {
       if (request.method === "GET") {
         if (!isLoggedIn(request)) return reply(401, { error: "login" });
         await ready();
+        await removeOld();
         return reply(200, await latest(), newLogin());
       }
 
