@@ -2,7 +2,7 @@
 // prerendered route (see scripts/prerender.mjs), an entry in sitemap.xml and
 // a line in llms.txt.
 
-import { RATES_TEXT } from "./site";
+import { OFFICES, RATES_TEXT, officeAddress } from "./site";
 
 export type Faq = { question: string; answer: string };
 
@@ -611,7 +611,7 @@ export const LANDING_PAGES: LandingPage[] = [
     image: "bus",
     imageAlt: "Executive bus for interstate trips in Nigeria",
     serviceType: "Interstate car hire",
-    areaServed: ["Nigeria", "Oyo State", "Lagos State", "Ogun State", "Osun State", "Kwara State", "Ondo State", "Ekiti State"],
+    areaServed: ["Nigeria", "Oyo State", "Lagos State", "Ogun State", "Osun State", "Kwara State", "Ondo State", "Ekiti State", "Federal Capital Territory"],
     highlights: [
       { title: "Highway-experienced drivers", text: "Trained in safe long-distance driving." },
       { title: "Maintained vehicles", text: "Inspected before every long trip." },
@@ -895,6 +895,65 @@ export const LANDING_PAGES: LandingPage[] = [
       },
     ],
     related: ["/car-hire-akure", "/car-hire-osogbo", "/car-hire-ibadan", "/interstate-car-hire-nigeria"],
+  },
+  {
+    kind: "city",
+    path: "/car-hire-abuja",
+    navLabel: "Car Hire in Abuja",
+    title: "Car Hire and Car Rental in Abuja With Driver | Safety Plus",
+    description:
+      "Car hire and car rental in Abuja with a driver: Wuse, Maitama, Garki, Asokoro, Gwarinpa and Abuja airport. WhatsApp or call 0816 588 4235.",
+    h1: "Car Hire and Car Rental in Abuja, With a Driver",
+    eyebrow: "Abuja, Federal Capital Territory",
+    intro: [
+      "Safety Plus Car Hire serves Abuja and the Federal Capital Territory (FCT). Hire a clean, air-conditioned car with a professional driver for meetings, airport trips, events or a full day around the city.",
+      "Our Abuja office is in Wuse Zone 2. We pick up and drop off at Nnamdi Azikiwe International Airport, and we run private trips from Abuja to Ilorin, Ibadan, Lagos and other cities.",
+      "Looking for car rental in Abuja? Every car comes with a driver, so you do not have to worry about parking, fuel stops or finding your way. Send your pickup point, date and how long you need the car on WhatsApp, and we confirm the car and price before you book.",
+    ],
+    image: "prado-black",
+    imageAlt: "Black Toyota Prado for car hire in Abuja",
+    serviceType: "Car hire with driver",
+    areaServed: ["Abuja", "Federal Capital Territory"],
+    highlights: [
+      { title: "Anywhere in Abuja", text: "Wuse, Maitama, Garki, Asokoro, Jabi, Utako, Gwarinpa and more." },
+      { title: "Abuja airport transfers", text: "Pickups and drop-offs at Nnamdi Azikiwe International Airport." },
+      { title: "Meetings and official visits", text: "Keep the car and driver for the full day between offices and hotels." },
+      { title: "Trips to other cities", text: "Abuja to Ilorin, Ibadan, Lagos and more, one-way or return." },
+    ],
+    areasHeading: "Areas we cover in Abuja and the FCT",
+    areas: [
+      "Wuse", "Wuse 2", "Maitama", "Asokoro", "Garki", "Central Business District", "Jabi", "Utako",
+      "Gwarinpa", "Life Camp", "Katampe", "Kado", "Wuye", "Gudu", "Apo", "Lokogoma", "Lugbe", "Kubwa",
+      "Nnamdi Azikiwe International Airport",
+    ],
+    faqs: [
+      {
+        question: "Do you offer car hire in Abuja?",
+        answer:
+          "Yes. Safety Plus Car Hire provides car hire with a driver in Abuja and across the Federal Capital Territory.",
+      },
+      {
+        question: "Where is your Abuja office?",
+        answer:
+          `Our Abuja office is at ${officeAddress(OFFICES[2])}. Call or WhatsApp +234 816 588 4235 before you visit.`,
+      },
+      {
+        question: "Do you pick up from Abuja airport?",
+        answer:
+          "Yes. We pick up and drop off at Nnamdi Azikiwe International Airport. Send us your flight details when you book.",
+      },
+      {
+        question: "Can I book a car from Abuja to Lagos or Ibadan?",
+        answer:
+          "Yes. We run private one-way and return trips from Abuja to Ibadan and Lagos. These are long trips, so we plan rest stops with you. Contact us for a quote.",
+      },
+      {
+        question: "How much is car rental in Abuja?",
+        answer:
+          `Our standard rates: ${RATES_TEXT} Trips from Abuja to other cities are quoted by route, so send your pickup point and dates on WhatsApp and we confirm the full price before you book.`,
+      },
+    ],
+    related: ["/car-hire-ilorin", "/car-hire-lagos", "/car-hire-ibadan", "/interstate-car-hire-nigeria"],
   },
 ];
 

@@ -278,7 +278,7 @@ export const BLOG_POSTS: BlogPost[] = [
         "Combine errands into one booking instead of several short ones.",
         "Ask for a return-trip price if you are coming back the same day.",
       ] },
-      { type: "p", text: "We serve [Lagos](/car-hire-lagos), [Ibadan](/car-hire-ibadan), [Abeokuta](/car-hire-abeokuta), [Osogbo](/car-hire-osogbo), [Ilorin](/car-hire-ilorin), [Akure](/car-hire-akure) and [Ekiti](/car-hire-ekiti). Message us on WhatsApp for an exact quote." },
+      { type: "p", text: "We serve [Lagos](/car-hire-lagos), [Ibadan](/car-hire-ibadan), [Abeokuta](/car-hire-abeokuta), [Osogbo](/car-hire-osogbo), [Ilorin](/car-hire-ilorin), [Akure](/car-hire-akure), [Ekiti](/car-hire-ekiti) and [Abuja](/car-hire-abuja). Message us on WhatsApp for an exact quote." },
     ],
     faqs: [
       {
@@ -349,7 +349,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         question: "Do you provide wedding cars outside Lagos and Ibadan?",
         answer:
-          "Yes. Safety Plus Car Hire also serves weddings in Abeokuta, Osogbo, Ilorin, Akure and Ekiti, and family travel between these cities.",
+          "Yes. Safety Plus Car Hire also serves weddings in Abeokuta, Osogbo, Ilorin, Akure, Ekiti and Abuja, and family travel between these cities.",
       },
     ],
     related: ["/wedding-car-hire", "/interstate-car-hire-nigeria", "/car-hire-lagos", "/car-hire-ibadan"],
@@ -373,7 +373,7 @@ export const BLOG_POSTS: BlogPost[] = [
         "Drivers: are they licensed, background-checked and trained in customer service?",
         "Vehicles: are the cars clean, air-conditioned and regularly maintained?",
         "Availability: can you reach someone 24 hours a day, 7 days a week?",
-        "Coverage: can they serve all the cities you work in, such as Lagos, Ibadan, Abeokuta, Osogbo, Ilorin, Akure and Ekiti?",
+        "Coverage: can they serve all the cities you work in, such as Lagos, Ibadan, Abeokuta, Osogbo, Ilorin, Akure, Ekiti and Abuja?",
         "Insurance: are the vehicles insured?",
         "Pricing and invoices: do they agree the price before the trip and give clear invoices?",
       ] },
@@ -457,7 +457,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         question: "Which cities does Safety Plus Car Hire serve?",
         answer:
-          "Safety Plus Car Hire serves Lagos, Ibadan, Abeokuta, Osogbo, Ilorin, Akure and Ekiti, with private trips to other cities across Nigeria.",
+          "Safety Plus Car Hire serves Lagos, Ibadan, Abeokuta, Osogbo, Ilorin, Akure, Ekiti and Abuja, with private trips to other cities across Nigeria.",
       },
       {
         question: "How long is the drive from Ibadan to Akure?",

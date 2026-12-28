@@ -46,7 +46,7 @@ const ServicesPage = () => (
         serviceType: "Car hire with driver",
         description: page.description,
         path: page.path,
-        areaServed: ["Lagos", "Ibadan", "Abeokuta", "Osogbo", "Ilorin", "Akure", "Ekiti State", "Nigeria"],
+        areaServed: ["Lagos", "Ibadan", "Abeokuta", "Osogbo", "Ilorin", "Akure", "Ekiti State", "Abuja", "Nigeria"],
       }),
       {
         "@type": "ItemList",

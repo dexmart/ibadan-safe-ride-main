@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import LegalPage, { LegalLink, LegalSection } from "@/components/LegalPage";
-import { SITE } from "@/seo/site";
+import { OFFICES, SITE, officeAddress } from "@/seo/site";
 import {
   FCCPC, RESPONSIBILITY, RESPONSIBILITY_LIMITS, TERMS, TERMS_DESCRIPTION, TERMS_PATH, TERMS_SUMMARY, TERMS_TITLE, TERMS_UPDATED,
 } from "@/seo/terms";
@@ -46,7 +46,7 @@ const TermsPage = () => (
       <p>
         Tell us quickly, if possible within 7 days, so we can check the facts. Call or WhatsApp{" "}
         <LegalLink href={`tel:${SITE.phone}`}>{SITE.phoneDisplay}</LegalLink>, or write to{" "}
-        <LegalLink href={`mailto:${SITE.email}`}>{SITE.email}</LegalLink>. We will try to agree a fair answer within 14 days.
+        <LegalLink href={`mailto:${SITE.email}`}>{SITE.email}</LegalLink>. Our head office is at {officeAddress(OFFICES[0])}. We will try to agree a fair answer within 14 days.
       </p>
       <p>If we do not agree, we ask you to try mediation with us first. In mediation, a neutral person helps both sides agree.</p>
       <p>

@@ -118,7 +118,7 @@ const BlogPostPage = ({ post }: { post: BlogPost }) => {
           <aside className="lg:col-span-4 lg:sticky lg:top-28 rounded-[1.5rem] bg-ink text-primary-foreground p-8">
             <h2 className="text-3xl font-black mb-3">Need a car with a driver?</h2>
             <p className="text-primary-foreground/90 mb-6">
-              We serve Lagos, Ibadan, Abeokuta, Osogbo, Ilorin, Akure and Ekiti, 24/7.
+              We serve Lagos, Ibadan, Abeokuta, Osogbo, Ilorin, Akure, Ekiti and Abuja, 24/7.
             </p>
             <div className="flex flex-col gap-3">
               <Button asChild variant="hero" size="lg">

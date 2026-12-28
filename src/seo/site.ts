@@ -7,9 +7,9 @@ export const SITE = {
   alternateName: "Safety Plus Car Hire Services",
   tagline: "Your Safe Ride, Anytime in Lagos, Ibadan & South-West Nigeria",
   description:
-    "Safety Plus Car Hire is a 24/7 car hire and chauffeur service in Lagos, Ibadan, Abeokuta, Osogbo, Ilorin, Akure and Ekiti, Nigeria. We provide car hire with a professional driver, airport transfers (Lagos MMIA, Ibadan, Ilorin and Akure airports), Lagos to Ibadan trips, corporate rides, wedding cars and interstate travel across Nigeria.",
+    "Safety Plus Car Hire is a 24/7 car hire and chauffeur service in Lagos, Ibadan, Abeokuta, Osogbo, Ilorin, Akure, Ekiti and Abuja, Nigeria. We provide car hire with a professional driver, airport transfers (Lagos MMIA, Ibadan, Ilorin, Akure and Abuja airports), Lagos to Ibadan trips, corporate rides, wedding cars and interstate travel across Nigeria.",
   // Cities where customers can book pickups, in display order.
-  cities: ["Lagos", "Ibadan", "Abeokuta", "Osogbo", "Ilorin", "Akure", "Ekiti"],
+  cities: ["Lagos", "Ibadan", "Abeokuta", "Osogbo", "Ilorin", "Akure", "Ekiti", "Abuja"],
   phone: "+2348165884235",
   phoneDisplay: "+234 816 588 4235",
   // The number on the Google profile. The owner confirmed on 2026-12-28 that both are his.
@@ -35,6 +35,19 @@ export const SITE = {
     { id: "bus", label: "Hummer bus", vehicle: "Hummer bus (7 to 14 seats)", perDay: 200000, perHour: null },
   ],
 } as const;
+
+// The offices, from the owner on 2026-12-28. The first one is the head office.
+// `path` is the page of that city, which shows the same address.
+export const OFFICES = [
+  { city: "Ibadan", region: "Oyo State", path: "/car-hire-ibadan", street: "Opadijo House, beside Brent Mall, opposite Amuludun Radio Station, Moniya" },
+  { city: "Lagos", region: "Lagos State", path: "/car-hire-lagos", street: "12 Sogunle Street, Ikeja" },
+  { city: "Abuja", region: "Federal Capital Territory", path: "/car-hire-abuja", street: "Shelter Aid Plaza, Plot 237, 41 Mambolo Street, beside First Bank, Wuse Zone 2" },
+  { city: "Ilorin", region: "Kwara State", path: "/car-hire-ilorin", street: "Ita Modu, opposite Ita Modu Mosque" },
+  { city: "Akure", region: "Ondo State", path: "/car-hire-akure", street: "25B Road C, Phase 2, Adedeji Estate, Ado Road" },
+  { city: "Osogbo", region: "Osun State", path: "/car-hire-osogbo", street: "18B Ifelodun Street, Odi-Olowo Area" },
+] as const;
+
+export const officeAddress = (office: (typeof OFFICES)[number]) => `${office.street}, ${office.city}, ${office.region}`;
 
 export const absoluteUrl = (path = "/") =>
   `${SITE.url}${path === "/" ? "/" : path}`;

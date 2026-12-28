@@ -48,7 +48,7 @@ const Hero = () => {
               </h1>
               <p className="text-lg sm:text-xl text-primary-foreground/80 max-w-xl leading-relaxed">
                 A clean car and a vetted driver, at your door day or night. Airport pickups, Lagos to Ibadan,
-                weddings and business trips across Abeokuta, Osogbo, Ilorin, Akure and Ekiti.
+                weddings and business trips across Abeokuta, Osogbo, Ilorin, Akure, Ekiti and Abuja.
               </p>
             </div>
 

@@ -3,6 +3,7 @@ import About from "@/components/About";
 import Stats from "@/components/Stats";
 import Testimonials from "@/components/Testimonials";
 import AreasServed from "@/components/AreasServed";
+import Offices from "@/components/Offices";
 import BookingForm from "@/components/BookingForm";
 import { INFO_PAGES } from "@/seo/infoPages";
 import { SITE, absoluteUrl } from "@/seo/site";
@@ -28,6 +29,7 @@ const AboutPage = () => (
     <Stats />
     <About />
     <AreasServed />
+    <Offices />
     <Testimonials />
   </InfoLayout>
 );

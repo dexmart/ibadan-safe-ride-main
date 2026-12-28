@@ -1,5 +1,6 @@
 import InfoLayout from "@/components/InfoLayout";
 import Contact from "@/components/Contact";
+import Offices from "@/components/Offices";
 import BookingForm from "@/components/BookingForm";
 import { INFO_PAGES } from "@/seo/infoPages";
 import { SITE, absoluteUrl } from "@/seo/site";
@@ -29,6 +30,7 @@ const ContactPage = () => (
     ]}
   >
     <Contact />
+    <Offices />
     <BookingForm />
   </InfoLayout>
 );

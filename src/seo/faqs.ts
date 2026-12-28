@@ -1,5 +1,5 @@
 import type { Faq } from "./pages";
-import { HOURS_PER_DAY, PRICE_COVERS, RATES_TEXT } from "./site";
+import { HOURS_PER_DAY, OFFICES, PRICE_COVERS, RATES_TEXT, officeAddress } from "./site";
 
 // Home page FAQs. Rendered in the FAQ section and as FAQPage structured data.
 export const HOME_FAQS: Faq[] = [
@@ -11,7 +11,12 @@ export const HOME_FAQS: Faq[] = [
   {
     question: "What areas do you service?",
     answer:
-      "We serve Lagos, Ibadan, Abeokuta, Osogbo, Ilorin, Akure and Ekiti, and the towns around them in Lagos, Oyo, Ogun, Osun, Kwara, Ondo and Ekiti States. We also offer long-distance trips to other major cities in Nigeria, including Abuja. Contact us to confirm if we cover your desired route.",
+      "We serve Lagos, Ibadan, Abeokuta, Osogbo, Ilorin, Akure, Ekiti and Abuja, and the towns around them in Lagos, Oyo, Ogun, Osun, Kwara, Ondo and Ekiti States and the FCT. We also offer long-distance trips to other major cities in Nigeria. Contact us to confirm if we cover your desired route.",
+  },
+  {
+    question: "Where are your offices?",
+    answer:
+      `Our head office is at ${officeAddress(OFFICES[0])}. We also have offices in Lagos, Abuja, Ilorin, Akure and Osogbo. The Contact page has every address.`,
   },
   {
     question: "Do you offer car rental in Lagos?",

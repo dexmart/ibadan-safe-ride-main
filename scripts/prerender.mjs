@@ -10,7 +10,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
 const ssrDir = join(root, "dist-ssr");
 
-const { render, SITE, LANDING_PAGES, HOME_FAQS, BLOG_POSTS, INFO_PAGE_LIST, PRIVACY_DESCRIPTION, PRIVACY_PATH, PRIVACY_UPDATED, TERMS_DESCRIPTION, TERMS_PATH, TERMS_UPDATED } = await import(
+const { render, OFFICES, officeAddress, SITE, LANDING_PAGES, HOME_FAQS, BLOG_POSTS, INFO_PAGE_LIST, PRIVACY_DESCRIPTION, PRIVACY_PATH, PRIVACY_UPDATED, TERMS_DESCRIPTION, TERMS_PATH, TERMS_UPDATED } = await import(
   pathToFileURL(join(ssrDir, "entry-server.js")).href
 );
 
@@ -100,8 +100,9 @@ const llms = `# ${SITE.name}
 - **Business name**: ${SITE.name} (also known as ${SITE.alternateName})
 - **What we do**: Car hire with professional drivers (chauffeur service), airport transfers, Lagos to Ibadan trips, corporate car hire, wedding and event cars, and interstate trips across Nigeria.
 - **Cities served**: ${SITE.cities.join(", ")}, ${SITE.countryName}.
-- **Service area**: Lagos State (Ikeja, Lekki, Victoria Island, Ikoyi, Ajah, Surulere, Yaba and more); Ibadan and Oyo State; Abeokuta and Ogun State; Osogbo and Osun State; Ilorin and Kwara State; Akure and Ondo State; Ado-Ekiti and Ekiti State; interstate trips to cities across Nigeria including Abuja.
-- **Airports**: Murtala Muhammed International Airport (MMIA), Lagos; Ibadan Airport; Ilorin International Airport; Akure Airport.
+- **Service area**: Lagos State (Ikeja, Lekki, Victoria Island, Ikoyi, Ajah, Surulere, Yaba and more); Ibadan and Oyo State; Abeokuta and Ogun State; Osogbo and Osun State; Ilorin and Kwara State; Akure and Ondo State; Ado-Ekiti and Ekiti State; Abuja and the Federal Capital Territory; interstate trips to other cities across Nigeria.
+- **Offices**: ${OFFICES.map((office, i) => `${officeAddress(office)}${i === 0 ? " (head office)" : ""}`).join("; ")}.
+- **Airports**: Murtala Muhammed International Airport (MMIA), Lagos; Ibadan Airport; Ilorin International Airport; Akure Airport; Nnamdi Azikiwe International Airport, Abuja.
 - **Opening hours**: 24 hours a day, 7 days a week.
 - **Vehicles**: Toyota Corolla and Camry sedans, Toyota Prado SUVs, Hummer buses (7–14 passengers) and larger buses. All air-conditioned, insured and regularly maintained.
 - **Drivers**: Licensed, background-checked and trained in safe driving and customer service.

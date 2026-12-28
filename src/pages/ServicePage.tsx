@@ -16,7 +16,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { SITE } from "@/seo/site";
+import { OFFICES, SITE, officeAddress } from "@/seo/site";
 import { findLandingPage, type LandingPage } from "@/seo/pages";
 import { breadcrumbSchema, businessSchema, faqSchema, graph, serviceSchema } from "@/seo/schema";
 import { PAGE_IMAGES } from "@/lib/pageImages";
@@ -26,6 +26,7 @@ const ServicePage = ({ page }: { page: LandingPage }) => {
   const whatsappUrl = `${SITE.whatsapp}?text=${encodeURIComponent(
     `Hi Safety Plus, I'd like to book: ${page.navLabel}`,
   )}`;
+  const office = OFFICES.find((item) => item.path === page.path);
   const related = page.related
     .map(findLandingPage)
     .filter((item): item is LandingPage => Boolean(item));
@@ -127,6 +128,12 @@ const ServicePage = ({ page }: { page: LandingPage }) => {
       <section className="py-16 sm:py-20 bg-secondary">
         <div className="container mx-auto px-5 sm:px-8">
           <h2 className="text-3xl sm:text-4xl font-black mb-8">{page.areasHeading}</h2>
+          {office && (
+            <p className="flex items-start gap-2 text-lg mb-8">
+              <MapPin className="w-5 h-5 mt-1 shrink-0" />
+              <span><strong>Our {office.city} office:</strong> {officeAddress(office)}</span>
+            </p>
+          )}
           <ul className="flex flex-wrap gap-2">
             {page.areas.map((area) => (
               <li

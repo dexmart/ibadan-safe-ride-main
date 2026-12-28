@@ -73,7 +73,7 @@ const FaqPage = () => {
           </h1>
           <p className="text-lg text-primary-foreground/90 max-w-3xl">
             Everything customers ask us about car hire with a driver in Lagos, Ibadan, Abeokuta,
-            Osogbo, Ilorin, Akure and Ekiti.
+            Osogbo, Ilorin, Akure, Ekiti and Abuja.
           </p>
         </div>
       </section>

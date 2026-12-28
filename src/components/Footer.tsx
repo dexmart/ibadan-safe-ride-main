@@ -2,7 +2,7 @@ import { Phone, Mail, MapPin, MessageCircle } from "lucide-react";
 import { Link } from "react-router-dom";
 import logo from "@/assets/logo.png";
 import { CITY_PAGES, SERVICE_PAGES } from "@/seo/pages";
-import { GOOGLE_REVIEWS, SITE } from "@/seo/site";
+import { GOOGLE_REVIEWS, OFFICES, SITE, officeAddress } from "@/seo/site";
 
 const Footer = () => {
   return (
@@ -20,7 +20,7 @@ const Footer = () => {
               />
             </div>
             <p className="text-primary-foreground/65 text-sm">
-              Car hire with a professional driver, chauffeur service and airport transfers in Lagos, Ibadan, Abeokuta, Osogbo, Ilorin, Akure, Ekiti and across Nigeria.
+              Car hire with a professional driver, chauffeur service and airport transfers in Lagos, Ibadan, Abeokuta, Osogbo, Ilorin, Akure, Ekiti, Abuja and across Nigeria.
             </p>
           </div>
 
@@ -49,10 +49,13 @@ const Footer = () => {
                 <Mail className="w-4 h-4 shrink-0" />
                 Safetyplusventure@gmail.com
               </a>
-              <div className="flex items-center gap-2 text-primary-foreground/65">
-                <MapPin className="w-4 h-4" />
-                Lagos &middot; Ibadan &middot; South-West Nigeria
-              </div>
+              <address className="flex items-start gap-2 not-italic text-primary-foreground/65">
+                <MapPin className="w-4 h-4 mt-0.5 shrink-0" />
+                <span>Head office: {officeAddress(OFFICES[0])}</span>
+              </address>
+              <Link to="/contact#offices" className="block pl-6 text-primary-foreground/65 underline underline-offset-2 hover:text-accent">
+                All our offices
+              </Link>
             </div>
           </div>
 

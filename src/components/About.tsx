@@ -23,7 +23,7 @@ const About = () => {
                 transparent.
               </p>
               <p>
-                We serve Lagos, Ibadan, Abeokuta, Osogbo, Ilorin, Akure and Ekiti every day. Whether it's an
+                We serve Lagos, Ibadan, Abeokuta, Osogbo, Ilorin, Akure, Ekiti and Abuja every day. Whether it's an
                 airport transfer, a business trip, a Lagos to Ibadan journey or a weekend getaway, we
                 plan your trip with care.
               </p>

@@ -43,7 +43,7 @@ const BlogIndex = () => {
             Car Hire Tips and Travel Guides
           </h1>
           <p className="text-lg text-primary-foreground/90 max-w-3xl">
-            Practical guides for travelling in Lagos, Ibadan, Abeokuta, Osogbo, Ilorin, Akure, Ekiti
+            Practical guides for travelling in Lagos, Ibadan, Abeokuta, Osogbo, Ilorin, Akure, Ekiti, Abuja
             and across Nigeria.
           </p>
         </div>

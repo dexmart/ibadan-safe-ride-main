@@ -1,5 +1,5 @@
 import type { Faq } from "./pages";
-import { GOOGLE_REVIEWS, HOURS_PER_DAY, PRICE_COVERS, RATES_TEXT } from "./site";
+import { GOOGLE_REVIEWS, HOURS_PER_DAY, PRICE_COVERS, OFFICES, RATES_TEXT, officeAddress } from "./site";
 
 // Top-level pages (Services, Fleet, Pricing, About, Contact).
 // Used by the pages themselves, the prerender script, sitemap.xml and llms.txt.
@@ -42,7 +42,7 @@ export const INFO_PAGES: Record<"services" | "fleet" | "pricing" | "about" | "co
       {
         question: "Do you travel outside Lagos and Ibadan?",
         answer:
-          "Yes. We pick up in Lagos, Ibadan, Abeokuta, Osogbo, Ilorin, Akure and Ekiti and drive to cities across Nigeria, including Abuja, on interstate trips.",
+          "Yes. We pick up in Lagos, Ibadan, Abeokuta, Osogbo, Ilorin, Akure, Ekiti and Abuja, and we drive to other cities across Nigeria on interstate trips.",
       },
     ],
   },
@@ -126,12 +126,12 @@ export const INFO_PAGES: Record<"services" | "fleet" | "pricing" | "about" | "co
       `Safety Plus Car Hire is a 24/7 car rental and chauffeur service in Ibadan and Lagos with vetted drivers and a ${GOOGLE_REVIEWS.rating} rating on Google.`,
     h1: "About Safety Plus Car Hire",
     intro:
-      "We are a car hire and chauffeur service based in Ibadan, driving customers across Lagos, Ibadan and the South-West every day and night.",
+      "We are a car hire and chauffeur service based in Ibadan, driving customers across Lagos, Ibadan, Abuja and the South-West, day and night.",
     faqs: [
       {
         question: "Where is Safety Plus Car Hire based?",
         answer:
-          "We are based in Ibadan, Oyo State, and serve Lagos, Ibadan, Abeokuta, Osogbo, Ilorin, Akure and Ekiti, with interstate trips across Nigeria.",
+          `Our head office is at ${officeAddress(OFFICES[0])}. We also have offices in Lagos, Abuja, Ilorin, Akure and Osogbo, and we serve Abeokuta and Ekiti too.`,
       },
       {
         question: "Are your drivers vetted?",

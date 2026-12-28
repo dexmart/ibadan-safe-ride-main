@@ -1,4 +1,4 @@
-import { SITE, absoluteUrl } from "./site";
+import { OFFICES, SITE, absoluteUrl } from "./site";
 import type { Faq } from "./pages";
 
 const BUSINESS_ID = `${SITE.url}/#business`;
@@ -6,9 +6,17 @@ const WEBSITE_ID = `${SITE.url}/#website`;
 
 const place = (name: string) => {
   if (name === "Nigeria") return { "@type": "Country", name };
-  if (name.endsWith("State")) return { "@type": "State", name };
+  if (name.endsWith("State") || name.endsWith("Territory")) return { "@type": "State", name };
   return { "@type": "City", name };
 };
+
+const postalAddress = (office: (typeof OFFICES)[number]) => ({
+  "@type": "PostalAddress",
+  streetAddress: office.street,
+  addressLocality: office.city,
+  addressRegion: office.region,
+  addressCountry: SITE.country,
+});
 
 export const businessSchema = () => ({
   "@type": ["AutoRental", "LocalBusiness"],
@@ -24,16 +32,16 @@ export const businessSchema = () => ({
   priceRange: "₦₦",
   currenciesAccepted: "NGN",
   paymentAccepted: "Cash, Bank Transfer, Mobile Payment",
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: SITE.locality,
-    addressRegion: SITE.region,
-    addressCountry: SITE.country,
-  },
+  address: postalAddress(OFFICES[0]),
+  location: OFFICES.map((office) => ({
+    "@type": "Place",
+    name: `${SITE.name}, ${office.city} office`,
+    address: postalAddress(office),
+  })),
   areaServed: [
-    "Lagos", "Ibadan", "Abeokuta", "Osogbo", "Ilorin", "Akure", "Ado-Ekiti",
+    "Lagos", "Ibadan", "Abeokuta", "Osogbo", "Ilorin", "Akure", "Ado-Ekiti", "Abuja",
     "Lagos State", "Oyo State", "Ogun State", "Osun State", "Kwara State", "Ondo State",
-    "Ekiti State", "Nigeria",
+    "Ekiti State", "Federal Capital Territory", "Nigeria",
   ].map(place),
   openingHoursSpecification: {
     "@type": "OpeningHoursSpecification",
@@ -55,7 +63,7 @@ export const businessSchema = () => ({
   sameAs: [SITE.googleMapsUrl, SITE.whatsapp],
   knowsAbout: [
     "Car hire in Lagos", "Car hire in Ibadan", "Car hire in Abeokuta", "Car hire in Osogbo",
-    "Car hire in Ilorin", "Car hire in Akure", "Car hire in Ado-Ekiti", "Airport transfers",
+    "Car hire in Ilorin", "Car hire in Akure", "Car hire in Ado-Ekiti", "Car hire in Abuja", "Airport transfers",
     "Lagos to Ibadan transport", "Chauffeur service", "Corporate car hire",
     "Wedding car hire", "Interstate travel in Nigeria",
   ],

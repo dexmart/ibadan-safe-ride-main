@@ -2,7 +2,7 @@ import LegalPage, { LegalLink, LegalSection } from "@/components/LegalPage";
 import {
   NDPC, PRIVACY_DESCRIPTION, PRIVACY_PATH, PRIVACY_RIGHTS, PRIVACY_SHARING, PRIVACY_TITLE, PRIVACY_UPDATED, PRIVACY_USES,
 } from "@/seo/privacy";
-import { SITE } from "@/seo/site";
+import { OFFICES, SITE, officeAddress } from "@/seo/site";
 
 const PrivacyPage = () => (
   <LegalPage
@@ -15,7 +15,7 @@ const PrivacyPage = () => (
   >
     <LegalSection title="Who we are">
       <p>
-        {SITE.name} is a car hire business in {SITE.locality}, {SITE.region}, Nigeria. We decide how your personal data
+        {SITE.name} is a car hire business. Our head office is at {officeAddress(OFFICES[0])}, Nigeria. We decide how your personal data
         is used, so the law calls us the “data controller”. Personal data is information about you, such as your name.
       </p>
       <p>
