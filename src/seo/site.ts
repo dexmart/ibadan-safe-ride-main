@@ -32,7 +32,7 @@ export const SITE = {
   // The one place for prices. The fleet, calculator, prices page, FAQs, blog and
   // llms.txt all read from here. perHour is null when a car is hired by the day only.
   rates: [
-    { id: "sedan", label: "Sedan", vehicle: "Sedan (Toyota Corolla, Camry)", perDay: 80000, perHour: 7500 },
+    { id: "sedan", label: "Sedan", vehicle: "Sedan (Toyota Corolla, Camry)", perDay: 80000, perHour: 10000 },
     { id: "suv", label: "Prado SUV", vehicle: "SUV (Toyota Prado)", perDay: 200000, perHour: null },
     { id: "bus", label: "Hummer bus", vehicle: "Hummer bus (7 to 14 seats)", perDay: 200000, perHour: null },
   ],

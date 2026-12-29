@@ -74,17 +74,17 @@ const PricingPage = () => (
           <table className="w-full text-left border-t border-border">
             <thead>
               <tr className="text-sm text-muted-foreground">
-                <th className="py-4 pr-4 font-medium">Vehicle</th>
-                <th className="py-4 px-4 font-medium text-right">Per day</th>
-                <th className="py-4 pl-4 font-medium text-right">Per hour</th>
+                <th className="py-4 pr-1 sm:pr-4 font-medium">Vehicle</th>
+                <th className="py-4 px-3 sm:px-4 font-medium text-right">Per day</th>
+                <th className="py-4 pl-1 sm:pl-4 font-medium text-right">Per hour</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border border-y border-border">
               {SITE.rates.map((r) => (
                 <tr key={r.vehicle}>
-                  <td className="py-5 pr-4 font-semibold">{r.vehicle}</td>
-                  <td className="py-5 px-4 text-right font-display text-xl font-black">{naira(r.perDay)}</td>
-                  <td className="py-5 pl-4 text-right font-display text-xl font-black">{r.perHour ? naira(r.perHour) : "–"}</td>
+                  <td className="py-5 pr-1 sm:pr-4 font-semibold">{r.vehicle}</td>
+                  <td className="py-5 px-3 sm:px-4 text-right font-display text-lg sm:text-xl font-black">{naira(r.perDay)}</td>
+                  <td className="py-5 pl-1 sm:pl-4 text-right font-display text-lg sm:text-xl font-black">{r.perHour ? naira(r.perHour) : "–"}</td>
                 </tr>
               ))}
             </tbody>

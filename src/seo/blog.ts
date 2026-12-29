@@ -248,7 +248,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "What decides the price of car hire with a driver in Lagos and Ibadan: vehicle, number of days, route and tolls, with daily rates and tips.",
     h1: "Car Hire Prices in Lagos and Ibadan: What Affects the Cost",
     datePublished: "2026-11-03",
-    dateModified: "2026-12-28",
+    dateModified: "2026-12-29",
     readingMinutes: 4,
     keywords: ["car hire price Lagos", "car rental price Ibadan", "cost of hiring a car with driver in Nigeria"],
     image: "camry",
@@ -289,7 +289,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         question: "Is it cheaper to hire a car by the hour or by the day?",
         answer:
-          `For a few hours, a sedan at ${naira(SEDAN_RATE.perHour)} per hour costs less. If you need the sedan for 11 or 12 hours, the day price of ${naira(SEDAN_RATE.perDay)} costs less. The Prado SUV and the Hummer bus are hired by the day.`,
+          `For a few hours, a sedan at ${naira(SEDAN_RATE.perHour)} per hour costs less. If you need the sedan for more than ${Math.floor(SEDAN_RATE.perDay / SEDAN_RATE.perHour)} hours, the day price of ${naira(SEDAN_RATE.perDay)} costs less. The Prado SUV and the Hummer bus are hired by the day.`,
       },
       {
         question: "Do car hire prices include the driver?",

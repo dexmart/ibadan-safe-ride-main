@@ -5,7 +5,7 @@ import { HOURS_PER_DAY, naira, SEDAN_RATE, SITE } from "./site";
 // 128 (show the rules before the customer pays) and 129 (no escape from gross negligence).
 // A harder rule is void, so it gives less protection. When a rule changes, change the date.
 export const TERMS_PATH = "/terms";
-export const TERMS_UPDATED = "2026-12-28";
+export const TERMS_UPDATED = "2026-12-29";
 export const TERMS_TITLE = `Terms of Service | ${SITE.name}`;
 export const TERMS_DESCRIPTION =
   "The rules for a car hire booking with Safety Plus Car Hire: payment, cancellation, refunds, extra time, luggage, damage and our responsibility.";
