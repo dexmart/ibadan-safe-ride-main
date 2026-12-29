@@ -35,7 +35,7 @@ const BookingForm = () => {
     const message = `Hi! I'd like to book a ride.\n\nName: ${data.name}\nPhone: ${data.phone}\nPickup: ${data.pickup}\nDestination: ${data.destination}\nDate: ${data.date}\nTime: ${data.time}`;
     const whatsappUrl = `https://wa.me/2348165884235?text=${encodeURIComponent(message)}`;
     
-    window.open(whatsappUrl, "_blank");
+    window.open(whatsappUrl, "_blank", "noopener");
     toast.success("Opening WhatsApp to confirm your booking!");
     form.reset();
   };

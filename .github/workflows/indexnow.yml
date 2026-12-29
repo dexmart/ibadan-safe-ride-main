@@ -5,6 +5,10 @@ name: Notify search engines
 on:
   deployment_status:
 
+# This job only reads the code.
+permissions:
+  contents: read
+
 jobs:
   indexnow:
     if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production'

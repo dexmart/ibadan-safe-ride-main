@@ -17,7 +17,7 @@ const Hero = () => {
   const getQuote = (event: React.FormEvent) => {
     event.preventDefault();
     const message = `Hi Safety Plus, I'd like a quote.\n\nPickup: ${pickup || "-"}\nDestination: ${destination || "-"}\nDate: ${date || "-"}\nVehicle: ${vehicle}`;
-    window.open(`https://wa.me/2348165884235?text=${encodeURIComponent(message)}`, "_blank");
+    window.open(`https://wa.me/2348165884235?text=${encodeURIComponent(message)}`, "_blank", "noopener");
   };
 
   const field = "w-full bg-transparent text-foreground placeholder:text-foreground/65 text-base font-medium outline-none";

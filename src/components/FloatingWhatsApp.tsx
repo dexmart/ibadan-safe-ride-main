@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 
 const FloatingWhatsApp = () => {
   const handleClick = () => {
-    window.open("https://wa.me/2348165884235", "_blank");
+    window.open("https://wa.me/2348165884235", "_blank", "noopener");
   };
 
   return (
