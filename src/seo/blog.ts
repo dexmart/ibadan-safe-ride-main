@@ -101,12 +101,12 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: "lagos-to-ibadan-by-private-car",
     title: "Lagos to Ibadan: How Many Hours, Distance and Best Way to Go",
     description:
-      "Lagos to Ibadan (and Ibadan to Lagos) is about 2 to 3 hours by car. Distance, route, bus vs train vs private car, cost and tips. Book a car with driver 24/7.",
+      "Lagos to Ibadan is about 130 km and 2 to 3 hours by car. Kilometers from Ikeja and Lekki, route, travel options and tips. Book a car with driver 24/7.",
     h1: "Lagos to Ibadan: Distance, Travel Time, Route and the Best Way to Travel",
     datePublished: "2026-11-03",
-    dateModified: "2026-12-18",
-    readingMinutes: 7,
-    keywords: ["Lagos to Ibadan", "Ibadan to Lagos how many hours", "Lagos to Ibadan distance", "Lagos to Ibadan travel time", "Lagos to Ibadan car hire", "Lagos to Ibadan transport", "private car Lagos to Ibadan"],
+    dateModified: "2026-12-30",
+    readingMinutes: 8,
+    keywords: ["Lagos to Ibadan", "Ibadan to Lagos how many hours", "Lagos to Ibadan is how many kilometers", "Ibadan Lagos Nigeria", "Lagos to Ibadan distance", "Lagos to Ibadan travel time", "Lagos to Ibadan car hire", "Lagos to Ibadan transport", "private car Lagos to Ibadan"],
     image: "prado-side",
     imageAlt: "Toyota Prado on the road for a Lagos to Ibadan trip",
     body: [
@@ -114,9 +114,12 @@ export const BLOG_POSTS: BlogPost[] = [
       { type: "h2", text: "How long does Lagos to Ibadan take?" },
       { type: "p", text: "The distance is about 130 km on the Lagos–Ibadan Expressway. The drive usually takes 2 to 3 hours. It takes longer at rush hour, on Friday evenings and during festive periods, mostly because of traffic at the Lagos end of the expressway." },
       { type: "p", text: "Leave early in the morning or after the evening rush for the fastest trip." },
+      { type: "h2", text: "Lagos to Ibadan is how many kilometers?" },
+      { type: "p", text: "By road, Lagos to Ibadan is about 130 km (around 80 miles) on the Lagos–Ibadan Expressway. The exact figure depends on where you start. From Ikeja or Ojota on the mainland it is a little under 130 km to the Ibadan Toll Gate. From Lekki, Victoria Island, Ikoyi or Ajah, add roughly 20 to 40 km for the drive across Lagos to the expressway. Inside Ibadan, Bodija, the University of Ibadan and Ring Road are another 10 to 20 km from the Toll Gate." },
       { type: "h2", text: "Ibadan to Lagos is how many hours?" },
       { type: "p", text: "The trip back from Ibadan to Lagos takes about the same time: 2 to 3 hours by car for the same 130 km. Coming into Lagos in the evening or on a Sunday afternoon can add an hour or more, because traffic builds up from Berger towards Ikeja and the island. If you are going to Lekki, Victoria Island or Ikoyi, allow extra time for the drive across Lagos." },
       { type: "h2", text: "The Lagos to Ibadan route" },
+      { type: "p", text: "Ibadan and Lagos are the two largest cities in South-West Nigeria. Lagos is in Lagos State on the coast, and Ibadan, the capital of Oyo State, is inland to the north. The road between them passes through Ogun State." },
       { type: "p", text: "Most trips use the Lagos–Ibadan Expressway. From the Lagos side the road passes Berger, Ibafo and Mowe, runs through Ogun State past the Sagamu interchange, and reaches Ibadan at the Toll Gate area. From there your driver takes you on to your exact address." },
       { type: "p", text: "Where the trip starts in Lagos makes a big difference. Leaving from Ikeja or the mainland is quicker than leaving from Lekki, Victoria Island or Ikoyi, because island trips must first cross Lagos traffic to reach the expressway." },
       { type: "h2", text: "Popular pickup and drop-off points" },
@@ -164,6 +167,11 @@ export const BLOG_POSTS: BlogPost[] = [
         question: "Can I book a same-day return trip from Lagos to Ibadan?",
         answer:
           "Yes. Safety Plus Car Hire offers return trips where the driver waits for you and brings you back the same day. Call or WhatsApp +234 816 588 4235.",
+      },
+      {
+        question: "Lagos to Ibadan is how many kilometers?",
+        answer:
+          "About 130 km by road on the Lagos–Ibadan Expressway. From Ikeja it is a little less; from Lekki, Victoria Island or Ajah add about 20 to 40 km for the drive across Lagos.",
       },
       {
         question: "How far is Lagos from Ibadan?",

@@ -26,7 +26,7 @@ export const HOME_FAQS: Faq[] = [
   {
     question: "Do you offer car rental in Ibadan?",
     answer:
-      "Yes. We provide car hire and car rental with a driver anywhere in Ibadan, including Bodija, Agodi GRA, Jericho, Ring Road, Challenge, Akobo, Oluyole and the University of Ibadan. We also do Ibadan Airport pickups and trips from Ibadan to Lagos, 24/7. Book on WhatsApp or call 0816 588 4235.",
+      "Yes. Our car rentals in Ibadan come with a professional driver, anywhere in the city, including Bodija, Agodi GRA, Jericho, Ring Road, Challenge, Akobo, Oluyole and the University of Ibadan. We also do Ibadan Airport pickups and trips from Ibadan to Lagos, 24/7. Book on WhatsApp or call 0816 588 4235.",
   },
   {
     question: "How much is car rental in Ibadan per day?",
