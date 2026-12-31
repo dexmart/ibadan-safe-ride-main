@@ -202,6 +202,11 @@ export const LANDING_PAGES: LandingPage[] = [
           "You can book Toyota Corolla and Camry sedans, Toyota Prado SUVs, and minibuses or buses for groups. Tell us how many people are travelling and we suggest the right car. WhatsApp +234 816 588 4235 to book.",
       },
       {
+        question: "Is your Ibadan car hire available 24 hours?",
+        answer:
+          "Yes. We take calls and WhatsApp bookings 24 hours a day, 7 days a week, so you can book a car and driver in Ibadan for early flights, late events or night trips to Lagos. Booking ahead gives you the best choice of cars.",
+      },
+      {
         question: "How do I book an Ibadan car hire service?",
         answer:
           "Send us a WhatsApp message or call +234 816 588 4235 with your pickup point in Ibadan, where you are going, the date and time, and how many people are travelling. We reply with the car, the driver and a clear quote, then confirm your booking.",
@@ -638,14 +643,15 @@ export const LANDING_PAGES: LandingPage[] = [
     kind: "city",
     path: "/car-hire-abeokuta",
     navLabel: "Car Hire in Abeokuta",
-    title: "Car Hire & Car Rental in Abeokuta with Driver | Safety Plus",
+    title: "Car Hire and Car Rental in Abeokuta, Ogun State | Safety Plus",
     description:
-      "Car rental with a driver in Abeokuta: Kuto, Oke-Ilewo, Ibara, Adatan, FUNAAB and more. Trips to Lagos, Ibadan and Lagos airport, 24/7.",
-    h1: "Car Hire in Abeokuta, With a Professional Driver",
+      "Car hire in Abeokuta with a driver: Kuto, Oke-Ilewo, Ibara, Adatan and FUNAAB. Trips to Lagos, Ibadan and MMIA airport. WhatsApp or call 0816 588 4235.",
+    h1: "Car Hire and Car Rental in Abeokuta, With a Driver",
     eyebrow: "Abeokuta, Ogun State",
     intro: [
       "Safety Plus Car Hire serves Abeokuta and the rest of Ogun State. Hire a clean, air-conditioned car with a courteous, background-checked driver for errands, meetings, events or a full day around the city.",
       "Abeokuta sits between Lagos and Ibadan, so many customers use us for Abeokuta to Lagos trips, Lagos airport (MMIA) pickups and drop-offs, and Abeokuta to Ibadan journeys. We are available 24 hours a day, 7 days a week.",
+      "Looking for car hire in Abeokuta? Every car comes with a driver who knows the city, so you do not have to worry about parking, fuel stops or finding your way. Send your pickup point, date and how long you need the car on WhatsApp, and we confirm the car and price before you book.",
     ],
     image: "camry",
     imageAlt: "Toyota Camry for car hire in Abeokuta",
@@ -673,6 +679,16 @@ export const LANDING_PAGES: LandingPage[] = [
         question: "Can I book a car from Abeokuta to Lagos airport?",
         answer:
           "Yes. We drive you from your address in Abeokuta to Murtala Muhammed International Airport (MMIA), Ikeja, and we pick up from MMIA to Abeokuta. We plan the departure time around your flight and the traffic.",
+      },
+      {
+        question: "How much is car hire in Abeokuta?",
+        answer:
+          `${RATES_TEXT} Send your pickup point and dates on WhatsApp and we confirm the full price before you book.`,
+      },
+      {
+        question: "Can I hire a car in Abeokuta for a few hours or a full day?",
+        answer:
+          "Yes. You can book a sedan with a driver by the hour for errands or meetings, or keep the car and driver for a full day or several days in Abeokuta.",
       },
       {
         question: "How do I book car hire in Abeokuta?",
