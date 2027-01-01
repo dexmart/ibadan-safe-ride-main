@@ -702,14 +702,15 @@ export const LANDING_PAGES: LandingPage[] = [
     kind: "city",
     path: "/car-hire-osogbo",
     navLabel: "Car Hire in Osogbo",
-    title: "Car Hire & Car Rental in Osogbo with Driver | Safety Plus",
+    title: "Car Hire and Car Rental in Osogbo, Osun State | Safety Plus",
     description:
-      "Car rental with a driver in Osogbo and Osun State: Oke-Fia, Old Garage, Ile-Ife, Ilesa, Ede and more. Trips to Ibadan and Lagos, 24/7.",
-    h1: "Car Hire in Osogbo and Across Osun State",
+      "Car hire in Osogbo with a driver: Oke-Fia, Old Garage, Ile-Ife, Ilesa and Ede. Trips to Ibadan, Lagos and MMIA airport. WhatsApp or call 0816 588 4235.",
+    h1: "Car Hire and Car Rental in Osogbo, With a Driver",
     eyebrow: "Osogbo, Osun State",
     intro: [
       "Safety Plus Car Hire serves Osogbo and the main towns of Osun State, including Ile-Ife, Ilesa, Ede and Ikirun. Hire a clean, air-conditioned car with a professional driver by the hour, by the day or for a longer trip.",
       "We also run private trips between Osogbo and Ibadan, Lagos and other South-West cities, with pickups at your door. Our drivers are licensed, background-checked and experienced on the Ibadan–Osogbo road.",
+      "Looking for car hire in Osogbo? Every car comes with a driver who knows Osogbo and the Osun towns, so you do not have to worry about parking, fuel stops or finding your way. Send your pickup point, date and how long you need the car on WhatsApp, and we confirm the car and price before you book.",
     ],
     image: "prado-blue",
     imageAlt: "Toyota Prado SUV for car hire in Osogbo",
@@ -742,6 +743,16 @@ export const LANDING_PAGES: LandingPage[] = [
         question: "Can I keep the car and driver for several days in Osun State?",
         answer:
           "Yes. You can book the car and driver for several days. Ask us about multi-day rates.",
+      },
+      {
+        question: "How much is car hire in Osogbo?",
+        answer:
+          `${RATES_TEXT} Send your pickup point and dates on WhatsApp and we confirm the full price before you book.`,
+      },
+      {
+        question: "Can I hire a car in Osogbo for a few hours or a full day?",
+        answer:
+          "Yes. You can book a sedan with a driver by the hour for errands or meetings, or keep the car and driver for a full day or several days in Osogbo and Osun State.",
       },
     ],
     related: ["/car-hire-ibadan", "/car-hire-lagos", "/car-hire-ilorin", "/interstate-car-hire-nigeria"],
@@ -868,14 +879,15 @@ export const LANDING_PAGES: LandingPage[] = [
     kind: "city",
     path: "/car-hire-ekiti",
     navLabel: "Car Hire in Ekiti",
-    title: "Car Hire & Car Rental in Ado-Ekiti with Driver | Safety Plus",
+    title: "Car Hire and Car Rental in Ado-Ekiti, Ekiti State | Safety Plus",
     description:
-      "Car rental with a driver in Ado-Ekiti and across Ekiti State: Ikere, Ijero, Oye, Ikole and more. Trips to Akure, Ibadan and Lagos, 24/7.",
-    h1: "Car Hire in Ado-Ekiti and Across Ekiti State",
+      "Car hire in Ado-Ekiti with a driver: Ikere, Ijero, Oye, Ikole and EKSU. Trips to Akure, Ibadan and Lagos. WhatsApp or call 0816 588 4235.",
+    h1: "Car Hire and Car Rental in Ado-Ekiti, With a Driver",
     eyebrow: "Ado-Ekiti, Ekiti State",
     intro: [
       "Safety Plus Car Hire serves Ado-Ekiti and the towns of Ekiti State. Hire a clean, air-conditioned car with a professional driver for visits home, family events, business or travel.",
       "We run private trips from Ekiti to Akure, Osogbo, Ibadan and Lagos, including Lagos airport (MMIA). Book by the hour, by the day or for several days.",
+      "Looking for car hire in Ekiti? Every car comes with a driver who knows Ado-Ekiti and the Ekiti towns, so you do not have to worry about parking, fuel stops or finding your way. Send your pickup point, date and how long you need the car on WhatsApp, and we confirm the car and price before you book.",
     ],
     image: "camry-black",
     imageAlt: "Black Toyota Camry for car hire in Ado-Ekiti",
@@ -908,6 +920,16 @@ export const LANDING_PAGES: LandingPage[] = [
         question: "Do you provide cars for events in Ekiti?",
         answer:
           "Yes. We supply cars, minibuses and buses with drivers for weddings, burials and other family events in Ekiti State.",
+      },
+      {
+        question: "How much is car hire in Ado-Ekiti?",
+        answer:
+          `${RATES_TEXT} Send your pickup point and dates on WhatsApp and we confirm the full price before you book.`,
+      },
+      {
+        question: "Can I hire a car in Ado-Ekiti for a few hours or a full day?",
+        answer:
+          "Yes. You can book a sedan with a driver by the hour for errands or meetings, or keep the car and driver for a full day or several days in Ado-Ekiti and Ekiti State.",
       },
     ],
     related: ["/car-hire-akure", "/car-hire-osogbo", "/car-hire-ibadan", "/interstate-car-hire-nigeria"],
