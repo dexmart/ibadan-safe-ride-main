@@ -1,5 +1,5 @@
 import type { Faq } from "./pages";
-import { GOOGLE_REVIEWS, HOURS_PER_DAY, PRICE_COVERS, OFFICES, RATES_TEXT, SITE, officeAddress } from "./site";
+import { GOOGLE_REVIEWS, HOURS_PER_DAY, PRICE_COVERS, OFFICES, RATES_TEXT, SITE, YEAR, officeAddress } from "./site";
 
 // Top-level pages (Services, Fleet, Pricing, About, Contact).
 // Used by the pages themselves, the prerender script, sitemap.xml and llms.txt.
@@ -80,7 +80,7 @@ export const INFO_PAGES: Record<"services" | "fleet" | "pricing" | "about" | "co
   pricing: {
     path: "/car-rental-prices",
     navLabel: "Pricing",
-    title: "Car Rental Prices in Lagos & Ibadan (2026) | Safety Plus",
+    title: `Car Rental Prices in Lagos & Ibadan (${YEAR}) | Safety Plus`,
     description:
       "Car rental with driver prices in Lagos and Ibadan: daily rates for sedans, Prado SUVs and Hummer buses, plus a free price calculator.",
     h1: "Car rental prices in Lagos and Ibadan",

@@ -54,6 +54,9 @@ export const officeAddress = (office: (typeof OFFICES)[number]) => `${office.str
 export const absoluteUrl = (path = "/") =>
   `${SITE.url}${path === "/" ? "/" : path}`;
 
+// The year in page titles. Set when the site is built, so titles like "Prices (2027)" stay current.
+export const YEAR = new Date().getFullYear();
+
 export const naira = (amount: number) => `₦${amount.toLocaleString("en-NG")}`;
 
 export const [SEDAN_RATE, SUV_RATE, BUS_RATE] = SITE.rates;

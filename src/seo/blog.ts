@@ -3,7 +3,7 @@
 // [link text](/path) becomes an internal link.
 
 import type { Faq } from "./pages";
-import { BUS_RATE, HOURS_PER_DAY, PRICE_COVERS, RATES_TEXT, SEDAN_RATE, STATE_PRICES, SUV_RATE, naira } from "./site";
+import { BUS_RATE, HOURS_PER_DAY, PRICE_COVERS, RATES_TEXT, SEDAN_RATE, STATE_PRICES, SUV_RATE, YEAR, naira } from "./site";
 
 export type BlogBlock =
   | { type: "p"; text: string }
@@ -29,7 +29,7 @@ export type BlogPost = {
 export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "car-rental-in-lagos-nigeria",
-    title: "Car Rental in Lagos, Nigeria: A Practical Guide (2026)",
+    title: `Car Rental in Lagos, Nigeria: A Practical Guide (${YEAR})`,
     description:
       "Car rental in Lagos, Nigeria: with or without a driver, what it costs, the best cars for Lagos roads, areas covered and how to book. WhatsApp 0816 588 4235.",
     h1: "Car Rental in Lagos, Nigeria: What to Know Before You Book",
@@ -251,7 +251,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "car-hire-prices-lagos-ibadan",
-    title: "Car Hire Prices in Lagos and Ibadan (2026 Guide)",
+    title: `Car Hire Prices in Lagos and Ibadan (${YEAR} Guide)`,
     description:
       "What decides the price of car hire with a driver in Lagos and Ibadan: vehicle, number of days, route and tolls, with daily rates and tips.",
     h1: "Car Hire Prices in Lagos and Ibadan: What Affects the Cost",
@@ -416,7 +416,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "south-west-nigeria-road-travel-guide",
-    title: "South-West Nigeria Road Travel Guide (2026)",
+    title: `South-West Nigeria Road Travel Guide (${YEAR})`,
     description:
       "Driving times between Lagos, Ibadan, Abeokuta, Osogbo, Ilorin, Akure and Ado-Ekiti, with safety tips for road travel in South-West Nigeria.",
     h1: "Road Travel in South-West Nigeria: Lagos, Ibadan, Abeokuta, Osogbo, Ilorin, Akure and Ekiti",
